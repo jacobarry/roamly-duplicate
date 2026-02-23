@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Terms &amp; Conditions — Roamly{% endblock %}
+{% block meta_description %}The terms that govern your use of Roamly, including accounts, content, subscriptions, business profiles and claiming, neutrality (no pay-to-play ranking), marketplace purchases (all sales final), and acceptable use.{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ request.build_absolute_uri }}">{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "name": "Roamly", "url": "https://roamlytravel.co/", "logo": "{% static 'images/og/roamly-logo.png' %}" },
+    { "@type": "WebPage", "name": "Terms & Conditions", "url": "{{ request.build_absolute_uri }}",
+      "description": "Roamly Terms & Conditions covering accounts, content, subscriptions, business profiles and claiming, neutrality (no pay-to-play ranking), marketplace purchases (all sales final), and acceptable use." }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<!-- HERO — Roamly Brand Standard (Terms variant) -->
+<section class="relative overflow-hidden h-72 md:h-80" aria-label="Terms and Conditions">
+
+  <!-- Primary gradient (neutral + trustworthy) -->
+  <div class="absolute inset-0"
+       style="background: linear-gradient(
+         90deg,
+         #0f172a 0%,
+         #1f2937 45%,
+         #f97316 100%
+       );">
+  </div>
+
+  <!-- Subtle texture (very restrained) -->
+  <div class="absolute inset-0 opacity-20"
+       style="background-image:
+         radial-gradient(circle at 30% 25%, rgba(255,255,255,.22), transparent 45%),
+         radial-gradient(circle at 70% 75%, rgba(255,255,255,.14), transparent 55%);">
+  </div>
+
+  <!-- Soft contrast veil -->
+  <div class="absolute inset-0"
+       style="background: rgba(15,23,42,.28);">
+  </div>
+
+  <!-- Content -->
+  <div class="relative h-full mx-auto max-w-7xl px-6 flex items-center justify-center text-center text-white">
+    <div>
+      <p class="text-sm font-semibold tracking-wide text-white/80">
+        Legal
+      </p>
+      <h1 class="mt-2 text-4xl md:text-5xl font-semibold drop-shadow-sm">
+        Terms &amp; Conditions
+      </h1>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-4xl mx-auto py-12 px-4 space-y-6 text-slate-700">
+  <p><strong>Effective Date:</strong> May 30, 2025</p>
+  <p class="text-sm text-slate-500">
+    These Terms &amp; Conditions (“Terms”) govern your use of the Roamly website and services (the “Service”).
+    By using the Service, you agree to these Terms and to our
+    <a href="{% url 'home:privacy_policy' %}" class="text-[var(--sea-teal)] underline">Privacy Policy</a>.
+  </p>
+
+  <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+    <p class="font-semibold">Trust-first platform</p>
+    <p class="mt-1">
+      Roamly is built around traveler trust. We do not sell paid boosts in traveler rankings. Business features are separated from recommendations.
+      Learn more on our <a href="{% url 'home:neutrality_ads' %}" class="text-[var(--sea-teal)] underline">Neutrality &amp; Trust</a> page.
+    </p>
+  </div>
+
+  <!-- 1 -->
+  <h2 id="acceptance" class="text-2xl font-semibold mt-8">1. Acceptance of Terms</h2>
+  <p>If you do not agree to these Terms, do not use the Service.</p>
+
+  <!-- 2 -->
+  <h2 id="changes" class="text-2xl font-semibold mt-8">2. Changes to Terms</h2>
+  <p>We may modify these Terms at any time. If changes are material, we will post a notice or email you. Continued use after the effective date constitutes acceptance.</p>
+
+  <!-- 3 -->
+  <h2 id="use" class="text-2xl font-semibold mt-8">3. Use of the Service</h2>
+  <p>Roamly grants you a limited, non-exclusive, non-transferable license to access and use the Service for personal, non-commercial purposes, subject to these Terms.</p>
+
+  <!-- 4 -->
+  <h2 id="accounts" class="text-2xl font-semibold mt-8">4. Accounts &amp; Security</h2>
+  <p>You must provide accurate information and keep credentials confidential. You are responsible for activity under your account.</p>
+
+  <!-- 5 -->
+  <h2 id="content" class="text-2xl font-semibold mt-8">5. User Content &amp; License</h2>
+  <p>
+    You retain ownership of content you post (e.g., reviews, photos, comments, itineraries). You grant Roamly a worldwide, royalty-free,
+    sublicensable license to host, store, display, distribute, adapt for formatting, and promote your content in connection with the Service.
+    You represent you have the necessary rights and your content does not infringe others’ rights.
+  </p>
+  <p>We may moderate, remove, or refuse content that violates these Terms or our policies.</p>
+
+  <!-- 5.1 Review integrity -->
+  <h3 class="text-xl font-semibold mt-6">5.1 Review Integrity (No fake or incentivized reviews)</h3>
+  <p>
+    Roamly is not a platform for fake, paid, or incentivized reviews. You agree not to post content that is deceptive, undisclosed promotional material,
+    or written in exchange for compensation or benefits (cash, discounts, free items, or “review for perks”) unless Roamly explicitly introduces a
+    disclosed program that permits it. We may remove suspected inauthentic content and restrict accounts that violate this rule.
+  </p>
+
+  <!-- 6 -->
+  <h2 id="business" class="text-2xl font-semibold mt-8">6. Business Profiles, Claiming &amp; Verification</h2>
+  <ul class="list-disc list-inside ml-6 space-y-2">
+    <li><strong>Public listings:</strong> Roamly may display business/place pages using public or community-contributed information.</li>
+    <li><strong>Claiming:</strong> Claiming a profile allows an authorized representative to manage certain fields (e.g., photos, details, responses to reviews, analytics, verification badge where available).</li>
+    <li><strong>Authority:</strong> By claiming or managing a business profile, you represent that you are authorized to act on behalf of that business.</li>
+    <li><strong>Verification:</strong> We may require verification steps (e.g., email/domain proof, documentation, or other signals). We may approve, deny, or revoke verification at our discretion to protect platform trust.</li>
+    <li><strong>No pay-to-rank:</strong> Claiming, subscribing, or paying Roamly does not change traveler rankings, Top Picks, or review visibility.</li>
+    <li><strong>Disputes:</strong> If multiple parties claim the same business, we may request additional proof and may suspend management access until resolved.</li>
+    <li><strong>Removal requests:</strong> We do not guarantee removal of legitimate public listings or reviews. We may correct factual inaccuracies, remove content that violates policy, and honor legal takedown obligations where applicable.</li>
+  </ul>
+
+  <!-- 7 -->
+  <h2 id="marketplace" class="text-2xl font-semibold mt-8">7. Trailblazers Marketplace</h2>
+  <ul class="list-disc list-inside ml-6 space-y-2">
+    <li><strong>Creators &amp; split:</strong> Verified creators (“Trailblazers”) may sell itineraries, guides, or “city packs.” Creators keep 80% of the net sale price; Roamly retains 20% to cover platform costs.</li>
+    <li><strong>License to buyers:</strong> Purchases grant a personal, non-transferable, non-commercial license for your household’s use. <em>No resale, redistribution, public posting, or commercial use.</em></li>
+    <li><strong>All sales final:</strong> Digital marketplace purchases are non-refundable, except where required by law or if Roamly withdraws access due to a verified rights issue.</li>
+    <li><strong>Roamly’s role:</strong> Roamly provides the platform and payment processing. We are not a party to creator-buyer contracts and do not guarantee creator content.</li>
+    <li><strong>Enforcement:</strong> We may remove marketplace items for policy violations, IP complaints, or safety concerns.</li>
+  </ul>
+
+  <!-- 8 -->
+  <h2 id="plans" class="text-2xl font-semibold mt-8">8. Plans, Billing &amp; Cancellations</h2>
+  <ul class="list-disc list-inside ml-6 space-y-2">
+    <li><strong>Traveler plans:</strong> Roamly may offer free and paid plans for travelers (e.g., expanded AI guide generation, exports, or other premium tools).</li>
+    <li><strong>Business plans:</strong> Roamly may offer paid plans for businesses (e.g., profile management tools, analytics, verification features, and other business-facing functionality).</li>
+    <li><strong>Auto-renewal:</strong> Paid subscriptions auto-renew until canceled. You can cancel anytime; access continues until the end of the current billing period.</li>
+    <li><strong>No partial refunds:</strong> We don’t prorate or refund unused time in a billing period, except where required by law.</li>
+    <li><strong>Payments:</strong> We process via third-party providers (e.g., Stripe) and accept major cards. You authorize recurring charges unless canceled.</li>
+  </ul>
+
+  <!-- 9 -->
+  <h2 id="neutrality" class="text-2xl font-semibold mt-8">9. Neutrality, Sponsorships &amp; Conflicts of Interest</h2>
+  <p>
+    Roamly is designed to minimize conflicts of interest.
+    <strong>We do not sell paid boosts that change traveler rankings or Top Picks.</strong>
+    Business participation, claiming, or subscriptions do not affect recommendation order.
+    We may publish transparency commitments and enforcement notes on our
+    <a href="{% url 'home:neutrality_ads' %}" class="text-[var(--sea-teal)] underline">Neutrality &amp; Trust</a> page.
+  </p>
+
+  <!-- 10 -->
+  <h2 id="conduct" class="text-2xl font-semibold mt-8">10. Acceptable Use</h2>
+  <ul class="list-disc list-inside ml-6 space-y-1">
+    <li>No unlawful, defamatory, deceptive, or infringing content.</li>
+    <li>No impersonation, spam, scraping, or reverse engineering.</li>
+    <li>No attempts to bypass security or interfere with the Service.</li>
+  </ul>
+
+  <!-- 11 -->
+  <h2 id="ip" class="text-2xl font-semibold mt-8">11. Intellectual Property</h2>
+  <p>
+    The Service (including branding, software, and design) is owned by Roamly and its licensors and protected by intellectual property laws.
+    Except for the licenses expressly granted here, no rights are transferred to you.
+  </p>
+
+  <!-- 12 -->
+  <h2 id="thirdparty" class="text-2xl font-semibold mt-8">12. Third-Party Services</h2>
+  <p>
+    Roamly integrates with third-party services (e.g., maps, analytics, payment processors). We are not responsible for their content, policies, or availability.
+  </p>
+
+  <!-- 13 -->
+  <h2 id="termination" class="text-2xl font-semibold mt-8">13. Suspension &amp; Termination</h2>
+  <p>We may suspend or terminate access for violations of these Terms or to protect users, the Service, or third parties.</p>
+
+  <!-- 14 -->
+  <h2 id="disclaimers" class="text-2xl font-semibold mt-8">14. Disclaimers</h2>
+  <p>
+    The Service is provided “as-is” without warranties. Travel involves inherent risks; check local conditions, regulations, and safety guidance.
+    Roamly does not warrant accuracy, availability, or suitability of any recommendation or third-party venue.
+  </p>
+
+  <!-- 15 -->
+  <h2 id="liability" class="text-2xl font-semibold mt-8">15. Limitation of Liability</h2>
+  <p>
+    To the fullest extent permitted by law, Roamly and its affiliates will not be liable for indirect, incidental, special, consequential, or punitive damages,
+    or for lost profits, revenues, data, or goodwill.
+  </p>
+
+  <!-- 16 -->
+  <h2 id="indemnity" class="text-2xl font-semibold mt-8">16. Indemnification</h2>
+  <p>You agree to indemnify and hold harmless Roamly and its affiliates from claims arising out of your content, your use of the Service, or your breach of these Terms.</p>
+
+  <!-- 17 -->
+  <h2 id="law" class="text-2xl font-semibold mt-8">17. Governing Law &amp; Venue</h2>
+  <p>
+    These Terms are governed by the laws of <em>[Your State/Country]</em>, without regard to conflict of law principles.
+    Disputes will be resolved in the courts located in <em>[Your Venue]</em>.
+    <span class="text-xs text-slate-500">(*Update these placeholders once you choose a jurisdiction.*)</span>
+  </p>
+
+  <!-- 18 -->
+  <h2 id="misc" class="text-2xl font-semibold mt-8">18. Miscellaneous</h2>
+  <ul class="list-disc list-inside ml-6 space-y-1">
+    <li>If any provision is unenforceable, the remainder stays in effect.</li>
+    <li>These Terms, plus our <a href="{% url 'home:privacy_policy' %}" class="text-[var(--sea-teal)] underline">Privacy Policy</a>, are the entire agreement.</li>
+    <li>Our failure to enforce a provision is not a waiver.</li>
+  </ul>
+
+  <!-- 19 -->
+  <h2 id="contact" class="text-2xl font-semibold mt-8">19. Contact</h2>
+  <p>
+    Questions about these Terms? Visit our <a href="{% url 'home:contact' %}" class="text-[var(--sea-teal)] underline">Contact</a> page
+    or email <a href="mailto:legal@roamlytravel.co" class="text-[var(--sea-teal)] underline">legal@roamlytravel.co</a>.
+  </p>
+
+  <p class="mt-8 text-xs text-slate-500">
+    This page is provided for convenience and information only and is not legal advice. Consider obtaining local legal review.
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Privacy Policy — Roamly{% endblock %}
+{% block meta_description %}How Roamly collects, uses, and protects your data. Learn about cookies, analytics, user content, business profiles, data rights, and how to contact us.{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ request.build_absolute_uri }}">{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Roamly",
+      "url": "https://roamlytravel.co/",
+      "logo": "{% static 'images/og/roamly-logo.png' %}"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Privacy Policy",
+      "url": "{{ request.build_absolute_uri }}",
+      "description": "Roamly privacy policy covering data collection, use, cookies, analytics, user content, business profiles, and data rights."
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- HERO — Roamly Brand Standard (Privacy variant) -->
+<section class="relative overflow-hidden h-72 md:h-80" aria-label="Privacy Policy">
+
+  <!-- Primary gradient (calm, trustworthy) -->
+  <div class="absolute inset-0"
+       style="background: linear-gradient(
+         90deg,
+         #0f172a 0%,
+         #1f2937 40%,
+         #0ea5a6 100%
+       );">
+  </div>
+
+  <!-- Subtle light texture (very restrained for legal pages) -->
+  <div class="absolute inset-0 opacity-20"
+       style="background-image:
+         radial-gradient(circle at 25% 30%, rgba(255,255,255,.25), transparent 45%),
+         radial-gradient(circle at 75% 70%, rgba(255,255,255,.15), transparent 55%);">
+  </div>
+
+  <!-- Soft contrast veil -->
+  <div class="absolute inset-0"
+       style="background: rgba(15,23,42,.25);">
+  </div>
+
+  <!-- Content -->
+  <div class="relative h-full mx-auto max-w-7xl px-6 flex items-center justify-center text-center text-white">
+    <div>
+      <p class="text-sm font-semibold tracking-wide text-white/80">
+        Legal
+      </p>
+      <h1 class="mt-2 text-4xl md:text-5xl font-semibold drop-shadow-sm">
+        Privacy Policy
+      </h1>
+    </div>
+  </div>
+</section>
+
+  <section class="max-w-4xl mx-auto py-12 px-4 space-y-6 text-slate-700">
+    <p><strong>Effective date:</strong> May 30, 2025</p>
+    <p>
+      Roamly (“we,” “us,” or “our”) is committed to protecting your privacy. This policy explains how we collect, use,
+      share, and safeguard information when you use our website and services.
+    </p>
+
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+      <p class="font-semibold">Quick note on our model</p>
+      <p class="mt-1">
+        Roamly is built around traveler trust. We do not sell paid boosts in rankings. Business features (like claiming a profile)
+        are separate from traveler recommendations. Learn more on our
+        <a href="{% url 'home:neutrality_ads' %}" class="text-[var(--sea-teal)] underline">Neutrality &amp; Trust (Bias Firewall)</a> page.
+      </p>
+    </div>
+
+    <!-- 1. Information We Collect -->
+    <h2 class="text-2xl font-semibold mt-8">1. Information We Collect</h2>
+
+    <h3 class="text-xl font-semibold mt-4">1.1 Information You Provide</h3>
+    <ul class="list-disc list-inside ml-6 space-y-1">
+      <li><strong>Account:</strong> name, username, email, password, profile picture.</li>
+      <li><strong>Profile:</strong> bio, travel preferences, interests.</li>
+      <li><strong>Content:</strong> reviews, ratings, photos, comments, saved itineraries, and other content you submit.</li>
+      <li><strong>Support:</strong> messages sent via contact forms or email.</li>
+      <li><strong>Business tools (if applicable):</strong> information provided to claim or manage a business profile, including contact info and proof of authority/ownership.</li>
+    </ul>
+
+    <h3 class="text-xl font-semibold mt-4">1.2 Automatic &amp; Technical Data</h3>
+    <ul class="list-disc list-inside ml-6 space-y-1">
+      <li><strong>Usage:</strong> pages viewed, actions taken, time on page, clicks, referring/exit pages.</li>
+      <li><strong>Device/Browser:</strong> IP address, browser type/version, device identifiers.</li>
+      <li><strong>Cookies &amp; similar tech:</strong> session cookies and analytics to operate, secure, and improve the site.</li>
+      <li><strong>Location signals:</strong> if you allow location or provide a destination, we may use it to tailor results.</li>
+    </ul>
+
+    <!-- 2. How We Use Data -->
+    <h2 class="text-2xl font-semibold mt-8">2. How We Use Your Information</h2>
+    <ul class="list-disc list-inside ml-6 space-y-1">
+      <li>Provide, personalize, and improve features (Guides, Planner, reviews, social features, business pages).</li>
+      <li>Authenticate, secure the service, and prevent fraud or abuse.</li>
+      <li>Send transactional emails (e.g., password resets) and optional product updates.</li>
+      <li>Analyze performance and fix issues (aggregated/analytics data).</li>
+      <li>Enforce our <a href="{% url 'home:terms_conditions' %}" class="text-[var(--sea-teal)] underline">Terms &amp; Conditions</a>.</li>
+    </ul>
+
+    <!-- 3. Sharing -->
+    <h2 class="text-2xl font-semibold mt-8">3. Sharing &amp; Disclosure</h2>
+    <ul class="list-disc list-inside ml-6 space-y-1">
+      <li><strong>Public content:</strong> reviews, photos, and profile elements you choose to make public are visible to others.</li>
+      <li><strong>Service providers:</strong> hosting, analytics, email, storage, customer support, and payment processing (e.g., Stripe).</li>
+      <li><strong>AI service providers:</strong> if you use AI features (like guide generation), prompts and outputs may be processed by trusted vendors to provide the feature. We do not sell your personal information.</li>
+      <li><strong>Legal:</strong> to comply with law, protect rights, safety, or investigate abuse.</li>
+      <li><strong>Business transfers:</strong> in a merger, acquisition, or asset sale, data may transfer under this policy.</li>
+    </ul>
+
+    <!-- 4. Cookies -->
+    <h2 class="text-2xl font-semibold mt-8">4. Cookies &amp; Tracking</h2>
+    <p>
+      We use cookies and similar technologies to operate core features (e.g., sign-in, security) and to understand usage (analytics).
+      You can control cookies via your browser; disabling some may limit functionality.
+    </p>
+
+    <!-- 5. Security -->
+    <h2 class="text-2xl font-semibold mt-8">5. Data Security</h2>
+    <p>
+      We employ industry-standard safeguards (encryption in transit, access controls). No system is 100% secure; please
+      use strong, unique passwords and keep your credentials safe.
+    </p>
+
+    <!-- 6. No Ads / No Affiliate Links -->
+    <h2 class="text-2xl font-semibold mt-8">6. Advertising, Affiliates &amp; Paid Influence</h2>
+    <p>
+      Roamly is designed to minimize conflicts of interest. We do not sell paid boosts that change traveler recommendations or Top Picks.
+      We do not run third-party behavioral advertising on Roamly. If our approach changes in the future, we will update this policy and our
+      <a href="{% url 'home:neutrality_ads' %}" class="text-[var(--sea-teal)] underline">Bias Firewall</a> page before changes take effect.
+    </p>
+
+    <!-- 7. Children -->
+    <h2 class="text-2xl font-semibold mt-8">7. Children’s Privacy</h2>
+    <p>
+      Our services are not directed to children under 13. We do not knowingly collect personal information from minors.
+      If you believe a child has provided us information, please
+      <a href="{% url 'home:contact' %}" class="text-[var(--sea-teal)] underline">contact us</a> for removal.
+    </p>
+
+    <!-- 8. Your Choices & Rights -->
+    <h2 class="text-2xl font-semibold mt-8">8. Your Choices &amp; Rights</h2>
+    <ul class="list-disc list-inside ml-6 space-y-1">
+      <li><strong>Access/Update:</strong> view or edit most data in your account or by contacting us.</li>
+      <li><strong>Email preferences:</strong> unsubscribe from marketing messages; transactional emails will still be sent.</li>
+      <li><strong>Cookies:</strong> manage via your browser settings.</li>
+      <li><strong>Deletion/Portability:</strong> you may request deletion or a copy of your data where applicable law provides these rights.</li>
+      <li><strong>State/Regional rights:</strong> certain US states and regions (e.g., EU/UK) provide additional rights such as opting out of sale/share of personal information. You can submit requests via our
+          <a href="{% url 'home:contact' %}" class="text-[var(--sea-teal)] underline">Contact</a> page.</li>
+    </ul>
+
+    <!-- 9. Data Retention -->
+    <h2 class="text-2xl font-semibold mt-8">9. Data Retention</h2>
+    <p>
+      We retain personal data only as long as necessary to provide the service and for legitimate business or legal
+      purposes (e.g., security, accounting). We also retain aggregated, non-identifying data for analytics.
+    </p>
+
+    <!-- 10. International Transfers -->
+    <h2 class="text-2xl font-semibold mt-8">10. International Data Transfers</h2>
+    <p>
+      Depending on your location, your data may be processed in countries with different data protection laws.
+      Where required, we use appropriate safeguards for such transfers.
+    </p>
+
+    <!-- 11. Changes -->
+    <h2 class="text-2xl font-semibold mt-8">11. Changes to This Policy</h2>
+    <p>
+      We may update this policy from time to time. If changes are material, we’ll notify you by email or with a notice
+      on the site. The “Effective date” above will be updated.
+    </p>
+
+    <!-- 12. Contact -->
+    <h2 class="text-2xl font-semibold mt-8">12. Contact Us</h2>
+    <p>
+      Questions or requests? Reach us via the <a href="{% url 'home:contact' %}" class="text-[var(--sea-teal)] underline">Contact</a> page
+      or email <a href="mailto:privacy@roamlytravel.co" class="text-[var(--sea-teal)] underline">privacy@roamlytravel.co</a>.
+    </p>
+  </section>
+{% endblock %}

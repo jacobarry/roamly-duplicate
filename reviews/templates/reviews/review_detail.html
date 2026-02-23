@@ -1,0 +1,331 @@
+{# templates/reviews/review_detail.html #}
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ review.place_name }} Review | Roamly{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto py-12 px-4">
+
+  {# CSRF token hidden for AJAX voting #}
+  <input type="hidden" id="csrfToken" value="{{ csrf_token }}">
+
+  <!-- Header -->
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-[var(--charcoal-gray)]">
+      {{ review.place_name }}
+    </h1>
+    <p class="text-sm text-gray-500">
+      {{ review.category.name }} • {{ review.created_at|date:"F j, Y" }}
+    </p>
+  </header>
+
+  <!-- Main Review Card -->
+  <div class="bg-white rounded-xl shadow p-6 mb-10">
+
+    {# Photo if provided #}
+    {% if review.photo %}
+      <img
+        src="{{ review.photo.url }}"
+        alt="Review photo"
+        class="w-full h-64 object-cover rounded-lg mb-6"
+      />
+    {% endif %}
+
+    <!-- Reviewer Info -->
+    <div class="flex items-center gap-4 mb-6">
+      {% if review.user.profile.profile_picture %}
+        <img
+          src="{{ review.user.profile.profile_picture.url }}"
+          alt="Avatar"
+          class="h-12 w-12 rounded-full object-cover border"
+        />
+      {% else %}
+        <img
+          src="{% static 'images/default-avatar.png' %}"
+          alt="Default Avatar"
+          class="h-12 w-12 rounded-full object-cover border"
+        />
+      {% endif %}
+      <div>
+        <a
+          href="{% url 'users:public_profile' review.user.profile.public_slug %}"
+          class="text-md font-semibold text-[var(--soft-teal)] hover:underline"
+        >
+          {{ review.user.profile.first_name }}
+          {{ review.user.profile.last_name|slice:":1" }}.
+        </a>
+        <p class="text-xs text-gray-500">{{ review.user.email }}</p>
+      </div>
+    </div>
+
+    <!-- Review Snapshot (fixed fields) -->
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-[var(--burnt-orange)] mb-3">Review Snapshot</h2>
+      <ul class="space-y-2 text-gray-700">
+        <li>
+          <strong>Location (City, State/Province, Country):</strong>
+          {{ review.city_state_country }}
+        </li>
+        {% if review.visit_date %}
+          <li>
+            <strong>Date of Visit:</strong> {{ review.visit_date|date:"F j, Y" }}
+          </li>
+        {% endif %}
+        {% if review.price_range %}
+          <li>
+            <strong>Price Range:</strong> {{ review.price_range }}
+          </li>
+        {% endif %}
+        <li>
+          <strong>Would You Recommend?</strong>
+          {% if review.recommend %}Yes{% else %}No{% endif %}
+        </li>
+        {% if review.pros %}
+          <li>
+            <strong>Pros:</strong> {{ review.pros }}
+          </li>
+        {% endif %}
+        {% if review.cons %}
+          <li>
+            <strong>Cons:</strong> {{ review.cons }}
+          </li>
+        {% endif %}
+        <li>
+          <strong>Trip Worthiness:</strong> {{ review.get_trip_worthiness_display }}
+        </li>
+      </ul>
+    </section>
+
+    <!-- Full Text Content -->
+    <section class="mb-6">
+      <h2 class="text-xl font-semibold text-[var(--burnt-orange)] mb-3">What They Said</h2>
+      <p class="text-lg text-gray-800 leading-relaxed">{{ review.content }}</p>
+    </section>
+
+    <!-- In-Depth (Dynamic) Category Questions & Answers -->
+    {% if review.answers.exists %}
+      <section class="mb-6">
+        <h2 class="text-xl font-semibold text-[var(--burnt-orange)] mb-3">
+          In-Depth Questions
+        </h2>
+        {% for answer in review.answers.all %}
+          <div class="mb-4">
+            <p class="text-sm text-gray-500 font-semibold">
+              {{ answer.question.question_text }}
+            </p>
+            <p class="text-gray-800">{{ answer.answer_text }}</p>
+          </div>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    <!-- Voting Buttons -->
+    <div class="flex gap-4 mt-4">
+      <button
+        id="upvoteBtn"
+        data-url="{% url 'reviews:upvote_review' review.id %}"
+        class="text-green-600 hover:underline flex items-center focus:outline-none"
+      >
+        👍 <span id="upvoteCount" class="ml-1">{{ review.upvotes }}</span>
+      </button>
+
+      <button
+        id="downvoteBtn"
+        data-url="{% url 'reviews:downvote_review' review.id %}"
+        class="text-red-500 hover:underline flex items-center focus:outline-none"
+      >
+        👎 <span id="downvoteCount" class="ml-1">{{ review.downvotes }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Comments Section -->
+  <div class="max-w-5xl mx-auto space-y-8">
+
+    {# List existing comments #}
+    {% if review.comments.exists %}
+      <div>
+        <h2 class="text-2xl font-semibold text-[var(--charcoal-gray)] mb-4">
+          Comments
+        </h2>
+        <div class="space-y-6">
+          {% for comment in review.comments.all %}
+            <div class="border rounded-lg p-4 bg-white">
+              <div class="flex items-center gap-3 mb-2">
+                {% if comment.user.profile.profile_picture %}
+                  <img
+                    src="{{ comment.user.profile.profile_picture.url }}"
+                    alt="Avatar"
+                    class="h-8 w-8 rounded-full object-cover border"
+                  />
+                {% else %}
+                  <img
+                    src="{% static 'images/default-avatar.png' %}"
+                    alt="Default Avatar"
+                    class="h-8 w-8 rounded-full object-cover border"
+                  />
+                {% endif %}
+                <div>
+                  <a
+                    href="{% url 'users:public_profile' comment.user.profile.public_slug %}"
+                    class="text-sm font-semibold text-[var(--soft-teal)] hover:underline"
+                  >
+                    {{ comment.user.profile.first_name }} {{ comment.user.profile.last_name|slice:":1" }}.
+                  </a>
+                  <p class="text-xs text-gray-500">{{ comment.created_at|date:"F j, Y \a\t g:i A" }}</p>
+                </div>
+              </div>
+              <p class="text-gray-800">{{ comment.content }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <p class="text-gray-600 mb-6">
+        No comments yet. Be the first to comment!
+      </p>
+    {% endif %}
+
+    {# Comment form – only show if user is authenticated #}
+    {% if request.user.is_authenticated %}
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        {{ comment_form.non_field_errors }}
+        <div>
+          {{ comment_form.content.label_tag }}
+          {# Manually add classes; no add_class filter needed #}
+          {{ comment_form.content }}
+          <script>
+            // Immediately apply Tailwind classes to the textarea that Django rendered
+            document.addEventListener("DOMContentLoaded", () => {
+              const textarea = document.querySelector("textarea[name='content']");
+              if (textarea) {
+                textarea.classList.add(
+                  "w-full", "p-2", "border", "border-gray-300", "rounded-md", "focus:outline-none"
+                );
+                textarea.setAttribute("rows", "3");
+              }
+            });
+          </script>
+          {{ comment_form.content.errors }}
+        </div>
+        <div class="text-right">
+          <button
+            type="submit"
+            class="px-4 py-2 bg-[var(--soft-teal)] text-white rounded-md hover:bg-[var(--soft-teal)/90] transition"
+          >
+            Post Comment
+          </button>
+        </div>
+      </form>
+    {% else %}
+      <p class="text-gray-500 italic">Sign in to leave a comment.</p>
+    {% endif %}
+
+  </div>
+
+  <!-- Related & More from This User -->
+  <div class="grid md:grid-cols-2 gap-8 mt-12">
+    <section>
+      <h3 class="text-lg font-semibold text-[var(--charcoal-gray)] mb-3">
+        Other reviews in {{ review.city_state_country }}
+      </h3>
+      <ul class="space-y-2">
+        {% for r in related_reviews %}
+          <li>
+            <a
+              href="{% url 'reviews:detail' r.id %}"
+              class="text-[var(--soft-teal)] hover:underline"
+            >
+              {{ r.place_name }} • {{ r.category.name }}
+            </a>
+          </li>
+        {% empty %}
+          <li class="text-gray-400 text-sm">
+            No other reviews found in this location.
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section>
+      <h3 class="text-lg font-semibold text-[var(--charcoal-gray)] mb-3">
+        More from {{ review.user.profile.first_name }}
+      </h3>
+      <ul class="space-y-2">
+        {% for r in other_reviews_by_user %}
+          <li>
+            <a
+              href="{% url 'reviews:detail' r.id %}"
+              class="text-[var(--soft-teal)] hover:underline"
+            >
+              {{ r.place_name }} • {{ r.category.name }}
+            </a>
+          </li>
+        {% empty %}
+          <li class="text-gray-400 text-sm">
+            No other reviews by this user.
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const csrfToken     = document.getElementById("csrfToken").value;
+    const upvoteBtn     = document.getElementById("upvoteBtn");
+    const downvoteBtn   = document.getElementById("downvoteBtn");
+    const upCountSpan   = document.getElementById("upvoteCount");
+    const downCountSpan = document.getElementById("downvoteCount");
+
+    function sendVote(button) {
+      fetch(button.dataset.url, {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": csrfToken,
+          "Accept": "application/json"
+        }
+      })
+      .then(response =>
+        response.json().then(data => ({ status: response.status, body: data }))
+      )
+      .then(({ status, body }) => {
+        if (status !== 200) {
+          if (body.error) {
+            alert(body.error);
+          } else {
+            alert("Something went wrong. Please try again.");
+          }
+          return;
+        }
+        if (typeof body.upvotes !== "undefined") {
+          upCountSpan.textContent = body.upvotes;
+        }
+        if (typeof body.downvotes !== "undefined") {
+          downCountSpan.textContent = body.downvotes;
+        }
+      })
+      .catch(err => {
+        console.error("Error:", err);
+        alert("Unable to process vote. Please try again.");
+      });
+    }
+
+    upvoteBtn.addEventListener("click", e => {
+      e.preventDefault();
+      sendVote(upvoteBtn);
+    });
+
+    downvoteBtn.addEventListener("click", e => {
+      e.preventDefault();
+      sendVote(downvoteBtn);
+    });
+  });
+</script>
+{% endblock %}
+

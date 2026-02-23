@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Edit Profile | Roamly{% endblock %}
+
+{% block nav %}
+  {% include 'navbar_user.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-cover bg-center py-12 px-4" style="background-image: url('{% static 'images/signin.jpg' %}');">
+  <div class="max-w-3xl mx-auto bg-white shadow rounded-lg p-8">
+    <h1 class="text-3xl font-bold text-[var(--charcoal-gray)] mb-6">Edit Your Profile</h1>
+
+    {# --- Non-field errors (e.g., server-side) --- #}
+    {% if form.non_field_errors %}
+      <div class="mb-4 rounded border border-red-200 bg-red-50 text-red-800 p-3 text-sm">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">First Name</label>
+          {{ form.first_name|add_class:"w-full border rounded-md px-3 py-2 focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.first_name.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.first_name.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Last Name</label>
+          {{ form.last_name|add_class:"w-full border rounded-md px-3 py-2 focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.last_name.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.last_name.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+
+        {# Optional: display_name if your model includes it #}
+        {% if form.display_name %}
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700">Display Name</label>
+          {{ form.display_name|add_class:"w-full border rounded-md px-3 py-2 focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.display_name.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.display_name.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700">Hometown</label>
+          {{ form.hometown|add_class:"w-full border rounded-md px-3 py-2 focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.hometown.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.hometown.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700">Favorite Location</label>
+          {{ form.favorite_location|add_class:"w-full border rounded-md px-3 py-2 focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.favorite_location.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.favorite_location.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700">Bucket List Trip</label>
+          {{ form.bucket_list_trip|add_class:"w-full border rounded-md px-3 py-2 focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.bucket_list_trip.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.bucket_list_trip.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+
+        {# Tagline if present on your Profile #}
+        {% if form.tagline %}
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700">Tagline</label>
+          {{ form.tagline|add_class:"w-full border rounded-md px-3 py-2 focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.tagline.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.tagline.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        {# Preferred Travel Types — manual checkbox UI #}
+        {% if form.travel_types %}
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Travel Type(s)</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {% for value, label in form.travel_types.field.choices %}
+              <label class="cursor-pointer block">
+                <input
+                  type="checkbox"
+                  name="{{ form.travel_types.name }}"
+                  value="{{ value }}"
+                  class="hidden peer"
+                  {% if value in form.travel_types.value %}checked{% endif %}>
+                <span class="block w-full text-center px-4 py-2 rounded-full border border-gray-300 text-sm font-medium
+                            text-gray-700 bg-white hover:bg-[var(--soft-teal)] hover:text-white
+                            peer-checked:bg-[var(--burnt-orange)] peer-checked:text-white transition">
+                  {{ label }}
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+          {% if form.travel_types.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.travel_types.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Bio</label>
+        {{ form.bio|add_class:"w-full border rounded-md px-3 py-2 h-32 focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+        {% if form.bio.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.bio.errors|join:", " }}</p>
+        {% endif %}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {# ===== Profile Picture (be tolerant of field name differences) ===== #}
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Profile Picture</label>
+
+          {% with p=form.instance %}
+            {% with current=p.profile_picture|default:p.avatar|default:p.photo|default:p.image %}
+              {% if current %}
+                <img src="{{ current.url }}" alt="Current Profile Picture" class="w-32 h-32 object-cover rounded-full mb-2">
+              {% endif %}
+            {% endwith %}
+          {% endwith %}
+
+          {% if form.profile_picture %}
+            {{ form.profile_picture|add_class:"block w-full text-sm border rounded-md p-2" }}
+          {% elif form.avatar %}
+            {{ form.avatar|add_class:"block w-full text-sm border rounded-md p-2" }}
+          {% elif form.photo %}
+            {{ form.photo|add_class:"block w-full text-sm border rounded-md p-2" }}
+          {% elif form.image %}
+            {{ form.image|add_class:"block w-full text-sm border rounded-md p-2" }}
+          {% else %}
+            <p class="text-sm text-gray-500">No profile picture field found on form.</p>
+          {% endif %}
+
+          {% if form.profile_picture and form.profile_picture.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.profile_picture.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+
+        {# ===== Cover Photo (also tolerant to field names) ===== #}
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Cover Photo</label>
+
+          {% with p=form.instance %}
+            {% with current=p.cover_photo|default:p.cover|default:p.header_image|default:p.banner_image %}
+              {% if current %}
+                <img src="{{ current.url }}" alt="Current Cover Photo" class="w-full h-32 object-cover rounded mb-2">
+              {% endif %}
+            {% endwith %}
+          {% endwith %}
+
+          {% if form.cover_photo %}
+            {{ form.cover_photo|add_class:"block w-full text-sm border rounded-md p-2" }}
+          {% elif form.cover %}
+            {{ form.cover|add_class:"block w-full text-sm border rounded-md p-2" }}
+          {% elif form.header_image %}
+            {{ form.header_image|add_class:"block w-full text-sm border rounded-md p-2" }}
+          {% elif form.banner_image %}
+            {{ form.banner_image|add_class:"block w-full text-sm border rounded-md p-2" }}
+          {% else %}
+            <p class="text-sm text-gray-500">No cover photo field found on form.</p>
+          {% endif %}
+
+          {% if form.cover_photo and form.cover_photo.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.cover_photo.errors|join:", " }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="submit" class="bg-[var(--soft-teal)] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[var(--burnt-orange)] transition">
+          Update Profile
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

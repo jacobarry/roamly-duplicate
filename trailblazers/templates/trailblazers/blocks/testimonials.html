@@ -1,0 +1,20 @@
+{% with props=block.props %}
+  <div class="mb-8">
+    <h2 class="text-xl font-semibold mb-4 text-center">
+      {{ props.title|default_if_none:"What People Are Saying" }}
+    </h2>
+
+    {% if props.items %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% for t in props.items %}
+          <div class="bg-white shadow p-4 rounded-xl border">
+            <p class="italic text-gray-700 mb-2">“{{ t.text }}”</p>
+            <p class="text-sm text-right text-gray-500">— {{ t.author }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center text-gray-500">No testimonials added yet.</p>
+    {% endif %}
+  </div>
+{% endwith %}

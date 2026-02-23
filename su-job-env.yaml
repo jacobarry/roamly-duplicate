@@ -1,0 +1,15 @@
+DJANGO_SETTINGS_MODULE: roamly_project.settings
+DEBUG: "False"
+SECRET_KEY: J8dVh3rZp2Qf7Yx9N0Ls4Wm1Tc5Bk8Ua6Pi3Go7Sz2Xv9Rd5Cf1Ha4Lj8Nq2Te6
+DB_ENGINE: django.db.backends.postgresql
+DB_NAME: roamly
+DB_USER: roamly
+DB_PASSWORD: CsJd9hOUgN6tQJXyeCYh
+DB_HOST: /cloudsql/iron-entropy-458223-j8:us-central1:roamly-db
+USE_X_FORWARDED_HOST: "1"
+GOOGLE_CLOUD_PROJECT: iron-entropy-458223-j8
+DJANGO_ALLOWED_HOSTS: ".a.run.app, .run.app"
+DJANGO_CSRF_TRUSTED_ORIGINS: "https://*.a.run.app, https://*.run.app"
+DJANGO_SUPERUSER_USERNAME: "jacob@roamlytravel.co"
+DJANGO_SUPERUSER_EMAIL: "jacob@roamlytravel.co"
+DJANGO_SUPERUSER_PASSWORD: "January11,2014!@#?"

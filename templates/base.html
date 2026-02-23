@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- SEO -->
+  <title>{% block title %}Roamly — Plan trips in minutes (AI that shows its work){% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Transparent, unbiased AI + real traveler insight and a drag-and-drop planner. Turn ideas into explainable guides and shareable Trip Cards.{% endblock %}">
+  <meta name="robots" content="{% block robots %}index,follow{% endblock %}">
+  {% block canonical %}<link rel="canonical" href="{{ request.build_absolute_uri }}">{% endblock %}
+
+  <!-- Open Graph / Twitter (kept image-less to avoid static lookups) -->
+  {% block open_graph %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Roamly">
+    <meta property="og:title" content="{% block og_title %}Roamly — Plan trips in minutes (AI that shows its work){% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Plan confidently with explainable AI, real reviews, and a drag-and-drop planner. Ads never affect recommendations.{% endblock %}">
+    <meta property="og:url" content="{% block og_url %}{{ request.build_absolute_uri }}{% endblock %}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{% block tw_title %}Roamly — Plan trips in minutes{% endblock %}">
+    <meta name="twitter:description" content="{% block tw_description %}Explainable AI + real traveler insight + a drag-and-drop planner.{% endblock %}">
+  {% endblock %}
+
+  <!-- Icon: inline SVG to avoid static -->
+  <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml;utf8,
+        <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+          <rect width='64' height='64' rx='8' fill='%230EA5A6'/>
+          <text x='50%' y='55%' font-size='36' text-anchor='middle'
+                fill='white' font-family='Arial,Helvetica,sans-serif'>R</text>
+        </svg>">
+  <meta name="theme-color" content="#0EA5A6">
+
+  <!-- Tailwind (CDN) -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --soft-teal:      #0EA5A6;
+      --burnt-orange:   #F97316;
+      --charcoal-gray:  #1F2937;
+      --sea-teal:       var(--soft-teal);
+      --sunset-coral:   var(--burnt-orange);
+      --midnight-navy:  #0F172A;
+      --sand:           #F1F5F9;
+      --ink:            #111827;
+    }
+  </style>
+
+  <!-- Structured data (no logo image to avoid static) -->
+  {% block structured_data %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Roamly","url":"https://roamlytravel.co/"}
+  </script>
+  {% endblock %}
+
+  {% block head_extra %}{% endblock %}
+  {% block styles %}{% endblock %}
+</head>
+
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 rounded-md bg-white px-3 py-2 text-sm font-medium text-slate-900 shadow">
+    Skip to content
+  </a>
+
+  {% block nav %}
+    {% if user.is_authenticated %}
+      {% include "navbar_user.html" %}
+    {% else %}
+      {% include "navbar_main.html" %}
+    {% endif %}
+  {% endblock %}
+
+  <main id="main-content" class="flex-1 {{ main_class|default:'' }}">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-auto bg-slate-900 py-10 text-slate-100" role="contentinfo" aria-labelledby="footer-title">
+    <div class="container mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 md:grid-cols-3">
+      <h2 id="footer-title" class="sr-only">Site footer</h2>
+
+      <!-- Left: Brand -->
+      <div aria-labelledby="footer-brand">
+        <h3 id="footer-brand" class="mb-2 text-lg font-bold">Roamly</h3>
+        <p class="text-sm">&copy; {% now "Y" %} Roamly. All rights reserved.</p>
+        <div class="mt-4 flex items-center space-x-4 text-sm">
+          <a href="https://facebook.com/roamly" target="_blank" rel="noopener" class="hover:text-slate-300">Facebook</a>
+          <a href="https://twitter.com/roamly"  target="_blank" rel="noopener" class="hover:text-slate-300">Twitter</a>
+          <a href="https://instagram.com/roamly" target="_blank" rel="noopener" class="hover:text-slate-300">Instagram</a>
+        </div>
+      </div>
+
+      <!-- Middle: Company -->
+      <nav aria-labelledby="footer-company">
+        <h3 id="footer-company" class="mb-2 text-lg font-bold">Company</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="{% url 'home:about_roamly' %}" class="hover:text-slate-300">About Us</a></li>
+          <li><a href="{% url 'home:contact' %}" class="hover:text-slate-300">Contact Us</a></li>
+          <li><a href="{% url 'home:neutrality_ads' %}" class="hover:text-slate-300">Neutrality &amp; Ads (Bias Firewall)</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right: Legal -->
+      <nav aria-labelledby="footer-legal">
+        <h3 id="footer-legal" class="mb-2 text-lg font-bold">Legal</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="{% url 'home:privacy_policy' %}" class="hover:text-slate-300">Privacy Policy</a></li>
+          <li><a href="{% url 'home:terms_conditions' %}" class="hover:text-slate-300">Terms &amp; Conditions</a></li>
+          <li><a href="{% url 'home:faqs' %}" class="hover:text-slate-300">FAQs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      if (dropdown) dropdown.classList.toggle('hidden');
+    }
+    window.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('dropdown');
+      if (!dropdown) return;
+      if (!e.target.closest('[data-dropdown-root]')) {
+        dropdown.classList.add('hidden');
+      }
+    });
+  </script>
+
+  <!-- ✅ Place Autocomplete helper (single source of truth) -->
+  <script src="{% static 'js/places_autocomplete.js' %}"></script>
+
+  {% block analytics %}{% endblock %}
+  {% block scripts %}{% endblock %}
+  {% block extra_js %}{% endblock %}
+
+  <div id="modal-root"></div>
+</body>
+</html>

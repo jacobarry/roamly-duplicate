@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Businesses — Claim your page on Roamly{% endblock %}
+{% block meta_description %}
+Roamly helps great businesses earn trust with travelers through authenticity, verification, and insight—not pay-to-play rankings. Claim your page and join Founding Businesses.
+{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO — Roamly Brand Standard (Business variant, CDN-safe) -->
+<!-- HERO — Roamly Brand Standard (Business, lightened) -->
+<section class="relative overflow-hidden h-96 md:h-[28rem]" aria-label="Businesses hero">
+
+  <!-- Brand-first gradient (lighter, visible) -->
+  <div class="absolute inset-0"
+       style="background: linear-gradient(
+         90deg,
+         #0ea5a6 0%,
+         #14b8a6 35%,
+         #f59e0b 70%,
+         #f97316 100%
+       );">
+  </div>
+
+  <!-- Soft depth (NO black) -->
+  <div class="absolute inset-0"
+       style="background-image:
+         radial-gradient(circle at 20% 25%, rgba(255,255,255,.35), transparent 45%),
+         radial-gradient(circle at 80% 35%, rgba(255,255,255,.25), transparent 50%);">
+  </div>
+
+  <!-- Optional contrast veil (very light) -->
+  <div class="absolute inset-0"
+       style="background: rgba(15,23,42,.15);">
+  </div>
+
+  <!-- Content -->
+  <div class="relative h-full mx-auto max-w-7xl px-6 flex items-center text-white">
+    <div class="max-w-3xl">
+      <p class="text-sm font-semibold tracking-wide text-white/90">
+        For businesses
+      </p>
+
+      <h1 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight">
+        A trusted place to be discovered — without pay-to-play rankings.
+      </h1>
+
+      <p class="mt-4 text-lg text-white/95">
+        Roamly is built for travelers who want real insight, not ad clutter.
+        Businesses win by being <strong>verified</strong>, responsive, and helpful —
+        not by buying a higher rating.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#founding"
+           class="rounded-xl bg-white text-[var(--soft-teal)] px-5 py-3 font-semibold hover:bg-white/90">
+          Become a Founding Business
+        </a>
+
+        <a href="#what-you-get"
+           class="rounded-xl bg-white/15 px-5 py-3 text-white font-semibold ring-1 ring-inset ring-white/40 hover:bg-white/20">
+          See what you get
+        </a>
+      </div>
+
+      <p class="mt-4 text-sm text-white/90">
+        Questions?
+        <a class="underline underline-offset-4" href="{% url 'home:contact' %}">
+          Contact us
+        </a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section id="what-you-get" class="bg-white">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl sm:text-3xl font-semibold text-slate-900">
+      What you get when you claim your page
+    </h2>
+    <p class="mt-3 max-w-3xl text-slate-700">
+      Claiming is about accuracy, trust, and insight — not boosting your ranking.
+    </p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold">Verified ownership badge</h3>
+        <p class="mt-2 text-slate-700">
+          Show travelers this page is managed by the real business.
+          <span class="text-slate-500">(Coming soon.)</span>
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold">Edit your details</h3>
+        <p class="mt-2 text-slate-700">
+          Hours, photos, amenities, booking links, and key details — kept current.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold">Respond to reviews</h3>
+        <p class="mt-2 text-slate-700">
+          Thank guests, address issues, and demonstrate service standards publicly.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold">Actionable insights</h3>
+        <p class="mt-2 text-slate-700">
+          Understand themes, sentiment, and what travelers consistently ask for.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold">No pay-to-rank</h3>
+        <p class="mt-2 text-slate-700">
+          Rankings cannot be purchased. Trust is the product.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold">Founding spotlight</h3>
+        <p class="mt-2 text-slate-700">
+          Early supporters are highlighted in Roamly’s business directory.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDING -->
+<section id="founding" class="bg-white">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl sm:text-3xl font-semibold text-slate-900">
+      Founding Businesses
+    </h2>
+    <p class="mt-3 max-w-3xl text-slate-700">
+      We’re opening a small founding cohort as we build the business toolkit.
+    </p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="font-semibold">#1–50</h3>
+        <p class="mt-2"><strong>Free forever</strong></p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="font-semibold">#51–100</h3>
+        <p class="mt-2"><strong>Discounted year one</strong></p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="font-semibold">After launch</h3>
+        <p class="mt-2">Standard pricing</p>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-2xl bg-slate-50 border border-slate-200 p-6">
+      <h3 class="text-lg font-semibold">Interested?</h3>
+      <p class="mt-2 text-slate-700">
+        We’re onboarding manually to keep verification and support tight.
+      </p>
+
+      <div class="mt-4 flex gap-3 flex-wrap">
+        <a href="{% url 'home:contact' %}"
+           class="rounded-xl bg-[var(--sea-teal)] px-5 py-3 text-white font-semibold hover:opacity-90">
+          Contact us to join
+        </a>
+        <a href="{% url 'home:faqs' %}"
+           class="rounded-xl bg-white px-5 py-3 text-slate-900 font-semibold ring-1 ring-slate-200 hover:bg-slate-100">
+          Read FAQs
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

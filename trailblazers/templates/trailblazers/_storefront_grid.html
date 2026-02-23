@@ -1,0 +1,42 @@
+{# Expect: tb_products, tb_services in context #}
+<section class="mt-10">
+  <h2 class="text-2xl font-bold text-[var(--charcoal-gray)]">Storefront</h2>
+  {% if tb_products %}
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for p in tb_products %}
+        <article class="bg-white rounded-lg shadow overflow-hidden">
+          {% if p.image %}<img src="{{ p.image.url }}" alt="" class="h-40 w-full object-cover">{% endif %}
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">{{ p.title }}</h3>
+            {% if p.short_desc %}<p class="text-sm text-gray-600 mt-1">{{ p.short_desc }}</p>{% endif %}
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold">${{ p.price_cents|floatformat:-2|divisibleby:100|yesno:"0,0" }}</span>
+              {% if p.external_url %}
+                <a href="{{ p.external_url }}" target="_blank" rel="noopener" class="text-[var(--soft-teal)] hover:underline">View</a>
+              {% elif p.digital_file %}
+                <a href="{{ p.digital_file.url }}" class="text-[var(--soft-teal)] hover:underline">Download</a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if tb_services %}
+    <h3 class="text-xl font-semibold mt-10">Services</h3>
+    <ul class="mt-4 space-y-3">
+      {% for s in tb_services %}
+        <li class="bg-white p-5 rounded-lg shadow flex items-center justify-between">
+          <div>
+            <div class="font-semibold">{{ s.title }}</div>
+            <div class="text-sm text-gray-600">{{ s.duration_minutes }} min · ${{ s.price_cents|floatformat:-2|divisibleby:100|yesno:"0,0" }}</div>
+          </div>
+          {% if s.booking_url %}
+            <a href="{{ s.booking_url }}" target="_blank" rel="noopener" class="px-4 py-2 bg-[var(--soft-teal)] text-white rounded-md">Book</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>

@@ -1,0 +1,44 @@
+{% extends "social/messages_base.html" %}
+{% block title %}Trash — Messages{% endblock %}
+
+{% block mail_body %}
+<div class="rounded-2xl border border-slate-200 bg-white">
+  <div class="px-4 py-3 border-b text-sm text-slate-600">Trash</div>
+  <div class="divide-y">
+    {% for tp in rows %}
+      {% with t=tp.thread %}
+      <div class="px-4 py-3">
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <div class="font-medium truncate">{{ t.subject|default:"(No subject)" }}</div>
+            <div class="text-xs text-slate-500 truncate">
+              {% for p in t.threadparticipant_set.all %}
+                {% if p.user_id != request.user.id %}
+                  {% if forloop.first %}With {% endif %}
+                  {{ p.user.profile.display_name|default:p.user.email }}{% if not forloop.last %}, {% endif %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+          <div class="text-xs text-slate-500 whitespace-nowrap">{{ t.last_message_at|timesince }} ago</div>
+        </div>
+
+        <div class="mt-2 flex items-center gap-2">
+          <form action="{% url 'social:messages_thread_restore' t.id %}" method="post">
+            {% csrf_token %}
+            <button class="rounded-lg border px-3 py-1.5 hover:bg-slate-50">Restore</button>
+          </form>
+          <form action="{% url 'social:messages_thread_delete_hard' t.id %}" method="post"
+                onsubmit="return confirm('Delete this conversation permanently?');">
+            {% csrf_token %}
+            <button class="rounded-lg border border-red-300 px-3 py-1.5 text-red-600 hover:bg-red-50">Delete</button>
+          </form>
+        </div>
+      </div>
+      {% endwith %}
+    {% empty %}
+      <div class="px-4 py-8 text-center text-slate-500">Trash is empty.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

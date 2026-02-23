@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Travel Crew — Address Book{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-6">
+  <h1 class="text-xl font-semibold text-slate-900">Address Book</h1>
+  <p class="text-slate-600 mt-1">Your Travel Crew (followers and following)</p>
+
+  <div class="mt-4">
+    <input id="crew-search" type="text" placeholder="Search your crew…"
+           class="w-full rounded-lg border border-slate-300 px-3 py-2">
+  </div>
+
+  <div id="crew-list" class="mt-4 grid gap-3">
+    {% for p in profiles %}
+      <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3">
+        <div class="flex items-center gap-3">
+          {% if p.profile_picture %}
+            <img src="{{ p.profile_picture.url }}" class="h-10 w-10 rounded-full object-cover border" alt="">
+          {% else %}
+            <div class="h-10 w-10 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-semibold">
+              {{ p.display_name|default:p.user.email|slice:":1"|upper }}
+            </div>
+          {% endif %}
+          <div class="min-w-0">
+            <div class="font-medium truncate">
+              {{ p.display_name|default:p.user.email }}
+            </div>
+            <div class="text-xs text-slate-500 truncate">
+              {% if p.public_slug %}@{{ p.public_slug }}{% else %}{{ p.user.email }}{% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          {% if p.public_slug %}
+            <a href="{% url 'users:public_profile' p.public_slug %}"
+               class="text-sm rounded-lg border border-slate-300 px-2 py-1 hover:bg-slate-50">Profile</a>
+            <a href="{% url 'social:messages_compose' %}?to=@{{ p.public_slug }}"
+               class="text-sm rounded-lg bg-[var(--sea-teal)] text-white px-3 py-1 hover:opacity-90">Message</a>
+          {% else %}
+            <a href="{% url 'social:messages_compose' %}?to={{ p.user.email|urlencode }}"
+               class="text-sm rounded-lg bg-[var(--sea-teal)] text-white px-3 py-1 hover:opacity-90">Message</a>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <div class="text-slate-500">No one in your Travel Crew yet.</div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+(function(){
+  const input = document.getElementById('crew-search');
+  const list  = document.getElementById('crew-list');
+  if(!input || !list) return;
+
+  let t = null;
+  input.addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(async () => {
+      const q = input.value.trim();
+      const url = new URL("{% url 'social:crew_search_api' %}", window.location.origin);
+      if(q) url.searchParams.set('q', q);
+      const res = await fetch(url, {credentials:'same-origin'});
+      if(!res.ok) return;
+      const data = await res.json();
+
+      list.innerHTML = (data.results || []).map(r => `
+        <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3">
+          <div class="flex items-center gap-3">
+            ${r.avatar ? `<img src="${r.avatar}" class="h-10 w-10 rounded-full object-cover border" alt="">`
+                        : `<div class="h-10 w-10 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-semibold">${(r.label||'X').slice(0,1).toUpperCase()}</div>`}
+            <div class="min-w-0">
+              <div class="font-medium truncate">${r.label || r.email}</div>
+              <div class="text-xs text-slate-500 truncate">${r.slug ? '@'+r.slug : r.email}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            ${r.slug ? `<a href="/users/p/${encodeURIComponent(r.slug)}/"
+                          class="text-sm rounded-lg border border-slate-300 px-2 py-1 hover:bg-slate-50">Profile</a>` : ``}
+            <a href="{% url 'social:messages_compose' %}?to=${r.slug ? '@'+encodeURIComponent(r.slug) : encodeURIComponent(r.email)}"
+               class="text-sm rounded-lg bg-[var(--sea-teal)] text-white px-3 py-1 hover:opacity-90">Message</a>
+          </div>
+        </div>
+      `).join('') || `<div class="text-slate-500">No matches.</div>`;
+    }, 150);
+  });
+})();
+</script>
+{% endblock %}

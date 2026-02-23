@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ tip.title }} | Insights{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div class="flex items-start gap-4">
+      <div class="flex flex-col items-center">
+        {% if request.user.is_authenticated %}
+          <form method="post" action="{% url 'insights:tip_vote' tip.pk %}">
+            {% csrf_token %}
+            <button type="submit"
+              class="inline-flex items-center justify-center h-10 w-10 rounded-md border
+                     {% if has_voted %}bg-[var(--soft-teal)] text-white border-[var(--soft-teal)]{% else %}bg-white text-gray-700 hover:bg-gray-50{% endif %}">
+              ▲
+            </button>
+          </form>
+        {% else %}
+          <a href="{% url 'users:sign_in' %}?next={{ request.path }}"
+             class="inline-flex items-center justify-center h-10 w-10 rounded-md border bg-white text-gray-700 hover:bg-gray-50"
+             title="Sign in to upvote">▲</a>
+        {% endif %}
+        <div class="mt-1 text-sm text-gray-600 text-center">{{ tip.upvotes }}</div>
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <h1 class="text-2xl font-bold text-gray-900">{{ tip.title }}</h1>
+        <div class="mt-1 text-sm text-gray-500">
+          {{ tip.location }} · Posted {{ tip.created_at|date:"M j, Y" }} by {{ tip.user.get_full_name|default:tip.user.email }}
+          {% if tip.user_id == request.user.id %}
+            · <a href="{% url 'insights:tip_edit' tip.pk %}" class="hover:underline">Edit</a>
+            · <a href="{% url 'insights:tip_delete' tip.pk %}" class="hover:underline">Delete</a>
+          {% endif %}
+        </div>
+        <div class="prose prose-sm mt-4 text-gray-800 whitespace-pre-line">{{ tip.content }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <a href="{% url 'insights:feed' %}" class="text-sm text-[var(--soft-teal)] hover:underline">← Back to feed</a>
+  </div>
+</div>
+{% endblock %}

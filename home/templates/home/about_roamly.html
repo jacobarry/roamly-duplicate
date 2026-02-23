@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Roamly{% endblock %}
+
+{% block content %}
+<!-- HERO (premium, no reliance on a photo) -->
+<section class="relative overflow-hidden bg-[var(--midnight-navy)] text-white">
+  <div class="absolute inset-0 bg-gradient-to-br from-[var(--midnight-navy)] via-[#061a2a] to-[var(--sea-teal)] opacity-95"></div>
+  <div class="absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-[var(--sea-teal)] opacity-18 blur-3xl"></div>
+  <div class="absolute -bottom-48 -right-48 h-[620px] w-[620px] rounded-full bg-[var(--sunset-coral)] opacity-14 blur-3xl"></div>
+
+  <div class="relative z-10 container mx-auto px-4 sm:px-8 lg:px-16 py-16">
+    <div class="max-w-3xl space-y-5">
+      <div class="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-inset ring-white/20 px-3 py-1 text-xs sm:text-sm text-white/90">
+        <span class="h-2 w-2 rounded-full bg-[var(--sea-teal)]"></span>
+        Trust-first travel planning
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold leading-tight">
+        Roamly is built for trust.
+      </h1>
+
+      <p class="text-lg sm:text-xl text-white/90">
+        Real traveler insight, transparent rankings, and business tools that reward honesty — not whoever pays the most.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <a href="{% url 'users:sign_up' %}"
+           class="rounded-2xl bg-[var(--sea-teal)] px-5 py-3 text-white font-semibold hover:opacity-90">
+          Create account
+        </a>
+        <a href="{% url 'reviews:home' %}"
+           class="rounded-2xl px-5 py-3 bg-white/10 text-white ring-1 ring-inset ring-white/25 hover:bg-white/15">
+          Explore reviews
+        </a>
+      </div>
+
+      <p class="text-xs text-white/70">
+        No pay-to-play ratings • Anti-fake-review enforcement • Verified business tools
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO / PHILOSOPHY -->
+<section class="bg-white py-16">
+  <div class="max-w-5xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-[var(--sunset-coral)] text-center">
+      Our philosophy
+    </h2>
+    <p class="mt-3 text-center text-slate-600 max-w-3xl mx-auto">
+      Travel platforms broke trust with pay-to-play incentives. Roamly exists to rebuild it.
+    </p>
+
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Trust is the product</h3>
+        <p class="mt-2 text-slate-700">
+          Rankings should reflect real experiences — not ad spend, affiliate kickbacks, or who knows how to game the system.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">No pay-to-play</h3>
+        <p class="mt-2 text-slate-700">
+          Businesses can’t buy higher placement. Period. Paying customers get tools — not preferential ratings.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Fake & incentivized reviews are the enemy</h3>
+        <p class="mt-2 text-slate-700">
+          We don’t pay for reviews, and we fight spam, manipulation, and “review-for-perks” schemes.
+          When we detect it, we remove it.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Planning-first</h3>
+        <p class="mt-2 text-slate-700">
+          Roamly isn’t just a list of places — it’s a workflow: discover → decide → plan → go.
+          Guides and the planner turn insight into an itinerary.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-2xl bg-slate-50 border border-slate-200 p-6">
+      <h3 class="text-lg font-semibold text-slate-900">What we will not do</h3>
+      <ul class="mt-3 space-y-2 text-slate-700 list-disc list-inside">
+        <li>Sell higher rankings or “featured placement” that looks organic</li>
+        <li>Allow sponsored content to blend into unbiased recommendations</li>
+        <li>Hide negative reviews for paying businesses</li>
+        <li>Turn the site into an ad warehouse</li>
+      </ul>
+      <p class="mt-4 text-sm text-slate-600">
+        If we ever introduce sponsorship modules, they will be clearly labeled and separated from trust-based ranking.
+        (You can read the rules on the Neutrality page.)
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE STAY NEUTRAL -->
+<section class="bg-slate-50 py-16">
+  <div class="max-w-5xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-[var(--sunset-coral)] text-center">
+      How we protect neutrality
+    </h2>
+    <p class="mt-3 text-center text-slate-600 max-w-3xl mx-auto">
+      We’re building a “Bias Firewall” between money and ranking — so trust stays intact as Roamly grows.
+    </p>
+
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-white border border-slate-200 p-6">
+        <h3 class="font-semibold">Transparent signals</h3>
+        <p class="mt-2 text-slate-600">
+          When something is recommended, we aim to show “why” — review themes, criteria, and context.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-6">
+        <h3 class="font-semibold">Review quality controls</h3>
+        <p class="mt-2 text-slate-600">
+          Anti-spam checks, moderation, and community feedback help surface the most useful experiences.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-6">
+        <h3 class="font-semibold">Business tools ≠ ranking</h3>
+        <p class="mt-2 text-slate-600">
+          Businesses can claim profiles and get features, but they can’t pay to change what travelers think.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a href="{% url 'home:neutrality_ads' %}"
+         class="inline-flex items-center justify-center rounded-xl bg-[var(--sea-teal)] text-white font-semibold px-5 py-3 hover:opacity-90">
+        Read the Neutrality Policy →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DUAL-SIDED: TRAVELERS vs BUSINESSES -->
+<section class="bg-white py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-[var(--sunset-coral)] text-center">
+      Built for travelers — funded by businesses who earn trust
+    </h2>
+    <p class="mt-3 text-center text-slate-600 max-w-3xl mx-auto">
+      Travelers get honest insight and better planning. Businesses get a fair shot to show up, respond, and learn — without buying the algorithm.
+    </p>
+
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Travelers -->
+      <div class="rounded-2xl border border-slate-200 p-7 shadow-sm">
+        <div class="text-xs font-semibold tracking-wide text-[var(--sea-teal)]">TRAVELERS</div>
+        <h3 class="mt-1 text-xl font-semibold text-slate-900">Plan with confidence</h3>
+        <ul class="mt-4 space-y-2 text-slate-700 list-disc list-inside">
+          <li>Explore reviews and place pages</li>
+          <li>Generate AI guides (explainable, planning-first)</li>
+          <li>Drag-and-drop planner to build your itinerary</li>
+          <li>Community tips, hidden gems, and real photos</li>
+        </ul>
+        <div class="mt-6">
+          <a href="{% url 'reviews:home' %}" class="text-[var(--sea-teal)] font-semibold hover:underline underline-offset-4">
+            Explore reviews →
+          </a>
+        </div>
+      </div>
+
+      <!-- Businesses -->
+      <div class="rounded-2xl border border-slate-200 p-7 shadow-sm">
+        <div class="text-xs font-semibold tracking-wide text-[var(--sea-teal)]">BUSINESSES</div>
+        <h3 class="mt-1 text-xl font-semibold text-slate-900">Earn trust, then grow</h3>
+        <ul class="mt-4 space-y-2 text-slate-700 list-disc list-inside">
+          <li>Claim your business profile</li>
+          <li>Verify ownership and earn a badge</li>
+          <li>Upload photos and keep details accurate</li>
+          <li>Respond to reviews and resolve issues</li>
+          <li>Analytics & insights (as Roamly grows)</li>
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="{% url 'home:neutrality_ads' %}"
+             class="rounded-xl bg-slate-100 text-slate-800 font-semibold px-4 py-2 hover:bg-slate-200">
+            Why claim a page?
+          </a>
+          <span class="text-xs text-slate-500 self-center">
+            Founding Businesses will be publicly featured.
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY / INTEGRITY -->
+<section class="bg-slate-50 py-16">
+  <div class="max-w-5xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-[var(--sunset-coral)] text-center">
+      A community built on integrity
+    </h2>
+    <div class="mt-8 rounded-2xl bg-white border border-slate-200 p-6">
+      <p class="text-slate-700">
+        Roamly works when travelers tell the truth and businesses play it straight.
+        That’s why we spotlight helpful contributors — and enforce rules against manipulation.
+      </p>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-slate-200 p-4">
+          <h3 class="font-semibold">Explorer</h3>
+          <p class="text-sm text-slate-600 mt-1">First 5 approved reviews</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <h3 class="font-semibold">Contributor</h3>
+          <p class="text-sm text-slate-600 mt-1">25+ helpful votes from the community</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <h3 class="font-semibold">Trailblazer</h3>
+          <p class="text-sm text-slate-600 mt-1">Featured profile & community highlights</p>
+        </div>
+      </div>
+
+      <p class="mt-4 text-xs text-slate-500">
+        We do <strong>not</strong> pay for reviews. We remove spam and incentivized content when detected.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-white py-16">
+  <div class="max-w-5xl mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold text-[var(--sunset-coral)] mb-3">Join Roamly</h2>
+    <p class="text-slate-600 mb-8">
+      Start with trusted traveler insight. If you run a business, claim your page and earn trust the right way.
+    </p>
+    <div class="flex items-center justify-center gap-4 flex-wrap">
+      <a href="{% url 'users:sign_up' %}"
+         class="px-5 py-3 rounded-xl bg-[var(--sea-teal)] text-white font-semibold hover:opacity-90">
+        Create account
+      </a>
+      <a href="{% url 'reviews:home' %}"
+         class="px-5 py-3 rounded-xl bg-slate-100 text-slate-800 font-semibold hover:bg-slate-200">
+        Explore reviews
+      </a>
+      <a href="{% url 'home:neutrality_ads' %}"
+         class="px-5 py-3 rounded-xl bg-white ring-1 ring-inset ring-slate-200 text-slate-800 font-semibold hover:bg-slate-50">
+        Neutrality policy
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

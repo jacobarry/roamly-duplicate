@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Your Personalized Travel Guide | Roamly{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-10 px-6">
+  <!-- Hero -->
+  <div class="relative mb-10 rounded-lg overflow-hidden shadow-lg">
+    <img src="{{ destination_image_url }}" alt="View of {{ city }}" class="w-full h-64 object-cover">
+    <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-white">{{ city }}, {{ month }}</h1>
+    </div>
+  </div>
+
+  <!-- Itinerary -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-[var(--burnt-orange)] mb-4">🗺️ Personalized Itinerary</h2>
+    <div class="bg-white rounded-lg shadow p-6 prose max-w-none">
+      {{ itinerary_text|safe }}
+    </div>
+  </section>
+
+  <!-- Hotels -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-[var(--burnt-orange)] mb-4">🏨 Recommended Hotels</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for hotel in hotels %}
+      <div class="bg-white rounded-lg shadow overflow-hidden">
+        {% if hotel.photo %}
+        <img src="{{ hotel.photo }}" alt="{{ hotel.name }}" class="h-40 w-full object-cover">
+        {% endif %}
+        <div class="p-4">
+          <h3 class="font-semibold text-lg mb-2">{{ hotel.name }}</h3>
+          {% if hotel.address %}
+          <p class="text-sm text-gray-600 mb-2">{{ hotel.address }}</p>
+          {% endif %}
+          {% if hotel.url %}
+          <a href="{{ hotel.url }}" class="text-teal-600 hover:underline" target="_blank">Visit Website</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Restaurants -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-[var(--burnt-orange)] mb-4">🍽️ Top Restaurants</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for restaurant in restaurants %}
+      <div class="bg-white rounded-lg shadow overflow-hidden">
+        {% if restaurant.photo %}
+        <img src="{{ restaurant.photo }}" alt="{{ restaurant.name }}" class="h-40 w-full object-cover">
+        {% endif %}
+        <div class="p-4">
+          <h3 class="font-semibold text-lg mb-2">{{ restaurant.name }}</h3>
+          {% if restaurant.address %}
+          <p class="text-sm text-gray-600 mb-2">{{ restaurant.address }}</p>
+          {% endif %}
+          {% if restaurant.url %}
+          <a href="{{ restaurant.url }}" class="text-teal-600 hover:underline" target="_blank">Visit Website</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Weather -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-[var(--burnt-orange)] mb-4">☀️ Weather Forecast</h2>
+    <ul class="bg-white rounded-lg shadow p-6 list-disc list-inside space-y-1 text-gray-700">
+      {% for line in weather_forecast %}
+      <li>{{ line }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- Events -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-[var(--burnt-orange)] mb-4">🎉 Local Events</h2>
+    <ul class="bg-white rounded-lg shadow p-6 list-disc list-inside space-y-1 text-gray-700">
+      {% for event in events %}
+      <li>
+        {% if event.url %}
+        <a href="{{ event.url }}" target="_blank" class="text-teal-600 hover:underline font-medium">
+          {{ event.name }}
+        </a>
+        {% else %}
+        {{ event.name }}
+        {% endif %}
+        {% if event.start %}
+        <span class="text-sm text-gray-500"> – {{ event.start|date:"M j, Y H:i" }}</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- Exchange Rate -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-[var(--burnt-orange)] mb-4">💱 Currency Exchange</h2>
+    <div class="bg-white rounded-lg shadow p-6 text-gray-700">
+      1 USD = {{ exchange_rate }} EUR
+    </div>
+  </section>
+
+  <!-- Packing List -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-[var(--burnt-orange)] mb-4">🎒 Packing Suggestions</h2>
+    <ul class="bg-white rounded-lg shadow p-6 list-disc list-inside space-y-1 text-gray-700">
+      {% for item in packing_list %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- Buttons -->
+  <div class="flex flex-col md:flex-row justify-between items-center mt-10 gap-4">
+    <a href="{% url 'export_guide_pdf' city=city %}?season={{ month }}" class="bg-[var(--burnt-orange)] text-white px-6 py-3 rounded-lg hover:bg-orange-700 transition">📄 Download PDF</a>
+    <a href="{% url 'guides_home' %}" class="bg-teal-600 text-white px-6 py-3 rounded-lg hover:bg-teal-700 transition">🏠 Back to Guides</a>
+  </div>
+</div>
+{% endblock %}

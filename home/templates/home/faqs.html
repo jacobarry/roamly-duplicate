@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FAQ | Roamly{% endblock %}
+
+{% block content %}
+<!-- HERO — Roamly Brand Standard (FAQs variant) -->
+<section class="relative overflow-hidden h-72 md:h-80" aria-label="Frequently Asked Questions">
+
+  <!-- Base gradient (trust-first, lighter than legal pages) -->
+  <div class="absolute inset-0"
+       style="background: linear-gradient(
+         90deg,
+         #0ea5a6 0%,
+         #1f2937 45%,
+         #f97316 100%
+       );">
+  </div>
+
+  <!-- Subtle texture -->
+  <div class="absolute inset-0 opacity-20"
+       style="background-image:
+         radial-gradient(circle at 25% 30%, rgba(255,255,255,.30), transparent 45%),
+         radial-gradient(circle at 75% 70%, rgba(255,255,255,.18), transparent 55%);">
+  </div>
+
+  <!-- Contrast veil -->
+  <div class="absolute inset-0"
+       style="background: rgba(15,23,42,.25);">
+  </div>
+
+  <!-- Content -->
+  <div class="relative h-full mx-auto max-w-7xl px-6 flex items-center justify-center text-center text-white">
+    <div>
+      <p class="text-sm font-semibold tracking-wide text-white/80">
+        Help Center
+      </p>
+      <h1 class="mt-2 text-4xl md:text-5xl font-semibold drop-shadow-sm">
+        Frequently Asked Questions
+      </h1>
+      <p class="mt-3 max-w-2xl mx-auto text-white/90 text-sm md:text-base">
+        Roamly is built around trust — real traveler insight, no pay-to-play rankings,
+        and clear rules that protect neutrality.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+  <div class="max-w-4xl mx-auto py-12 px-4 text-gray-700 space-y-10">
+
+    <!-- General -->
+    <h2 class="text-2xl font-semibold border-b pb-2">General</h2>
+
+    <div>
+      <h3 class="text-xl font-medium">What is Roamly?</h3>
+      <p class="mt-2">
+        Roamly is a planning-first travel platform where travelers share authentic reviews and tips, explore place pages,
+        generate AI-powered guides, and build itineraries—without pay-to-play rankings.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">What makes Roamly different from other travel sites?</h3>
+      <p class="mt-2">
+        Most travel platforms are optimized for bookings and advertising. Roamly is optimized for <strong>trust</strong>:
+        businesses can’t buy higher placement, and our goal is to highlight real experiences over marketing noise.
+      </p>
+      <p class="mt-2">
+        Want the full philosophy? Read the <a href="{% url 'home:neutrality_ads' %}" class="text-[var(--soft-teal)] hover:underline">Neutrality Policy</a>.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">How do I sign up?</h3>
+      <p class="mt-2">
+        Click <strong>Create Account</strong> in the header, set up your profile, and you can start browsing reviews,
+        saving places, and generating guides.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">Is Roamly free?</h3>
+      <p class="mt-2">
+        Yes. Roamly is free to use. Some advanced planning features (like higher guide limits and certain exports)
+        may be part of a paid traveler plan (see below).
+      </p>
+    </div>
+
+    <!-- Reviews -->
+    <h2 class="text-2xl font-semibold border-b pb-2">Reviews &amp; trust</h2>
+
+    <div>
+      <h3 class="text-xl font-medium">Do you pay for reviews?</h3>
+      <p class="mt-2">
+        No. Roamly does <strong>not</strong> pay for reviews, and we do not allow “review-for-perks” arrangements.
+        We spotlight helpful contributors with badges and community recognition—not cash or gift cards.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">How do you handle fake or incentivized reviews?</h3>
+      <p class="mt-2">
+        We take this seriously. We use a combination of moderation, anti-spam checks, and community feedback
+        to detect manipulation. Content that appears fake or incentivized may be removed.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">What types of reviews can I submit?</h3>
+      <p class="mt-2">
+        You can submit quick reviews (single place/experience) or fuller trip-style reviews with photos and context,
+        depending on what the review flow supports for that location/category.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">How long until my review is approved?</h3>
+      <p class="mt-2">
+        Many reviews post quickly, but some may require manual review. If approval is required,
+        most are processed within 48–72 hours.
+      </p>
+    </div>
+
+    <!-- Planning / Guides -->
+    <h2 class="text-2xl font-semibold border-b pb-2">Planning, guides &amp; the planner</h2>
+
+    <div>
+      <h3 class="text-xl font-medium">How does guide generation work?</h3>
+      <p class="mt-2">
+        You provide your destination and preferences. Roamly generates a planning-first guide you can use as a starting point,
+        then you can refine it inside the planner.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">Can I build and save an itinerary?</h3>
+      <p class="mt-2">
+        Yes. You can save trips to your account, organize events by day, and keep everything in one place.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">Where should I start if I’m new?</h3>
+      <p class="mt-2">
+        Start by exploring reviews, then open a place page to see what travelers are saying.
+        When you’re ready, generate a guide and move it into the planner.
+      </p>
+      <p class="mt-2">
+        Suggested starting point:
+        <a href="{% url 'reviews:home' %}" class="text-[var(--soft-teal)] hover:underline">Browse reviews</a>.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">How many guides can I generate?</h3>
+      <ul class="list-disc list-inside ml-2 mt-2 space-y-1">
+        <li><strong>Free:</strong> 1 guide / month</li>
+        <li><strong>Roamly Plus:</strong> Higher limits (and additional planning features)</li>
+      </ul>
+      <p class="mt-2 text-sm text-slate-600">
+        (Exact limits and features may evolve as we learn what travelers find most useful.)
+      </p>
+    </div>
+
+    <!-- Businesses -->
+    <h2 class="text-2xl font-semibold border-b pb-2">For businesses</h2>
+
+    <div>
+      <h3 class="text-xl font-medium">What does it mean to “claim” a business profile?</h3>
+      <p class="mt-2">
+        Claiming verifies that you represent the business and unlocks tools like managing your profile details,
+        uploading photos, responding to reviews, and (as the platform grows) analytics and insights.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">Can businesses pay for better rankings?</h3>
+      <p class="mt-2">
+        No. Businesses can’t buy placement in “Top Picks” or influence trust-based rankings.
+        Paying customers get tools and verification—not preferential ratings.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">What can a claimed business do right now?</h3>
+      <ul class="list-disc list-inside ml-2 mt-2 space-y-1">
+        <li>Edit key business details</li>
+        <li>Upload photos</li>
+        <li>Respond to reviews</li>
+        <li>Request verification (badge)</li>
+        <li>View basic performance/engagement signals (as available)</li>
+      </ul>
+      <p class="mt-2 text-sm text-slate-600">
+        We plan to expand the business toolkit significantly over time.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">Why would a business pay for this?</h3>
+      <p class="mt-2">
+        The goal is simple: help great businesses get rewarded for consistency and customer love—without gaming an ad auction.
+        Verification, reputation management, and insights into traveler sentiment are the long-term value.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">Will there be “Founding Businesses”?</h3>
+      <p class="mt-2">
+        Yes. Founding Businesses will be publicly visible and recognized from day one.
+        Early cohorts may receive discounted pricing while Roamly proves out the model.
+      </p>
+    </div>
+
+    <!-- Account & Billing -->
+    <h2 class="text-2xl font-semibold border-b pb-2">Account &amp; billing</h2>
+
+    <div>
+      <h3 class="text-xl font-medium">How do I upgrade or cancel?</h3>
+      <p class="mt-2">
+        Go to <a href="{% url 'users:dashboard_planner' %}" class="text-[var(--soft-teal)] hover:underline">My Dashboard</a>
+        and open Billing/Plan (if available on your account). You can change plans or cancel anytime.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">What payment methods do you accept?</h3>
+      <p class="mt-2">
+        We accept major credit cards via Stripe.
+      </p>
+    </div>
+
+    <!-- Policies & Support -->
+    <h2 class="text-2xl font-semibold border-b pb-2">Policies &amp; support</h2>
+
+    <div>
+      <h3 class="text-xl font-medium">Where can I find the Privacy Policy?</h3>
+      <p class="mt-2">
+        It’s posted <a href="{% url 'home:privacy_policy' %}" class="text-[var(--soft-teal)] hover:underline">here</a>.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">Where can I read the Terms &amp; Conditions?</h3>
+      <p class="mt-2">
+        You can review them <a href="{% url 'home:terms_conditions' %}" class="text-[var(--soft-teal)] hover:underline">here</a>.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-medium">How do I contact support?</h3>
+      <p class="mt-2">
+        Visit our <a href="{% url 'home:contact' %}" class="text-[var(--soft-teal)] hover:underline">Contact</a> page
+        or email <a href="mailto:support@roamlytravel.co" class="text-[var(--soft-teal)] hover:underline">support@roamlytravel.co</a>.
+      </p>
+    </div>
+  </div>
+{% endblock %}

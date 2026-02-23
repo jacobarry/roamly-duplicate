@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Your Dashboard | Roamly{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- Header + actions -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Your Dashboard</h1>
+      <p class="text-gray-500 mt-1">
+        Welcome back{% if profile.first_name %}, {{ profile.first_name }}{% endif %}.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        href="{% url 'users:public_profile_editor' %}"
+        class="inline-flex items-center rounded-md bg-[var(--sea-teal)] px-3 py-2 text-sm font-medium text-white hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--sea-teal)]"
+      >
+        Edit Public Profile
+      </a>
+      {% if profile.public_slug %}
+      <a
+        href="{% url 'users:public_profile' profile.public_slug %}"
+        target="_blank" rel="noopener"
+        class="inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-300"
+      >
+        View Public Profile
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <section aria-labelledby="kpis" class="mb-8">
+    <h2 id="kpis" class="sr-only">Key metrics</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Total Reviews -->
+      <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="text-sm text-gray-500">Total Reviews</div>
+        <div class="mt-1 text-2xl font-bold text-gray-900">{{ total_reviews }}</div>
+        <div class="mt-2 text-xs text-gray-400">All-time</div>
+      </div>
+
+      <!-- Approval Rate -->
+      <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="text-sm text-gray-500">Approval Rate</div>
+        <div class="mt-1 text-2xl font-bold text-gray-900">{{ approval_rate }}%</div>
+        <div class="mt-2 w-full h-2 bg-gray-100 rounded">
+          <div class="h-2 rounded bg-[var(--soft-teal)]" style="width: {{ approval_rate }}%;"></div>
+        </div>
+      </div>
+
+      <!-- Upvotes -->
+      <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="text-sm text-gray-500">Total Upvotes</div>
+        <div class="mt-1 text-2xl font-bold text-gray-900">{{ total_upvotes }}</div>
+        <div class="mt-2 text-xs text-gray-400">Across approved reviews</div>
+      </div>
+
+      <!-- Saved Items -->
+      <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div class="text-sm text-gray-500">Saved</div>
+        </div>
+        <div class="mt-1 text-2xl font-bold text-gray-900">
+          {{ saved_guides }} <span class="text-sm font-medium text-gray-400">guides</span>
+        </div>
+        <div class="mt-1 text-lg font-semibold text-gray-900">
+          {{ saved_plans }} <span class="text-sm font-medium text-gray-400">trips</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestone -->
+  <section class="mb-8">
+    <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h3 class="text-base font-semibold text-gray-900">
+            Progress to next milestone ({{ next_milestone }} reviews)
+          </h3>
+          <p class="text-sm text-gray-500">You’re {{ progress_pct }}% of the way there.</p>
+        </div>
+        <div class="text-sm text-gray-500">
+          Free guides/mo: <span class="font-medium">{{ free_guides_per_month }}</span>
+          <span class="mx-2">•</span>
+          1 credit = <span class="font-medium">{{ guide_reviews_per_credit }}</span> guide reviews
+        </div>
+      </div>
+      <div class="mt-3 w-full h-3 rounded bg-gray-100">
+        <div class="h-3 rounded bg-[var(--burnt-orange)]" style="width: {{ progress_pct }}%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chart + badges -->
+  <section class="mb-8 grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <!-- Reviews by month -->
+    <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm lg:col-span-2">
+      <h3 class="text-base font-semibold text-gray-900 mb-3">Reviews (last 6 months)</h3>
+      <div class="min-h-[220px]">
+        <canvas id="reviewsChart" height="140" aria-label="Reviews by month" role="img"></canvas>
+      </div>
+      <noscript>
+        <p class="mt-2 text-sm text-gray-500">Enable JavaScript to view the chart.</p>
+      </noscript>
+    </div>
+
+    <!-- Badges -->
+    <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <h3 class="text-base font-semibold text-gray-900 mb-3">Badges</h3>
+      {% if badges %}
+        <div class="flex flex-wrap gap-2">
+          {% for b in badges %}
+            <span class="inline-flex items-center rounded-full border px-3 py-1 text-sm text-gray-700 bg-gray-50">
+              {{ b }}
+            </span>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-sm text-gray-500">No badges yet. Keep contributing!</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Two-column: Recent Reviews / Upcoming Trips -->
+  <section class="mb-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <!-- Recent Reviews -->
+    <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-semibold text-gray-900">Your Recent Reviews</h3>
+        <a href="{% url 'reviews:home' %}" class="text-sm text-[var(--soft-teal)] hover:underline">Write a review</a>
+      </div>
+      {% if reviews %}
+        <ul class="divide-y divide-gray-100">
+          {% for r in reviews|slice:":5" %}
+            <li class="py-3 flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-medium text-gray-900 truncate">{{ r.place_name }}</div>
+                <div class="text-xs text-gray-500 mt-0.5">
+                  {{ r.created_at|date:"M j, Y" }} · Worthiness: {{ r.trip_worthiness }}
+                </div>
+              </div>
+              <div class="text-xs text-gray-500 whitespace-nowrap">
+                ▲ {{ r.upvotes }} <span class="mx-1">·</span> ▼ {{ r.downvotes }}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-sm text-gray-500">No reviews yet.</p>
+      {% endif %}
+    </div>
+
+    <!-- Upcoming Trips -->
+    <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-semibold text-gray-900">Upcoming Trips</h3>
+        <a href="{% url 'planner:planner_home' %}" class="text-sm text-[var(--soft-teal)] hover:underline">Open planner</a>
+      </div>
+      {% if travel_plans %}
+        <ul class="divide-y divide-gray-100">
+          {% for t in travel_plans|slice:":6" %}
+            <li class="py-3">
+              <div class="flex items-center justify-between">
+                <div class="min-w-0">
+                  <div class="font-medium text-gray-900 truncate">{{ t.destination }}</div>
+                  <div class="text-xs text-gray-500 mt-0.5">
+                    {{ t.start_date|date:"M j, Y" }}{% if t.end_date %} – {{ t.end_date|date:"M j, Y" }}{% endif %}
+                    {% if t.budget %} · Budget: ${{ t.budget }}{% endif %}
+                  </div>
+                </div>
+                {% if t.cover_photo %}
+                  <img src="{{ t.cover_photo.url }}" alt="" class="h-10 w-16 object-cover rounded-md border" />
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-sm text-gray-500">No upcoming trips.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Saved Guides + Followee Activity -->
+  <section class="mb-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <!-- Saved Guides -->
+    <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-semibold text-gray-900">Saved Guides</h3>
+        <a href="{% url 'guides:home' %}" class="text-sm text-[var(--soft-teal)] hover:underline">Browse guides</a>
+      </div>
+      {% if saved_guides_list %}
+        <ul role="list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {% for sg in saved_guides_list|slice:":6" %}
+            <li class="flex items-center gap-3 rounded-md border border-gray-100 p-3">
+              {% with img=sg.guide.image|default:sg.guide.photo|default:sg.guide.hero_image %}
+                {% if img %}
+                  <img src="{{ img.url }}" alt="" class="h-12 w-16 object-cover rounded border" />
+                {% else %}
+                  <div class="h-12 w-16 rounded bg-gray-100 border flex items-center justify-center text-xs text-gray-400">No image</div>
+                {% endif %}
+              {% endwith %}
+              <div class="min-w-0">
+                <div class="font-medium text-gray-900 truncate">{{ sg.guide }}</div>
+                <div class="text-xs text-gray-500">Saved {{ sg.saved_at|date:"M j, Y" }}</div>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-sm text-gray-500">You haven’t saved any guides yet.</p>
+      {% endif %}
+    </div>
+
+    <!-- From people you follow -->
+    <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <h3 class="text-base font-semibold text-gray-900 mb-3">From people you follow</h3>
+      {% if recent_followee_reviews %}
+        <ul class="divide-y divide-gray-100">
+          {% for r in recent_followee_reviews %}
+            <li class="py-3">
+              <div class="font-medium text-gray-900">{{ r.place_name }}</div>
+              <div class="text-xs text-gray-500">
+                {{ r.created_at|date:"M j, Y" }} · Worthiness: {{ r.trip_worthiness }}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-sm text-gray-500">No recent activity yet.</p>
+      {% endif %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  {# Lightweight Chart.js from CDN; page still works if it’s blocked. #}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-zZ2dS0L1F5h1v0nJq9c6uVQJQ8m2KXH3hQqS0U0Qxk3Xgq3Q2O1z9P2Jq1y2+1mR" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      try {
+        const ctx = document.getElementById('reviewsChart');
+        if (!ctx || !window.Chart) return;
+        const labels = JSON.parse('{{ month_labels|escapejs }}' || '[]');
+        const data = JSON.parse('{{ month_counts|escapejs }}' || '[]');
+
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Reviews',
+              data,
+              borderWidth: 1,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, ticks: { precision: 0 } }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: { mode: 'index', intersect: false }
+            }
+          }
+        });
+      } catch (e) { /* no-op */ }
+    })();
+  </script>
+{% endblock %}

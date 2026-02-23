@@ -1,0 +1,421 @@
+/	home.views.waitlist_landing	home:waitlist_landing
+/__health__	roamly_project.urls.healthcheck	healthcheck
+/__urls__	roamly_project.urls.url_probe
+/about/	home.views.about_roamly	home:about_roamly
+/accounts/loyalty/	accounts.views.loyalty_list	accounts:loyalty_list
+/accounts/loyalty/<int:pk>/delete/	accounts.views.loyalty_delete	accounts:loyalty_delete
+/accounts/loyalty/<int:pk>/edit/	accounts.views.loyalty_edit	accounts:loyalty_edit
+/accounts/loyalty/add/	accounts.views.loyalty_create	accounts:loyalty_create
+/accounts/memberships/	accounts.views.membership_list	accounts:membership_list
+/accounts/memberships/<int:pk>/delete/	accounts.views.membership_delete	accounts:membership_delete
+/accounts/memberships/<int:pk>/edit/	accounts.views.membership_edit	accounts:membership_edit
+/accounts/memberships/add/	accounts.views.membership_create	accounts:membership_create
+/admin-dashboard/	admin_dashboard.views.admin_dashboard	admin_dashboard:admin_dashboard
+/admin-dashboard/approvals/	admin_dashboard.views.approvals_view	admin_dashboard:admin_approvals
+/admin-dashboard/approve/<int:review_id>/	admin_dashboard.views.approve_review	admin_dashboard:approve_review
+/admin-dashboard/home/	admin_dashboard.views.dashboard_home	admin_dashboard:dashboard_home
+/admin-dashboard/reject/<int:review_id>/	admin_dashboard.views.reject_review	admin_dashboard:reject_review
+/admin/	django.contrib.admin.sites.index	admin:index	_
+/admin/<app_label>/	django.contrib.admin.sites.app_index	admin:app_list
+/admin/<url>	django.contrib.admin.sites.catch_all_view
+/admin/accounts/loyaltymembership/	django.contrib.admin.options.changelist_view	admin:accounts_loyaltymembership_changelist
+/admin/accounts/loyaltymembership/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/accounts/loyaltymembership/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:accounts_loyaltymembership_change
+/admin/accounts/loyaltymembership/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:accounts_loyaltymembership_delete
+/admin/accounts/loyaltymembership/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:accounts_loyaltymembership_history
+/admin/accounts/loyaltymembership/add/	django.contrib.admin.options.add_view	admin:accounts_loyaltymembership_add
+/admin/auth/group/	django.contrib.admin.options.changelist_view	admin:auth_group_changelist
+/admin/auth/group/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/auth/group/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:auth_group_change
+/admin/auth/group/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:auth_group_delete
+/admin/auth/group/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:auth_group_history
+/admin/auth/group/add/	django.contrib.admin.options.add_view	admin:auth_group_add
+/admin/autocomplete/	django.contrib.admin.sites.autocomplete_view	admin:autocomplete
+/admin/home/contactmessage/	django.contrib.admin.options.changelist_view	admin:home_contactmessage_changelist
+/admin/home/contactmessage/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/home/contactmessage/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:home_contactmessage_change
+/admin/home/contactmessage/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:home_contactmessage_delete
+/admin/home/contactmessage/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:home_contactmessage_history
+/admin/home/contactmessage/add/	django.contrib.admin.options.add_view	admin:home_contactmessage_add
+/admin/home/waitlistuser/	django.contrib.admin.options.changelist_view	admin:home_waitlistuser_changelist
+/admin/home/waitlistuser/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/home/waitlistuser/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:home_waitlistuser_change
+/admin/home/waitlistuser/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:home_waitlistuser_delete
+/admin/home/waitlistuser/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:home_waitlistuser_history
+/admin/home/waitlistuser/add/	django.contrib.admin.options.add_view	admin:home_waitlistuser_add
+/admin/jsi18n/	django.contrib.admin.sites.i18n_javascript	admin:jsi18n
+/admin/login/	django.contrib.admin.sites.login	admin:login
+/admin/logout/	django.contrib.admin.sites.logout	admin:logout
+/admin/password_change/	django.contrib.admin.sites.password_change	admin:password_change
+/admin/password_change/done/	django.contrib.admin.sites.password_change_done	admin:password_change_done
+/admin/places/place/	django.contrib.admin.options.changelist_view	admin:places_place_changelist
+/admin/places/place/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/places/place/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:places_place_change
+/admin/places/place/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:places_place_delete
+/admin/places/place/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:places_place_history
+/admin/places/place/add/	django.contrib.admin.options.add_view	admin:places_place_add
+/admin/places/placebusinessprofile/	django.contrib.admin.options.changelist_view	admin:places_placebusinessprofile_changelist
+/admin/places/placebusinessprofile/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/places/placebusinessprofile/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:places_placebusinessprofile_change
+/admin/places/placebusinessprofile/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:places_placebusinessprofile_delete
+/admin/places/placebusinessprofile/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:places_placebusinessprofile_history
+/admin/places/placebusinessprofile/add/	django.contrib.admin.options.add_view	admin:places_placebusinessprofile_add
+/admin/places/placeclaimrequest/	django.contrib.admin.options.changelist_view	admin:places_placeclaimrequest_changelist
+/admin/places/placeclaimrequest/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/places/placeclaimrequest/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:places_placeclaimrequest_change
+/admin/places/placeclaimrequest/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:places_placeclaimrequest_delete
+/admin/places/placeclaimrequest/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:places_placeclaimrequest_history
+/admin/places/placeclaimrequest/add/	django.contrib.admin.options.add_view	admin:places_placeclaimrequest_add
+/admin/places/placemanager/	django.contrib.admin.options.changelist_view	admin:places_placemanager_changelist
+/admin/places/placemanager/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/places/placemanager/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:places_placemanager_change
+/admin/places/placemanager/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:places_placemanager_delete
+/admin/places/placemanager/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:places_placemanager_history
+/admin/places/placemanager/add/	django.contrib.admin.options.add_view	admin:places_placemanager_add
+/admin/planner/trip/	django.contrib.admin.options.changelist_view	admin:planner_trip_changelist
+/admin/planner/trip/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/planner/trip/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:planner_trip_change
+/admin/planner/trip/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:planner_trip_delete
+/admin/planner/trip/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:planner_trip_history
+/admin/planner/trip/add/	django.contrib.admin.options.add_view	admin:planner_trip_add
+/admin/r/<int:content_type_id>/<path:object_id>/	django.contrib.contenttypes.views.shortcut	admin:view_on_site
+/admin/reviews/category/	django.contrib.admin.options.changelist_view	admin:reviews_category_changelist
+/admin/reviews/category/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/reviews/category/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:reviews_category_change
+/admin/reviews/category/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:reviews_category_delete
+/admin/reviews/category/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:reviews_category_history
+/admin/reviews/category/add/	django.contrib.admin.options.add_view	admin:reviews_category_add
+/admin/reviews/categoryquestion/	django.contrib.admin.options.changelist_view	admin:reviews_categoryquestion_changelist
+/admin/reviews/categoryquestion/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/reviews/categoryquestion/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:reviews_categoryquestion_change
+/admin/reviews/categoryquestion/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:reviews_categoryquestion_delete
+/admin/reviews/categoryquestion/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:reviews_categoryquestion_history
+/admin/reviews/categoryquestion/add/	django.contrib.admin.options.add_view	admin:reviews_categoryquestion_add
+/admin/reviews/fulltripphoto/	django.contrib.admin.options.changelist_view	admin:reviews_fulltripphoto_changelist
+/admin/reviews/fulltripphoto/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/reviews/fulltripphoto/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:reviews_fulltripphoto_change
+/admin/reviews/fulltripphoto/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:reviews_fulltripphoto_delete
+/admin/reviews/fulltripphoto/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:reviews_fulltripphoto_history
+/admin/reviews/fulltripphoto/add/	django.contrib.admin.options.add_view	admin:reviews_fulltripphoto_add
+/admin/reviews/fulltripreview/	django.contrib.admin.options.changelist_view	admin:reviews_fulltripreview_changelist
+/admin/reviews/fulltripreview/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/reviews/fulltripreview/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:reviews_fulltripreview_change
+/admin/reviews/fulltripreview/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:reviews_fulltripreview_delete
+/admin/reviews/fulltripreview/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:reviews_fulltripreview_history
+/admin/reviews/fulltripreview/add/	django.contrib.admin.options.add_view	admin:reviews_fulltripreview_add
+/admin/reviews/review/	django.contrib.admin.options.changelist_view	admin:reviews_review_changelist
+/admin/reviews/review/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/reviews/review/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:reviews_review_change
+/admin/reviews/review/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:reviews_review_delete
+/admin/reviews/review/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:reviews_review_history
+/admin/reviews/review/add/	django.contrib.admin.options.add_view	admin:reviews_review_add
+/admin/reviews/reviewanswer/	django.contrib.admin.options.changelist_view	admin:reviews_reviewanswer_changelist
+/admin/reviews/reviewanswer/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/reviews/reviewanswer/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:reviews_reviewanswer_change
+/admin/reviews/reviewanswer/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:reviews_reviewanswer_delete
+/admin/reviews/reviewanswer/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:reviews_reviewanswer_history
+/admin/reviews/reviewanswer/add/	django.contrib.admin.options.add_view	admin:reviews_reviewanswer_add
+/admin/social/activity/	django.contrib.admin.options.changelist_view	admin:social_activity_changelist
+/admin/social/activity/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/social/activity/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:social_activity_change
+/admin/social/activity/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:social_activity_delete
+/admin/social/activity/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:social_activity_history
+/admin/social/activity/add/	django.contrib.admin.options.add_view	admin:social_activity_add
+/admin/social/block/	django.contrib.admin.options.changelist_view	admin:social_block_changelist
+/admin/social/block/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/social/block/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:social_block_change
+/admin/social/block/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:social_block_delete
+/admin/social/block/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:social_block_history
+/admin/social/block/add/	django.contrib.admin.options.add_view	admin:social_block_add
+/admin/social/bookmark/	django.contrib.admin.options.changelist_view	admin:social_bookmark_changelist
+/admin/social/bookmark/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/social/bookmark/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:social_bookmark_change
+/admin/social/bookmark/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:social_bookmark_delete
+/admin/social/bookmark/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:social_bookmark_history
+/admin/social/bookmark/add/	django.contrib.admin.options.add_view	admin:social_bookmark_add
+/admin/social/like/	django.contrib.admin.options.changelist_view	admin:social_like_changelist
+/admin/social/like/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/social/like/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:social_like_change
+/admin/social/like/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:social_like_delete
+/admin/social/like/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:social_like_history
+/admin/social/like/add/	django.contrib.admin.options.add_view	admin:social_like_add
+/admin/social/message/	django.contrib.admin.options.changelist_view	admin:social_message_changelist
+/admin/social/message/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/social/message/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:social_message_change
+/admin/social/message/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:social_message_delete
+/admin/social/message/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:social_message_history
+/admin/social/message/add/	django.contrib.admin.options.add_view	admin:social_message_add
+/admin/social/messagethread/	django.contrib.admin.options.changelist_view	admin:social_messagethread_changelist
+/admin/social/messagethread/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/social/messagethread/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:social_messagethread_change
+/admin/social/messagethread/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:social_messagethread_delete
+/admin/social/messagethread/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:social_messagethread_history
+/admin/social/messagethread/add/	django.contrib.admin.options.add_view	admin:social_messagethread_add
+/admin/social/mute/	django.contrib.admin.options.changelist_view	admin:social_mute_changelist
+/admin/social/mute/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/social/mute/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:social_mute_change
+/admin/social/mute/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:social_mute_delete
+/admin/social/mute/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:social_mute_history
+/admin/social/mute/add/	django.contrib.admin.options.add_view	admin:social_mute_add
+/admin/social/notification/	django.contrib.admin.options.changelist_view	admin:social_notification_changelist
+/admin/social/notification/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/social/notification/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:social_notification_change
+/admin/social/notification/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:social_notification_delete
+/admin/social/notification/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:social_notification_history
+/admin/social/notification/add/	django.contrib.admin.options.add_view	admin:social_notification_add
+/admin/social/report/	django.contrib.admin.options.changelist_view	admin:social_report_changelist
+/admin/social/report/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/social/report/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:social_report_change
+/admin/social/report/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:social_report_delete
+/admin/social/report/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:social_report_history
+/admin/social/report/add/	django.contrib.admin.options.add_view	admin:social_report_add
+/admin/social/threadparticipant/	django.contrib.admin.options.changelist_view	admin:social_threadparticipant_changelist
+/admin/social/threadparticipant/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/social/threadparticipant/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:social_threadparticipant_change
+/admin/social/threadparticipant/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:social_threadparticipant_delete
+/admin/social/threadparticipant/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:social_threadparticipant_history
+/admin/social/threadparticipant/add/	django.contrib.admin.options.add_view	admin:social_threadparticipant_add
+/admin/terminal/comment/	django.contrib.admin.options.changelist_view	admin:terminal_comment_changelist
+/admin/terminal/comment/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/terminal/comment/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:terminal_comment_change
+/admin/terminal/comment/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:terminal_comment_delete
+/admin/terminal/comment/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:terminal_comment_history
+/admin/terminal/comment/add/	django.contrib.admin.options.add_view	admin:terminal_comment_add
+/admin/terminal/feeditem/	django.contrib.admin.options.changelist_view	admin:terminal_feeditem_changelist
+/admin/terminal/feeditem/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/terminal/feeditem/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:terminal_feeditem_change
+/admin/terminal/feeditem/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:terminal_feeditem_delete
+/admin/terminal/feeditem/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:terminal_feeditem_history
+/admin/terminal/feeditem/add/	django.contrib.admin.options.add_view	admin:terminal_feeditem_add
+/admin/terminal/follow/	django.contrib.admin.options.changelist_view	admin:terminal_follow_changelist
+/admin/terminal/follow/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/terminal/follow/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:terminal_follow_change
+/admin/terminal/follow/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:terminal_follow_delete
+/admin/terminal/follow/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:terminal_follow_history
+/admin/terminal/follow/add/	django.contrib.admin.options.add_view	admin:terminal_follow_add
+/admin/terminal/postmedia/	django.contrib.admin.options.changelist_view	admin:terminal_postmedia_changelist
+/admin/terminal/postmedia/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/terminal/postmedia/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:terminal_postmedia_change
+/admin/terminal/postmedia/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:terminal_postmedia_delete
+/admin/terminal/postmedia/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:terminal_postmedia_history
+/admin/terminal/postmedia/add/	django.contrib.admin.options.add_view	admin:terminal_postmedia_add
+/admin/terminal/reaction/	django.contrib.admin.options.changelist_view	admin:terminal_reaction_changelist
+/admin/terminal/reaction/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/terminal/reaction/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:terminal_reaction_change
+/admin/terminal/reaction/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:terminal_reaction_delete
+/admin/terminal/reaction/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:terminal_reaction_history
+/admin/terminal/reaction/add/	django.contrib.admin.options.add_view	admin:terminal_reaction_add
+/admin/terminal/save/	django.contrib.admin.options.changelist_view	admin:terminal_save_changelist
+/admin/terminal/save/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/terminal/save/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:terminal_save_change
+/admin/terminal/save/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:terminal_save_delete
+/admin/terminal/save/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:terminal_save_history
+/admin/terminal/save/add/	django.contrib.admin.options.add_view	admin:terminal_save_add
+/admin/trailblazers/tbproduct/	django.contrib.admin.options.changelist_view	admin:trailblazers_tbproduct_changelist
+/admin/trailblazers/tbproduct/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/trailblazers/tbproduct/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:trailblazers_tbproduct_change
+/admin/trailblazers/tbproduct/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:trailblazers_tbproduct_delete
+/admin/trailblazers/tbproduct/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:trailblazers_tbproduct_history
+/admin/trailblazers/tbproduct/add/	django.contrib.admin.options.add_view	admin:trailblazers_tbproduct_add
+/admin/trailblazers/tbservice/	django.contrib.admin.options.changelist_view	admin:trailblazers_tbservice_changelist
+/admin/trailblazers/tbservice/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/trailblazers/tbservice/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:trailblazers_tbservice_change
+/admin/trailblazers/tbservice/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:trailblazers_tbservice_delete
+/admin/trailblazers/tbservice/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:trailblazers_tbservice_history
+/admin/trailblazers/tbservice/add/	django.contrib.admin.options.add_view	admin:trailblazers_tbservice_add
+/admin/trailblazers/trailblazerapplication/	django.contrib.admin.options.changelist_view	admin:trailblazers_trailblazerapplication_changelist
+/admin/trailblazers/trailblazerapplication/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/trailblazers/trailblazerapplication/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:trailblazers_trailblazerapplication_change
+/admin/trailblazers/trailblazerapplication/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:trailblazers_trailblazerapplication_delete
+/admin/trailblazers/trailblazerapplication/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:trailblazers_trailblazerapplication_history
+/admin/trailblazers/trailblazerapplication/add/	django.contrib.admin.options.add_view	admin:trailblazers_trailblazerapplication_add
+/admin/trailblazers/trailblazerearning/	django.contrib.admin.options.changelist_view	admin:trailblazers_trailblazerearning_changelist
+/admin/trailblazers/trailblazerearning/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/trailblazers/trailblazerearning/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:trailblazers_trailblazerearning_change
+/admin/trailblazers/trailblazerearning/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:trailblazers_trailblazerearning_delete
+/admin/trailblazers/trailblazerearning/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:trailblazers_trailblazerearning_history
+/admin/trailblazers/trailblazerearning/add/	django.contrib.admin.options.add_view	admin:trailblazers_trailblazerearning_add
+/admin/trailblazers/trailblazerprofile/	django.contrib.admin.options.changelist_view	admin:trailblazers_trailblazerprofile_changelist
+/admin/trailblazers/trailblazerprofile/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/trailblazers/trailblazerprofile/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:trailblazers_trailblazerprofile_change
+/admin/trailblazers/trailblazerprofile/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:trailblazers_trailblazerprofile_delete
+/admin/trailblazers/trailblazerprofile/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:trailblazers_trailblazerprofile_history
+/admin/trailblazers/trailblazerprofile/add/	django.contrib.admin.options.add_view	admin:trailblazers_trailblazerprofile_add
+/admin/trailblazers/trailblazerprogress/	django.contrib.admin.options.changelist_view	admin:trailblazers_trailblazerprogress_changelist
+/admin/trailblazers/trailblazerprogress/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/trailblazers/trailblazerprogress/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:trailblazers_trailblazerprogress_change
+/admin/trailblazers/trailblazerprogress/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:trailblazers_trailblazerprogress_delete
+/admin/trailblazers/trailblazerprogress/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:trailblazers_trailblazerprogress_history
+/admin/trailblazers/trailblazerprogress/add/	django.contrib.admin.options.add_view	admin:trailblazers_trailblazerprogress_add
+/admin/users/customuser/	django.contrib.admin.options.changelist_view	admin:users_customuser_changelist
+/admin/users/customuser/<id>/password/	django.contrib.auth.admin.user_change_password	admin:auth_user_password_change
+/admin/users/customuser/<path:object_id>/	django.views.generic.base.RedirectView
+/admin/users/customuser/<path:object_id>/change/	django.contrib.admin.options.change_view	admin:users_customuser_change
+/admin/users/customuser/<path:object_id>/delete/	django.contrib.admin.options.delete_view	admin:users_customuser_delete
+/admin/users/customuser/<path:object_id>/history/	django.contrib.admin.options.history_view	admin:users_customuser_history
+/admin/users/customuser/add/	django.contrib.auth.admin.add_view	admin:users_customuser_add
+/app/	home.views.home_view	home:home
+/contact/	home.views.contact_view	home:contact
+/faq/	home.views.faqs	home:faqs
+/guides/	guides.views.guides_home	guides:home
+/guides/about/	guides.views.guides_landing	guides:about
+/guides/about/	guides.views.guides_landing	guides:landing
+/guides/city/<str:city>/	guides.views.city_guide	guides:city_guide
+/guides/city/<str:city>/export.pdf	guides.views.export_guide_pdf	guides:export_guide_pdf
+/guides/guide/<int:guide_id>/toggle-save/	guides.views.toggle_save_guide	guides:toggle_save_guide
+/guides/planner/from/<int:guide_id>/	guides.views.guide_to_planner	guides:guide_to_planner
+/guides/planner/start/	guides.views.trip_planner	guides:guide_to_planner_latest
+/guides/planner/to/<int:guide_id>/	guides.views.guide_to_planner	guides:guide-to-planner
+/guides/questionnaire/	guides.views.questionnaire_view	guides:questionnaire
+/guides/report-error/	guides.views.report_error	guides:report_error
+/guides/test-pdf/	guides.views.test_pdf_view	guides:test_pdf
+/insights/	insights.views.public_home	insights:home
+/insights/	insights.views.public_home	insights:public_home
+/insights/feed/	insights.urls._feed_view	insights:feed
+/insights/tips/	insights.views.tip_list	insights:tip_list
+/insights/tips/<int:pk>/	insights.views.tip_detail	insights:tip_detail
+/insights/tips/<int:pk>/delete/	insights.views.tip_delete	insights:tip_delete
+/insights/tips/<int:pk>/edit/	insights.views.tip_edit	insights:tip_edit
+/insights/tips/<int:pk>/vote/	insights.views.tip_vote	insights:tip_vote
+/insights/tips/<slug:location>/	insights.views.tip_list	insights:tip_list_by_location
+/insights/tips/new/	insights.views.tip_create	insights:tip_create
+/media/<path>	django.views.static.serve
+/neutrality/	home.views.neutrality_ads	home:neutrality_ads
+/places/<slug:slug>/	places.views.place_detail	places:detail
+/places/<slug:slug>/business/	places.views.business_dashboard	places:business_dashboard
+/places/<slug:slug>/business/	places.views.business_dashboard	places:business_dashboard
+/places/<slug:slug>/business/edit/	places.views.business_edit	places:business_edit
+/places/<slug:slug>/business/edit/	places.views.business_edit	places:business_edit
+/places/<slug:slug>/claim/	places.views.claim_place	places:claim
+/places/<slug:slug>/report/	places.views.report_issue	places:report_issue
+/places/<slug:slug>/verify/approve/	places.views.approve_verification	places:approve_verification
+/places/<slug:slug>/verify/request/	places.views.request_verification	places:request_verification
+/places/api/autocomplete	places.views.autocomplete	places:autocomplete
+/places/api/resolve	places.views.resolve	places:resolve
+/planner/	planner.views.planner_home	planner:planner_home
+/planner/<int:trip_id>/	planner.views.trip_planner	planner:trip-planner
+/planner/<int:trip_id>/	planner.views.trip_planner	planner:trip_planner
+/planner/<int:trip_id>/delete/	planner.views.delete_trip	planner:delete_trip
+/planner/<int:trip_id>/export-csv/	planner.views.export_planner_csv	planner:planner_export_csv
+/planner/about/	planner.views.planner_landing	planner:landing
+/planner/api/trips/<int:trip_id>/events/	planner.views.EventListCreateView	planner:api-trip-events
+/planner/api/trips/<int:trip_id>/events/<int:pk>/	planner.views.EventDetailView	planner:api-trip-event-detail
+/planner/api/trips/<int:trip_id>/suggestions/	planner.views.SuggestionListCreateView	planner:api-trip-suggestions
+/planner/api/trips/<int:trip_id>/travel-times/	planner.views.TravelTimesView	planner:api-trip-travel-times
+/planner/start/	planner.views.start_trip	planner:start-trip
+/planner/start/	planner.views.start_trip	planner:start_trip
+/privacy/	home.views.privacy_policy	home:privacy_policy
+/profile/	home.views.user_profile	home:user_profile
+/reviews/	reviews.views.reviews_home	reviews:home
+/reviews/<int:review_id>/	reviews.views.review_detail	reviews:detail
+/reviews/<int:review_id>/delete/	reviews.views.delete_review	reviews:delete_review
+/reviews/<int:review_id>/downvote/	reviews.views.downvote_review	reviews:downvote_review
+/reviews/<int:review_id>/edit/	reviews.views.edit_review	reviews:edit_review
+/reviews/<int:review_id>/upvote/	reviews.views.upvote_review	reviews:upvote_review
+/reviews/api/categories/<slug:slug>/questions/	reviews.views.category_questions	reviews:category_questions_by_slug
+/reviews/category-questions/<int:category_id>/	reviews.views.get_category_questions	reviews:category_questions_by_id
+/reviews/place/	reviews.views.place_reviews	reviews:place_reviews
+/reviews/place/<int:place_id>/	reviews.views.place_hub	reviews:place_hub
+/reviews/search/	reviews.views.search	reviews:search
+/reviews/submit-full/	reviews.views.submit_full_review	reviews:submit_full_review
+/reviews/submit/	reviews.views.submit_review	reviews:submit_review
+/reviews/submit/<int:trip_id>/<slug:cat_slug>/	reviews.views.submit_review_for_trip	reviews:submit_review_for_trip
+/reviews/trip/<int:trip_id>/	reviews.views.trip_detail	reviews:trip_detail
+/social/api/crew/search/	social.views.crew_search_api	social:crew_search_api
+/social/api/p/<slug:slug>/follow/status/	social.views.follow_status_api	social:follow_status_api
+/social/api/p/<slug:slug>/follow/toggle/	social.views.follow_toggle_api	social:follow_toggle_api
+/social/block/	social.views.block_user_api	social:block_user_api
+/social/bookmark/	social.views.bookmark_api	social:bookmark_api
+/social/feed/	social.views.activity_feed	social:activity_feed
+/social/follow/	social.views.follow_user_api	social:follow_user_api
+/social/like/	social.views.like_api	social:like_api
+/social/messages/	social.views.messages_inbox	social:messages_inbox
+/social/messages/address-book/	social.views.messages_address_book	social:messages_address_book
+/social/messages/compose/	social.views.messages_compose	social:messages_compose
+/social/messages/mailbox/	social.views.messages_inbox	social:messages_home
+/social/messages/sent/	social.views.messages_sent	social:messages_sent
+/social/messages/thread/<int:thread_id>/	social.views.messages_thread	social:messages_thread
+/social/messages/thread/<int:thread_id>/archive-toggle/	social.views.messages_thread_archive_toggle	social:messages_thread_archive_toggle
+/social/messages/thread/<int:thread_id>/delete/	social.views.messages_thread_delete_hard	social:messages_thread_delete_hard
+/social/messages/thread/<int:thread_id>/restore/	social.views.messages_thread_restore	social:messages_thread_restore
+/social/messages/thread/<int:thread_id>/trash/	social.views.messages_thread_trash	social:messages_thread_trash
+/social/messages/trash/	social.views.messages_trash	social:messages_trash
+/social/mute/	social.views.mute_user_api	social:mute_user_api
+/social/notifications/	social.views.notifications_list	social:notifications_list
+/social/notifications/count/	social.views.notifications_count	social:notifications_count
+/social/notifications/mark-read/	social.views.notifications_mark_read	social:notifications_mark_read
+/social/p/<slug:slug>/follow/	social.views.follow_by_slug	social:follow_by_slug
+/social/p/<slug:slug>/followers/	social.views.followers_list	social:followers_list
+/social/p/<slug:slug>/following/	social.views.following_list	social:following_list
+/social/p/<slug:slug>/message/	social.views.compose_to_slug	social:compose_to_slug
+/social/p/<slug:slug>/unfollow/	social.views.unfollow_by_slug	social:unfollow_by_slug
+/social/report/	social.views.report_content_api	social:report_content_api
+/social/unblock/	social.views.unblock_user_api	social:unblock_user_api
+/social/unbookmark/	social.views.unbookmark_api	social:unbookmark_api
+/social/unfollow/	social.views.unfollow_user_api	social:unfollow_user_api
+/social/unlike/	social.views.unlike_api	social:unlike_api
+/social/unmute/	social.views.unmute_user_api	social:unmute_user_api
+/static/<path>	django.views.static.serve
+/terminal/	terminal.views.feed	terminal:feed
+/terminal/compose/	terminal.views.compose	terminal:compose
+/terminal/media/<int:media_id>/delete/	terminal.views.post_media_delete	terminal:post_media_delete
+/terminal/p/<int:post_id>/	terminal.views.post_detail	terminal:post_detail
+/terminal/p/<int:post_id>/comment/	terminal.views.comment	terminal:comment
+/terminal/p/<int:post_id>/delete/	terminal.views.post_delete	terminal:post_delete
+/terminal/p/<int:post_id>/edit/	terminal.views.post_edit	terminal:post_edit
+/terminal/p/<int:post_id>/like/	terminal.views.like_toggle	terminal:like_toggle
+/terminal/p/<int:post_id>/like/ajax/	terminal.views.like_ajax	terminal:like_ajax
+/terminal/p/<int:post_id>/media/reorder/	terminal.views.post_media_reorder	terminal:post_media_reorder
+/terminal/p/<int:post_id>/save/	terminal.views.save_toggle	terminal:save_toggle
+/terminal/p/<int:post_id>/save/ajax/	terminal.views.save_ajax	terminal:save_ajax
+/terminal/u/<slug:public_slug>/follow/	terminal.views.follow_toggle	terminal:follow_toggle
+/terms/	home.views.terms_conditions	home:terms_conditions
+/thanks/	home.views.waitlist_thanks	home:waitlist_thanks
+/trailblazers/	trailblazers.views.public_trailblazers_home	trailblazers:public_trailblazers_home
+/trailblazers/<slug:slug>/	trailblazers.views.public_profile_view	trailblazers:public_trailblazer_profile
+/trailblazers/apply/	trailblazers.views.apply_to_be_trailblazer	trailblazers:apply_trailblazer
+/trailblazers/dashboard/	trailblazers.views.trailblazer_dashboard	trailblazers:trailblazer_dashboard
+/trailblazers/dashboard/edit-layout/	trailblazers.views.edit_profile_layout	trailblazers:edit_profile_layout
+/trailblazers/dashboard/save-layout/	trailblazers.views.save_trailblazer_layout	trailblazers:save_trailblazer_layout
+/trailblazers/landing/	trailblazers.views.public_trailblazers_home	trailblazers:landing
+/users/api/dashboard/layout/	users.views.dashboard_layout	users:dashboard_layout
+/users/api/dashboard/layout/update/	users.views.update_dashboard_layout	users:update_dashboard_layout
+/users/api/profile/countries/	users.views.profile_countries	users:profile_countries
+/users/api/profile/countries/update/	users.views.profile_countries_update	users:profile_countries_update
+/users/api/profile/cover-position/	users.views.update_cover_position	users:update_cover_position
+/users/api/profile/cover/upload/	users.views.upload_cover_photo	users:upload_cover_photo
+/users/api/profile/data/	users.views.profile_data	users:profile_data
+/users/api/profile/layout/	users.views.profile_layout	users:profile_layout
+/users/api/profile/layout/update/	users.views.update_profile_layout	users:update_profile_layout
+/users/api/profile/reviews/	users.views.profile_reviews	users:profile_reviews
+/users/api/profile/saved-guides/	users.views.profile_saved_guides	users:profile_saved_guides
+/users/api/profile/saved-guides/update/	users.views.update_saved_guides	users:update_saved_guides
+/users/api/profile/trips/	users.views.profile_trips	users:profile_trips
+/users/api/profile/trips/update/	users.views.update_profile_trips	users:update_profile_trips
+/users/api/profile/widgets-data/<str:key>/	users.views.profile_widget_data	users:profile_widget_data
+/users/complete-profile/	users.views.complete_profile	users:complete_profile
+/users/dashboard/	users.views.dashboard_view	users:user_dashboard
+/users/dashboard/guides/	users.views.travel_guide_dashboard	users:dashboard_guides
+/users/dashboard/planner/	users.views.travel_planner_dashboard	users:dashboard_planner
+/users/dashboard/reviews/	users.views.review_dashboard	users:dashboard_reviews
+/users/edit/account/	users.views.edit_account	users:edit_account
+/users/edit/billing/	users.views.edit_billing	users:edit_billing
+/users/edit/messaging/	users.views.edit_messaging_prefs	users:edit_messaging_prefs
+/users/edit/profile/	users.views.edit_profile_view	users:edit_profile
+/users/login/	users.views.CustomLoginView	users:login
+/users/logout/	users.views.CustomLogoutView	users:logout
+/users/notifications/	users.views.notifications_view	users:notifications
+/users/p/<slug:slug>/	users.views.public_profile_react	users:public_profile
+/users/p/<slug:slug>/follow/	users.views.follow_user_view	users:follow_user
+/users/p/<slug:slug>/legacy/	users.views.public_profile_legacy	users:public_profile_legacy
+/users/p/<slug:slug>/unfollow/	users.views.unfollow_user_view	users:unfollow_user
+/users/password-reset/	django.contrib.auth.views.PasswordResetView	users:password_reset
+/users/password-reset/done/	django.contrib.auth.views.PasswordResetDoneView	users:password_reset_done
+/users/profile/public/edit/	users.views.edit_public_profile	users:edit_public_profile
+/users/profile/public/editor/	users.views.public_profile_editor	users:public_profile_editor
+/users/profile/public/editor/react/	users.views.public_profile_editor	users:edit_public_profile_react
+/users/reset/<uidb64>/<token>/	django.contrib.auth.views.PasswordResetConfirmView	users:password_reset_confirm
+/users/reset/done/	django.contrib.auth.views.PasswordResetCompleteView	users:password_reset_complete
+/users/sign-in/	users.views.CustomLoginView	users:sign_in
+/users/sign-up/	users.views.sign_up	users:sign_up
+/waitlist/admin-dashboard/	home.views.waitlist_admin_dashboard	waitlist_admin_dashboard	login_required

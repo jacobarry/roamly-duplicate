@@ -1,0 +1,15 @@
+{# templates/social/followers_list.html #}
+{% extends "base.html" %}
+{% block title %}Followers – {{ profile.display_name|default:profile.user.email }}{% endblock %}
+{% block content %}
+<h1>Followers</h1>
+<ul>
+  {% for rel in rows %}
+    <li>
+      {{ rel.follower.email }}
+    </li>
+  {% empty %}
+    <li>No followers yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

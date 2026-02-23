@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign in</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#f7fafc; margin:0; }
+    .wrap { max-width: 420px; margin: 8vh auto; background:#fff; padding:28px; border-radius:16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.05); }
+    h1 { margin: 0 0 14px; font-weight:700; font-size: 22px; color:#111827; }
+    .hint { color:#6b7280; margin-bottom:16px; font-size:14px; }
+    label { display:block; font-size: 13px; color:#374151; margin:12px 0 6px; }
+    input { width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; font-size:14px; }
+    input:focus { outline: none; border-color:#14b8a6; box-shadow: 0 0 0 3px rgba(20,184,166,.15); }
+    .btn { width:100%; margin-top:16px; padding:11px 14px; background:#14b8a6; color:#fff; font-weight:600;
+           border:0; border-radius:12px; cursor:pointer; }
+    .btn:hover { filter: brightness(0.95); }
+    .err { background:#fef2f2; color:#991b1b; border:1px solid #fecaca; padding:8px 10px; border-radius:10px; margin-bottom:12px; font-size:13px; }
+    .links { margin-top:14px; font-size:13px; color:#6b7280; text-align:center; }
+    .links a { color:#111827; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Welcome back</h1>
+    <p class="hint">Sign in to your account</p>
+
+    {% if form.non_field_errors %}
+      <div class="err">{{ form.non_field_errors|striptags }}</div>
+    {% endif %}
+
+    <form method="post" action="">
+      {% csrf_token %}
+
+      <!-- IMPORTANT: AuthenticationForm expects field name `username`.
+           If your CustomUser uses email as USERNAME_FIELD, keep the name `username`. -->
+      <label for="id_username">Email</label>
+      <input id="id_username" name="username" type="email" autocomplete="email" required>
+
+      <label for="id_password">Password</label>
+      <input id="id_password" name="password" type="password" autocomplete="current-password" required>
+
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+
+    <div class="links">
+      <a href="/users/sign-up/">Create an account</a>
+      &nbsp;•&nbsp;
+      <a href="/users/password-reset/">Forgot password?</a>
+    </div>
+  </div>
+</body>
+</html>

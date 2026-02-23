@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Insights Feed{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <!-- Header + actions -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Insights</h1>
+      <p class="text-sm text-gray-500">Share bite-sized travel wisdom. Upvote the best.</p>
+    </div>
+    <a href="{% url 'insights:tip_create' %}"
+       class="inline-flex items-center rounded-md bg-[var(--sea-teal)] px-3 py-2 text-sm font-medium text-white hover:opacity-95">
+      Add Tip
+    </a>
+  </div>
+
+  <!-- Filters: sort + location + search -->
+  <form method="get" class="mb-4 flex flex-col md:flex-row gap-3 items-start md:items-center">
+    <div class="inline-flex rounded-md border border-gray-200 bg-white p-1">
+      <label class="px-3 py-1 text-sm cursor-pointer {{ 'bg-gray-100 font-medium' if sort == 'top' else '' }}">
+        <input type="radio" name="sort" value="top" class="hidden" {% if sort != 'new' %}checked{% endif %}>
+        Top
+      </label>
+      <label class="px-3 py-1 text-sm cursor-pointer {{ 'bg-gray-100 font-medium' if sort == 'new' else '' }}">
+        <input type="radio" name="sort" value="new" class="hidden" {% if sort == 'new' %}checked{% endif %}>
+        New
+      </label>
+    </div>
+
+    <select name="loc" class="border rounded-md p-2 text-sm">
+      <option value="">All locations</option>
+      {% for row in locations %}
+        <option value="{{ row.location }}" {% if loc == row.location %}selected{% endif %}>
+          {{ row.location }} ({{ row.cnt }})
+        </option>
+      {% endfor %}
+    </select>
+
+    <div class="flex items-center gap-2">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search tips…" class="border rounded-md p-2 text-sm">
+      <button class="rounded-md border px-3 py-2 text-sm bg-white hover:bg-gray-50">Apply</button>
+      {% if sort or loc or q %}
+        <a href="{% url 'insights:feed' %}" class="text-sm text-gray-500 hover:underline">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <!-- Tips list -->
+  <ul role="list" class="space-y-3">
+    {% for tip in tips %}
+      <li class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="flex items-start gap-3">
+          <!-- Vote column -->
+          <div class="flex flex-col items-center">
+            <button
+              type="button"
+              class="vote-btn inline-flex items-center justify-center h-9 w-9 rounded-md border
+                     {{ 'bg-[var(--soft-teal)] text-white border-[var(--soft-teal)]' if tip.id in user_upvoted_ids else 'bg-white text-gray-700 hover:bg-gray-50' }}"
+              data-tip-id="{{ tip.id }}"
+              aria-pressed="{{ 'true' if tip.id in user_upvoted_ids else 'false' }}"
+            >
+              ▲
+            </button>
+            <div class="mt-1 text-xs text-gray-600">
+              <span class="vote-count" data-tip-id="{{ tip.id }}">{{ tip.upvotes }}</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="{% url 'insights:tip_detail' tip.pk %}" class="font-semibold text-gray-900 hover:underline">
+                {{ tip.title }}
+              </a>
+              {% if tip.location %}
+                <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-xs text-gray-700 bg-gray-50">
+                  {{ tip.location }}
+                </span>
+              {% endif %}
+            </div>
+            <p class="mt-1 text-sm text-gray-700 line-clamp-3">{{ tip.content }}</p>
+
+            <div class="mt-2 text-xs text-gray-500">
+              Posted {{ tip.created_at|date:"M j, Y" }} by {{ tip.user.get_full_name|default:tip.user.email }}
+              {% if tip.user_id == request.user.id %}
+                · <a href="{% url 'insights:tip_edit' tip.pk %}" class="hover:underline">Edit</a>
+                · <a href="{% url 'insights:tip_delete' tip.pk %}" class="hover:underline">Delete</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </li>
+    {% empty %}
+      <li class="text-sm text-gray-500">No tips yet. Be the first to share!</li>
+    {% endfor %}
+  </ul>
+
+  <!-- Pagination -->
+  {% if page_obj.paginator.num_pages > 1 %}
+    <div class="mt-6 flex items-center justify-between text-sm">
+      <div>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</div>
+      <div class="flex items-center gap-2">
+        {% if page_obj.has_previous %}
+          <a class="px-3 py-1 border rounded-md bg-white hover:bg-gray-50"
+             href="?page={{ page_obj.previous_page_number }}&sort={{ sort }}&loc={{ loc }}&q={{ q|urlencode }}">
+             Previous
+          </a>
+        {% endif %}
+        {% if page_obj.has_next %}
+          <a class="px-3 py-1 border rounded-md bg-white hover:bg-gray-50"
+             href="?page={{ page_obj.next_page_number }}&sort={{ sort }}&loc={{ loc }}&q={{ q|urlencode }}">
+             Next
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // CSRF helper: prefers window.CSRF_TOKEN, falls back to cookie
+  function getCookie(name) {
+    const m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+    return m ? m.pop() : '';
+  }
+  const CSRF = window.CSRF_TOKEN || getCookie('csrftoken');
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.vote-btn');
+    if (!btn) return;
+    const tipId = btn.getAttribute('data-tip-id');
+    const url = "{% url 'insights:tip_vote' 0 %}".replace('/0/', `/${tipId}/`);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': CSRF, 'Accept': 'application/json' }
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      const countEl = document.querySelector(`.vote-count[data-tip-id="${tipId}"]`);
+      if (countEl) countEl.textContent = data.upvotes;
+
+      // Toggle styles
+      if (data.voted) {
+        btn.classList.add('bg-[var(--soft-teal)]','text-white','border-[var(--soft-teal)]');
+        btn.classList.remove('bg-white','text-gray-700','hover:bg-gray-50');
+        btn.setAttribute('aria-pressed','true');
+      } else {
+        btn.classList.remove('bg-[var(--soft-teal)]','text-white','border-[var(--soft-teal)]');
+        btn.classList.add('bg-white','text-gray-700','hover:bg-gray-50');
+        btn.setAttribute('aria-pressed','false');
+      }
+    } catch (_) { /* no-op */ }
+  });
+</script>
+{% endblock %}

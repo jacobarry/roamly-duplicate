@@ -1,0 +1,37 @@
+# VCS & editor junk
+.git
+.gitignore
+.DS_Store
+.vscode/
+.idea/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pytest_cache/
+.mypy_cache/
+.coverage
+coverage*
+
+# Virtualenvs
+venv/
+.venv/
+
+# Local databases & logs
+db.sqlite3
+*.log
+
+# Environment files (use Cloud Run env vars/secrets instead)
+.env
+
+# Node stuff
+node_modules/
+frontend/node_modules/
+
+# Built assets you DON'T want to copy (we collect static inside the container)
+staticfiles/
+
+# User uploads should NOT be baked into the image
+media/

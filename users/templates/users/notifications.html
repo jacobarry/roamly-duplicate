@@ -1,0 +1,75 @@
+{# users/templates/users/notifications.html #}
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+  Notifications | Roamly
+{% endblock %}
+
+{% block nav %}
+  {% include "navbar_user.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4">
+
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-[var(--charcoal-gray)]">Notifications</h1>
+    <p class="text-sm text-gray-500">Comments on your reviews</p>
+  </header>
+
+  {% if comments %}
+    <ul class="space-y-6">
+      {% for comment in comments %}
+        <li class="bg-white rounded-lg shadow p-6">
+          <div class="flex items-start space-x-4">
+            {# Commenter avatar #}
+            {% if comment.user.profile.profile_picture %}
+              <img
+                src="{{ comment.user.profile.profile_picture.url }}"
+                alt="{{ comment.user.profile.first_name }}’s avatar"
+                class="h-10 w-10 rounded-full object-cover border"
+              >
+            {% else %}
+              <img
+                src="{% static 'images/default-avatar.png' %}"
+                alt="Default avatar"
+                class="h-10 w-10 rounded-full object-cover border"
+              >
+            {% endif %}
+
+            <div class="flex-1">
+              <p class="text-sm text-gray-700">
+                <a
+                  href="{% url 'users:public_profile' comment.user.profile.public_slug %}"
+                  class="font-semibold text-[var(--soft-teal)] hover:underline"
+                >
+                  {{ comment.user.profile.first_name }} {{ comment.user.profile.last_name|slice:":1" }}.
+                </a>
+                commented on your review of
+                <a
+                  href="{% url 'reviews:detail' comment.review.id %}"
+                  class="font-medium text-[var(--soft-teal)] hover:underline"
+                >
+                  {{ comment.review.place_name }}
+                </a>
+              </p>
+              <p class="text-xs text-gray-500 mt-1">
+                {{ comment.created_at|date:"F j, Y, g:i a" }}
+              </p>
+              <div class="mt-3 text-gray-800 leading-relaxed">
+                {{ comment.content }}
+              </div>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="bg-yellow-50 border-l-4 border-yellow-300 p-6 rounded-md">
+      <p class="text-yellow-800">You have no new notifications.</p>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

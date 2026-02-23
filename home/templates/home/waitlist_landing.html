@@ -1,0 +1,285 @@
+{# home/templates/home/waitlist_landing.html #}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Join the Roamly Waitlist</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  {# If you have a main CSS bundle, keep linking it here #}
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+  <style>
+    /* 🔍 Force readable text inside the waitlist form */
+    .waitlist-form input[type="text"],
+    .waitlist-form input[type="email"],
+    .waitlist-form textarea {
+      color: #111827 !important;          /* dark gray text */
+      background-color: #ffffff !important;
+      caret-color: #111827;               /* cursor visible too */
+    }
+
+    .waitlist-form input::placeholder,
+    .waitlist-form textarea::placeholder {
+      color: #9ca3af;                     /* lighter gray placeholder */
+    }
+
+    .waitlist-form input,
+    .waitlist-form textarea {
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .waitlist-form button {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      background: #0f766e;   /* teal */
+      color: #ffffff;
+    }
+
+    .waitlist-form button:hover {
+      background: #115e59;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #ecfeff, #ffffff);
+      color: #0f172a;
+    }
+
+    .waitlist-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .waitlist-card {
+      max-width: 780px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 1.5rem;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.18);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      padding: 2.25rem 2.5rem;
+    }
+
+    @media (max-width: 800px) {
+      .waitlist-card {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.75rem 1.5rem;
+      }
+    }
+
+    .waitlist-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .waitlist-title {
+      font-size: clamp(1.9rem, 3vw, 2.35rem);
+      line-height: 1.1;
+      margin: 0.9rem 0 0.6rem;
+    }
+
+    .waitlist-subtitle {
+      margin: 0;
+      color: #4b5563;
+      font-size: 0.98rem;
+    }
+
+    .waitlist-bullets {
+      margin-top: 1.25rem;
+      padding-left: 1rem;
+      color: #374151;
+      font-size: 0.9rem;
+    }
+
+    .waitlist-bullets li + li {
+      margin-top: 0.35rem;
+    }
+
+    .waitlist-side {
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at top left, #0f766e, #0891b2);
+      color: #e0f2fe;
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.32);
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-pill span:first-child {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .waitlist-highlight {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #bfdbfe;
+    }
+
+    .avatar-bubbles {
+      display: inline-flex;
+    }
+
+    .avatar-bubbles span {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.5);
+      border: 2px solid rgba(15, 23, 42, 0.9);
+      display: inline-block;
+      margin-left: -7px;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .avatar-bubbles span:first-child {
+      margin-left: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="waitlist-page">
+    <section class="waitlist-card">
+      <!-- Left: Copy + Form -->
+      <div>
+        <div class="waitlist-tag">
+          <span>✨ Early Access</span>
+          <span>Founding waitlist</span>
+        </div>
+
+        <h1 class="waitlist-title">
+          Plan smarter trips with<br>AI that shows its work.
+        </h1>
+
+        <p class="waitlist-subtitle">
+          Roamly helps you plan trips in minutes using explainable AI, powered by real traveler insight—not ads.
+          Join the waitlist to get early access when we launch.
+        </p>
+
+        <ul class="waitlist-bullets">
+          <li>See <strong>exactly why</strong> each hotel, restaurant, or activity is recommended.</li>
+          <li>Trip plans grounded in real reviews—not sponsored listings.</li>
+          <li>Save, tweak, and share itineraries with the people you’re traveling with.</li>
+        </ul>
+
+        <form method="post" class="waitlist-form" style="margin-top: 1.5rem;">
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div style="color:#b91c1c; font-size:0.85rem; margin-bottom:0.75rem;">
+              {{ form.non_field_errors }}
+            </div>
+          {% endif %}
+
+          <div style="display:flex; gap:0.75rem; margin-bottom:0.9rem; flex-wrap:wrap;">
+            <div style="flex:1 1 160px;">
+              <label for="{{ form.first_name.id_for_label }}" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.2rem;">
+                First name (optional)
+              </label>
+              {{ form.first_name }}
+            </div>
+
+            <div style="flex:1 1 220px;">
+              <label for="{{ form.email.id_for_label }}" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.2rem;">
+                Email
+              </label>
+              {{ form.email }}
+              {% if form.email.errors %}
+                <div style="color:#b91c1c; font-size:0.78rem; margin-top:0.15rem;">
+                  {{ form.email.errors|striptags }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div style="margin-bottom:0.9rem;">
+            <label for="{{ form.how_did_you_hear.id_for_label }}" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.2rem;">
+              How did you hear about Roamly? (optional)
+            </label>
+            {{ form.how_did_you_hear }}
+          </div>
+
+          <button type="submit">
+            Join the waitlist
+          </button>
+
+          <p style="margin-top:0.75rem; font-size:0.78rem; color:#6b7280;">
+            No spam. We’ll only email you about the launch, early access, and major product updates.
+          </p>
+        </form>
+      </div>
+
+      <!-- Right: Visual / Social Proof -->
+      <aside class="waitlist-side">
+        <div>
+          <div class="stat-pill">
+            <span></span>
+            <span>Collecting early travelers now</span>
+          </div>
+
+          <p class="waitlist-highlight">
+            Be part of the first wave shaping how Roamly plans trips—your feedback in early access will directly influence the product.
+          </p>
+        </div>
+
+        <div class="avatar-row">
+          <div class="avatar-bubbles">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <div>Friends, residents, and travelers are already signing up.</div>
+            <div>Join them and help us build something better than ad-driven travel sites.</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

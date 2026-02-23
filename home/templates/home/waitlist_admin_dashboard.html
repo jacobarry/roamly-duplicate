@@ -1,0 +1,120 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Waitlist Dashboard | Roamly{% endblock %}
+
+{% block content %}
+<h1>Roamly Waitlist Dashboard</h1>
+
+<style>
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .metric-card {
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    background: #f5f5f5;
+  }
+  .metric-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 0.5rem;
+  }
+  .metric-value {
+    font-size: 1.6rem;
+    font-weight: bold;
+  }
+  .chart-container {
+    margin-bottom: 2rem;
+  }
+</style>
+
+<div class="metrics-grid">
+  <div class="metric-card">
+    <div class="metric-label">Total signups</div>
+    <div class="metric-value">{{ total_signups }}</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Last 7 days</div>
+    <div class="metric-value">{{ last_7_signups }}</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Last 30 days</div>
+    <div class="metric-value">{{ last_30_signups }}</div>
+  </div>
+</div>
+
+<div class="chart-container">
+  <h2>Signups per day (last 30 days)</h2>
+  <canvas id="dailyChart"></canvas>
+</div>
+
+<div class="chart-container">
+  <h2>Signups by source</h2>
+  <canvas id="sourceChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const dailyLabels = JSON.parse('{{ daily_labels|safe|escapejs }}');
+  const dailyCounts = JSON.parse('{{ daily_counts|safe|escapejs }}');
+  const sourceLabels = JSON.parse('{{ source_labels|safe|escapejs }}');
+  const sourceCounts = JSON.parse('{{ source_counts|safe|escapejs }}');
+
+  const dailyCtx = document.getElementById('dailyChart').getContext('2d');
+  new Chart(dailyCtx, {
+    type: 'line',
+    data: {
+      labels: dailyLabels,
+      datasets: [{
+        label: 'Signups',
+        data: dailyCounts,
+        fill: false,
+        tension: 0.25
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        x: {
+          title: { display: true, text: 'Date' }
+        },
+        y: {
+          title: { display: true, text: 'Signups' },
+          beginAtZero: true,
+          precision: 0
+        }
+      }
+    }
+  });
+
+  const sourceCtx = document.getElementById('sourceChart').getContext('2d');
+  new Chart(sourceCtx, {
+    type: 'bar',
+    data: {
+      labels: sourceLabels,
+      datasets: [{
+        label: 'Signups by source',
+        data: sourceCounts
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        x: {
+          title: { display: true, text: 'Source' }
+        },
+        y: {
+          title: { display: true, text: 'Signups' },
+          beginAtZero: true,
+          precision: 0
+        }
+      }
+    }
+  });
+</script>
+{% endblock %}

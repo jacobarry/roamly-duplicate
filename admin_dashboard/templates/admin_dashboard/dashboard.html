@@ -1,0 +1,78 @@
+{% extends "admin_dashboard/admin_base.html" %}
+
+{% block title %}Admin Dashboard | Roamly{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">📊 Admin Metrics Dashboard</h1>
+
+<h1 class="text-3xl font-bold text-[var(--burnt-orange)] mb-8">📊 Platform Metrics</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-12">
+  <!-- Users -->
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Total Users</p>
+    <h2 class="text-2xl font-semibold text-gray-800">{{ total_users }}</h2>
+  </div>
+
+  <!-- Reviews -->
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Total Reviews</p>
+    <h2 class="text-2xl font-semibold text-gray-800">{{ total_reviews }}</h2>
+    <p class="text-sm text-green-600 mt-1">{{ approved_reviews }} approved</p>
+  </div>
+
+  <!-- Engagement -->
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Avg Review Rating</p>
+    <h2 class="text-2xl font-semibold text-gray-800">{{ avg_rating|floatformat:1 }}/5</h2>
+  </div>
+
+  <!-- Upvotes/Downvotes -->
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Engagement (Up/Downvotes)</p>
+    <h2 class="text-lg font-semibold text-gray-800">{{ total_upvotes }} 👍 / {{ total_downvotes }} 👎</h2>
+  </div>
+
+  <!-- Active Users -->
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Active Users (30d)</p>
+    <h2 class="text-2xl font-semibold text-gray-800">{{ active_users }}</h2>
+  </div>
+
+  <!-- Avg Length -->
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Avg Review Length</p>
+    <h2 class="text-2xl font-semibold text-gray-800">{{ avg_review_length|floatformat:0 }} chars</h2>
+  </div>
+</div>
+
+<h2 class="text-2xl font-bold text-[var(--burnt-orange)] mb-6">💰 Financial Metrics</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Estimated Monthly Revenue</p>
+    <h2 class="text-2xl font-semibold text-gray-800">${{ revenue_total }}</h2>
+    <p class="text-sm text-gray-600">Roamly: {{ roamly_subs }} | Pro: {{ pro_subs }}</p>
+  </div>
+
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Estimated Payouts</p>
+    <h2 class="text-2xl font-semibold text-gray-800">${{ total_payouts|floatformat:0 }}</h2>
+  </div>
+
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Operational Costs</p>
+    <h2 class="text-2xl font-semibold text-gray-800">${{ ops_costs|floatformat:0 }}</h2>
+  </div>
+
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Net Profit</p>
+    <h2 class="text-2xl font-semibold text-green-600">${{ net_profit|floatformat:0 }}</h2>
+  </div>
+
+  <div class="bg-white p-6 rounded-lg shadow border">
+    <p class="text-sm text-gray-500">Profit Margin</p>
+    <h2 class="text-2xl font-semibold text-gray-800">{{ profit_margin }}%</h2>
+  </div>
+</div>
+{% endblock %}

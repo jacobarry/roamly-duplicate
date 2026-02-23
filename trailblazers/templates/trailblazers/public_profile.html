@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ profile.display_name|default:profile.user.email }} – Profile | Roamly{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto pb-12">
+
+  <!-- Cover + Avatar -->
+  <div class="relative h-56 md:h-72 w-full overflow-hidden rounded-b-xl">
+    {% if profile.cover_photo %}
+      <div class="absolute inset-0 bg-cover bg-no-repeat"
+           style="background-image:url('{{ profile.cover_photo.url }}');
+                  background-position: {{ profile.cover_position_x|default:50 }}% {{ profile.cover_position_y|default:50 }}%;">
+      </div>
+    {% else %}
+      <div class="absolute inset-0 bg-cover bg-center"
+           style="background-image:url('{% static "images/profile-cover-fallback.jpg" %}');"></div>
+    {% endif %}
+    <div class="absolute inset-0 bg-black/20"></div>
+
+    <!-- Avatar -->
+    <div class="absolute -bottom-10 left-1/2 -translate-x-1/2">
+      <img
+        src="{% if profile.profile_picture %}{{ profile.profile_picture.url }}{% else %}{% static 'images/default-avatar.png' %}{% endif %}"
+        alt="Avatar"
+        class="h-24 w-24 md:h-28 md:w-28 rounded-full border-4 border-white shadow-lg object-cover"
+      />
+    </div>
+  </div>
+
+  <!-- Heading -->
+  <div class="pt-14 px-4 text-center">
+    <h1 class="text-2xl md:text-3xl font-bold text-gray-900">
+      {{ profile.display_name|default:profile.user.email }}
+    </h1>
+    {% if profile.tagline %}
+      <p class="text-gray-600 mt-1">{{ profile.tagline }}</p>
+    {% endif %}
+
+    <!-- Follow / Edit -->
+    <div class="mt-4 flex justify-center gap-3">
+      {% if request.user.is_authenticated and request.user != profile.user %}
+        {% if is_following %}
+          <form method="post" action="{% url 'users:unfollow_user' profile.public_slug %}">
+            {% csrf_token %}
+            <button class="px-4 py-2 rounded-lg border text-gray-700 hover:bg-gray-50">Unfollow</button>
+          </form>
+        {% else %}
+          <form method="post" action="{% url 'users:follow_user' profile.public_slug %}">
+            {% csrf_token %}
+            <button class="px-4 py-2 rounded-lg bg-[var(--soft-teal)] text-white hover:bg-[var(--soft-teal)/90]">
+              Follow
+            </button>
+          </form>
+        {% endif %}
+      {% elif request.user == profile.user %}
+        <a href="{% url 'users:edit_public_profile_react' %}"
+           class="px-4 py-2 rounded-lg bg-[var(--soft-teal)] text-white hover:bg-[var(--soft-teal)/90]">
+          Edit Public Profile
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="mt-8 grid grid-cols-3 gap-4 max-w-md mx-auto text-center">
+    <div class="bg-white rounded-lg shadow p-4">
+      <div class="text-2xl font-bold text-[var(--soft-teal)]">{{ stats.review_count|default:0 }}</div>
+      <div class="text-xs text-gray-500">Reviews</div>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4">
+      <div class="text-2xl font-bold text-[var(--soft-teal)]">{{ stats.avg_worthiness|default:"0.0" }}</div>
+      <div class="text-xs text-gray-500">Avg. Worthiness</div>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4">
+      <div class="text-2xl font-bold text-[var(--soft-teal)]">{{ followers_count|default:0 }}</div>
+      <div class="text-xs text-gray-500">Followers</div>
+    </div>
+  </div>
+
+  <!-- Badges -->
+  {% if profile.badges %}
+    <div class="mt-6 px-4">
+      <h2 class="text-lg font-semibold text-gray-800 mb-2">Badges</h2>
+      <div class="flex flex-wrap gap-2">
+        {% for b in profile.badges %}
+          <span class="px-3 py-1 text-xs rounded-full bg-teal-50 text-teal-700 border border-teal-200">{{ b }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- About -->
+  {% if profile.bio or profile.favorite_location or profile.bucket_list_trip %}
+    <section class="mt-8 px-4">
+      <h2 class="text-xl font-semibold text-gray-900 mb-3">About</h2>
+      {% if profile.bio %}
+        <p class="text-gray-700 leading-relaxed">{{ profile.bio }}</p>
+      {% endif %}
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {% if profile.favorite_location %}
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="text-xs uppercase tracking-wider text-gray-500">Favorite place</div>
+            <div class="text-gray-800 font-medium">{{ profile.favorite_location }}</div>
+          </div>
+        {% endif %}
+        {% if profile.bucket_list_trip %}
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="text-xs uppercase tracking-wider text-gray-500">Bucket-list trip</div>
+            <div class="text-gray-800 font-medium">{{ profile.bucket_list_trip }}</div>
+          </div>
+        {% endif %}
+      </div>
+
+      <p class="mt-4 text-xs text-gray-500">
+        Reviews are moderated for authenticity. Community perks (e.g., credits) don’t affect moderation or rankings.
+      </p>
+    </section>
+  {% endif %}
+
+  <!-- Recent Reviews -->
+  <section class="mt-10 px-4">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-xl font-semibold text-gray-900">Recent Reviews</h2>
+    </div>
+
+    {% if reviews %}
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {% for r in reviews|slice:":6" %}
+          <a href="{% url 'reviews:detail' r.id %}"
+             class="block bg-white rounded-lg shadow hover:shadow-md transition overflow-hidden">
+            {% if r.photo %}
+              <img src="{{ r.photo.url }}" alt="" class="h-36 w-full object-cover">
+            {% endif %}
+            <div class="p-4">
+              <div class="text-sm text-gray-500">{{ r.city_state_country }}</div>
+              <div class="font-semibold text-gray-900 line-clamp-1">{{ r.place_name }}</div>
+              <div class="mt-1 text-xs text-gray-600 line-clamp-2">{{ r.content }}</div>
+              <div class="mt-2 text-xs text-gray-500">Worthiness: {{ r.trip_worthiness }}/5</div>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-600">No reviews yet.</p>
+    {% endif %}
+  </section>
+
+  <!-- Saved Guides -->
+  <section class="mt-10 px-4">
+    <h2 class="text-xl font-semibold text-gray-900 mb-3">Saved Guides</h2>
+    {% if saved_guides %}
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {% for sg in saved_guides|slice:":6" %}
+          <div class="bg-white rounded-lg shadow overflow-hidden">
+            <div class="h-28 bg-cover bg-center"
+                 style="background-image:url('{% static "images/guide-thumb.jpg" %}');"></div>
+            <div class="p-4">
+              <div class="font-medium text-gray-900">
+                {{ sg.guide.city|title }}{% if sg.guide.season %} ({{ sg.guide.season }}){% endif %}
+              </div>
+              <div class="text-xs text-gray-500">Saved {{ sg.saved_at|date:"M j, Y" }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-600">No saved guides yet.</p>
+    {% endif %}
+  </section>
+
+  <!-- Trips (read-only for visitors) -->
+  <section class="mt-10 px-4">
+    <h2 class="text-xl font-semibold text-gray-900 mb-3">Trips</h2>
+    {% if saved_plans %}
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {% for t in saved_plans|slice:":6" %}
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="font-medium text-gray-900">{{ t.destination }}</div>
+            <div class="text-xs text-gray-500">
+              {{ t.start_date|date:"M j, Y" }} – {{ t.end_date|date:"M j, Y" }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-600">No trips to show.</p>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}

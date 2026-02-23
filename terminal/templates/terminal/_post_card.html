@@ -1,0 +1,28 @@
+{# expects p (Post) and optional compact=True #}
+<article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+  <header class="flex items-center justify-between">
+    <div class="text-sm text-slate-600">
+      <strong>{{ p.author.get_full_name|default:p.author.username }}</strong>
+      • {{ p.get_kind_display }}{% if p.location_name %} in {{ p.location_name }}{% endif %}
+    </div>
+    <time class="text-xs text-slate-500">{{ p.created_at|timesince }} ago</time>
+  </header>
+
+  {% if p.text %}
+    <div class="mt-2 text-slate-800 {% if compact %}line-clamp-5{% endif %} whitespace-pre-wrap">{{ p.text }}</div>
+  {% endif %}
+
+  {% if p.attached_url %}
+    <div class="mt-3">
+      <a href="{{ p.attached_url }}" target="_blank" rel="noopener"
+         class="inline-flex items-center text-[var(--sea-teal)] underline">
+         View Trip →
+      </a>
+    </div>
+  {% endif %}
+
+  <footer class="mt-3 flex items-center gap-4 text-sm">
+    <span>★ {{ p.reactions.count }}</span>
+    <span>💬 {{ p.comments.count }}</span>
+  </footer>
+</article>

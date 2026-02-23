@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Compose — Messages{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-6">
+  <h1 class="text-xl font-semibold">Compose message</h1>
+
+  <div class="mt-4 rounded-2xl border bg-white p-4">
+    <form method="post">
+      {% csrf_token %}
+      <div class="grid gap-4">
+        <div>
+          <label class="text-sm font-medium">To</label>
+          {{ form.to }}
+          {% if form.to.errors %}<div class="mt-1 text-sm text-red-600">{{ form.to.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div>
+          <label class="text-sm font-medium">Subject</label>
+          {{ form.subject }}
+          {% if form.subject.errors %}<div class="mt-1 text-sm text-red-600">{{ form.subject.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div>
+          <label class="text-sm font-medium">Message</label>
+          {{ form.body }}
+          {% if form.body.errors %}<div class="mt-1 text-sm text-red-600">{{ form.body.errors|join:", " }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between">
+        <a href="{% url 'social:messages_inbox' %}" class="text-sm text-[var(--soft-teal)] hover:underline">Cancel</a>
+        <button class="rounded-lg bg-[var(--sea-teal)] px-4 py-2 text-white">Send</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+<script>
+(function(){
+  const input = document.querySelector('[data-role="to-typeahead"]');
+  if(!input) return;
+
+  const menu = document.createElement('div');
+  menu.className = "absolute z-10 mt-1 w-full rounded-md border border-slate-200 bg-white shadow";
+  menu.style.display = "none";
+  input.parentElement.style.position = "relative";
+  input.parentElement.appendChild(menu);
+
+  let to=null;
+  input.addEventListener('input', async () => {
+    const q = input.value.trim();
+    if(!q) { menu.style.display='none'; return; }
+    const url = new URL("{% url 'social:crew_search_api' %}", window.location.origin);
+    url.searchParams.set('q', q);
+    const res = await fetch(url, {credentials:'same-origin'});
+    if(!res.ok) return;
+    const data = await res.json();
+    menu.innerHTML = (data.results||[]).map(r => `
+      <button type="button" data-slug="${r.slug||''}" data-email="${r.email||''}"
+        class="w-full text-left px-3 py-2 hover:bg-slate-50">
+        ${r.label || r.email} <span class="text-xs text-slate-500">${r.slug ? '@'+r.slug : r.email}</span>
+      </button>
+    `).join('') || `<div class="px-3 py-2 text-sm text-slate-500">No matches.</div>`;
+    menu.style.display = "block";
+
+    menu.querySelectorAll('button[data-slug],button[data-email]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const slug = btn.getAttribute('data-slug');
+        const email = btn.getAttribute('data-email');
+        input.value = slug ? '@'+slug : email;
+        menu.style.display='none';
+      });
+    });
+  });
+
+  document.addEventListener('click', (e)=>{
+    if(!menu.contains(e.target) && e.target !== input) menu.style.display = 'none';
+  });
+})();
+</script>

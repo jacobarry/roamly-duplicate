@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Roamly — Plan trips in minutes (AI that shows its work){% endblock %}
+{% block meta_description %}Transparent, unbiased AI + real traveler insight and a drag-and-drop planner. Turn ideas into explainable guides and shareable Trip Cards. Ads never affect recommendations.{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ request.build_absolute_uri }}">{% endblock %}
+
+{% block head_extra %}
+  <!-- Preload hero for faster LCP -->
+  <link rel="preload" as="image" href="{% static 'images/hero.jpg' %}">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="relative w-full h-[75vh] bg-cover bg-center" style="background-image:url({{ STATIC_URL|default_if_none:'' }}{% static 'images/hero.jpg' %});">
+  <div class="absolute inset-0 bg-black/55"></div>
+  <div class="relative z-10 flex items-center h-full px-4 sm:px-8 lg:px-16 container mx-auto">
+    <div class="text-white max-w-3xl space-y-6">
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold leading-tight">
+        Plan trips in minutes—AI that shows its work.
+      </h1>
+      <p class="text-lg sm:text-xl">
+        Roamly pairs transparent, unbiased AI with real traveler insight and a drag-and-drop planner,
+        so you can go from idea to itinerary—quickly and confidently.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="{% url 'users:sign_up' %}" class="rounded-2xl bg-[var(--sea-teal)] px-5 py-3 text-white font-medium hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2">Start a free plan</a>
+        <a href="{% url 'home:about_roamly' %}" class="rounded-2xl px-5 py-3 bg-white/10 text-white ring-1 ring-inset ring-white/30 hover:bg-white/20">See how it works</a>
+      </div>
+      <p class="text-sm text-white/80">
+        Ads never affect Top Picks. Sponsored modules are clearly labeled. <a href="{% url 'home:neutrality_ads' %}" class="underline decoration-teal-300 underline-offset-4">Bias Firewall →</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Pillars -->
+<section class="bg-white py-16">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Explainable AI</h3>
+        <p class="mt-2 text-slate-700">Every pick shows <em>Why this</em>—with sources and criteria that match your trip.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Editable Planner</h3>
+        <p class="mt-2 text-slate-700">Drag, swap, and we’ll handle time, distance, and budget math for you.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Trailblazers</h3>
+        <p class="mt-2 text-slate-700">Field-tested itineraries from creators. Clear previews. All sales final.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How Roamly Works -->
+<section class="bg-slate-50 py-16">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold text-[var(--sunset-coral)] mb-10">How Roamly Works</h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div>
+        <div class="flex justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-[var(--sea-teal)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg">Write Reviews</h3>
+        <p class="text-slate-600 mt-2">Share your experiences and climb the reward tiers.</p>
+      </div>
+      <div>
+        <div class="flex justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-[var(--sea-teal)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v15M15 6v15"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg">Generate AI Guides</h3>
+        <p class="text-slate-600 mt-2">Instant itineraries tailored by AI and community insights.</p>
+      </div>
+      <div>
+        <div class="flex justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-[var(--sea-teal)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 6h7a4 4 0 0 1 4 4v10a4 4 0 0 0-4-4H2V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 6h-7a4 4 0 0 0-4 4v10a4 4 0 0 1 4-4h7V6z"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg">Use the Planner</h3>
+        <p class="text-slate-600 mt-2">Drag-and-drop your itinerary from guides or a blank canvas.</p>
+      </div>
+      <div>
+        <div class="flex justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-[var(--sea-teal)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-3-3.87M9 21v-2a4 4 0 0 1 3-3.87M12 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+        </div>
+        <h3 class="font-semibold text-lg">Join the Marketplace</h3>
+        <p class="text-slate-600 mt-2">Purchase or sell custom guides as a Trailblazer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing (Free + Pro) -->
+<section class="bg-white py-16">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold text-[var(--sunset-coral)] mb-4">Choose your plan</h2>
+    <p class="text-slate-600 mb-10">Free to start. Go Pro for ad-free and power tools.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Free -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-2xl font-semibold">Free</h3>
+        <p class="text-3xl font-bold mt-1">$0</p>
+        <ul class="text-slate-700 list-disc list-inside space-y-2 mt-4 mb-6 text-left">
+          <li>Read community reviews & insights</li>
+          <li>Generate explainable guides (fair-use limits)</li>
+          <li>Drag-and-drop planner + Trip Cards</li>
+        </ul>
+        <a href="{% url 'users:sign_up' %}" class="block w-full px-4 py-2 bg-slate-300 text-slate-800 rounded-xl font-semibold hover:bg-slate-400">Start free</a>
+      </div>
+
+      <!-- Pro -->
+      <div class="bg-white border-2 border-[var(--sea-teal)] rounded-2xl p-6 shadow-md relative">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[var(--sea-teal)] text-white text-xs px-3 py-1 rounded-full">Popular</div>
+        <h3 class="text-2xl font-semibold">Pro</h3>
+        <div class="mt-1">
+          <span id="price" class="text-3xl font-bold text-[var(--sea-teal)]">$5</span><span class="text-base font-medium">/mo</span>
+          <div class="mt-2 text-sm text-slate-500">or $48/year</div>
+        </div>
+        <ul class="text-slate-700 list-disc list-inside space-y-2 mt-4 mb-6 text-left">
+          <li>Ad-free experience</li>
+          <li>Unlimited AI guides</li>
+          <li>Offline PDF export</li>
+          <li>Packing lists & hidden-gem suggestions</li>
+          <li>Priority support & Pro badge</li>
+        </ul>
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <button id="toggle-monthly" class="px-3 py-1 rounded-lg bg-[var(--sea-teal)] text-white text-sm font-semibold">Monthly</button>
+          <button id="toggle-annual" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-800 text-sm font-semibold">Annual</button>
+        </div>
+        <a href="{% url 'users:sign_up' %}" class="block w-full px-4 py-2 bg-[var(--sea-teal)] text-white rounded-xl font-semibold hover:opacity-90">Go Pro</a>
+      </div>
+    </div>
+
+    <p class="mt-6 text-xs text-slate-500">Sponsored/affiliate modules are clearly labeled and never affect Top Picks.</p>
+  </div>
+</section>
+
+<!-- Testimonials (Swiper) -->
+<section class="bg-white py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-[var(--sunset-coral)] mb-8">What travelers are saying</h2>
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        {% for review in featured_reviews %}
+          <div class="swiper-slide bg-slate-50 border border-slate-200 rounded-2xl shadow-sm p-6 h-full">
+            {% if review.photo %}
+              <img src="{{ review.photo.url }}" alt="Photo from {{ review.location }}" class="rounded-lg mb-4 object-cover h-40 w-full"/>
+            {% endif %}
+            <h3 class="text-lg font-semibold text-slate-900 mb-1">{{ review.location }}</h3>
+            <p class="text-xs text-slate-500 mb-2">{{ review.category.name }} • {{ review.created_at|date:"M j, Y" }}</p>
+            <p class="text-slate-700 text-sm mb-4 line-clamp-4">{{ review.content|truncatewords:30 }}</p>
+            <div class="flex items-center justify-between text-sm text-slate-600">
+              <div>★ {{ review.rating|default:"4.7" }}/5</div>
+              <div>👍 {{ review.upvotes }} · 👎 {{ review.downvotes }}</div>
+            </div>
+          </div>
+        {% empty %}
+          <p class="text-slate-500 text-center">No reviews available yet.</p>
+        {% endfor %}
+      </div>
+      <div class="swiper-pagination mt-6"></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    new Swiper('.swiper', {
+      slidesPerView: 1, spaceBetween: 20, loop: true, speed: 600,
+      autoplay: { delay: 5000 },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      breakpoints: { 768:{ slidesPerView: 2 }, 1024:{ slidesPerView: 3 } }
+    });
+
+    // Simple monthly/annual toggle (no Alpine needed)
+    const price = document.getElementById('price');
+    const monthly = document.getElementById('toggle-monthly');
+    const annual  = document.getElementById('toggle-annual');
+    if (monthly && annual && price) {
+      monthly.addEventListener('click', () => {
+        price.textContent = '$5';
+        monthly.classList.add('bg-[var(--sea-teal)]','text-white');
+        annual.classList.remove('bg-[var(--sea-teal)]','text-white');
+        annual.classList.add('bg-slate-100','text-slate-800');
+      });
+      annual.addEventListener('click', () => {
+        price.textContent = '$48';
+        monthly.classList.remove('bg-[var(--sea-teal)]','text-white');
+        monthly.classList.add('bg-slate-100','text-slate-800');
+        annual.classList.add('bg-[var(--sea-teal)]','text-white');
+      });
+    }
+  </script>
+{% endblock %}
+

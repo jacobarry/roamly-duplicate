@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Loyalty Program{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto py-10">
+  <h1 class="text-2xl font-bold mb-4">Delete Program</h1>
+  <p class="mb-6">
+    Are you sure you want to delete <strong>{{ lm.program_name }} ({{ lm.membership_id }})</strong>?
+  </p>
+  <form method="post" class="flex gap-4">
+    {% csrf_token %}
+    <button type="submit"
+            class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+      Yes, Delete
+    </button>
+    <a href="{% url 'accounts:loyalty_list' %}"
+       class="px-4 py-2 border rounded hover:bg-gray-100">
+      Cancel
+    </a>
+  </form>
+</div>
+{% endblock %}

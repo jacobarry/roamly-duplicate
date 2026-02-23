@@ -1,0 +1,400 @@
+{# reviews/templates/reviews/public_home.html #}
+{% extends "base.html" %}
+{% load static %}
+{% load url_replace %}
+
+{% block title %}Reviews | Roamly{% endblock %}
+
+{% block content %}
+  <!-- HEADER (Utility-first, logged-in) -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-xs font-semibold tracking-wide text-slate-500">Roamly Reviews</p>
+          <h1 class="mt-1 text-2xl md:text-3xl font-bold text-slate-900">
+            Find real traveler insight — fast
+          </h1>
+          <p class="mt-2 text-slate-600 max-w-2xl">
+            Search by place or destination. Filter by category and “trip worthiness.”
+            When you’re ready, Roamly turns real reviews into an explainable plan.
+          </p>
+          <p class="mt-2 text-xs text-slate-500">
+            No pay-to-play. No incentivized reviews.
+            <a href="{% url 'home:neutrality_ads' %}" class="underline hover:text-slate-700">Bias Firewall →</a>
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          {# IMPORTANT: reviews are created via Terminal composer #}
+          <a href="{% url 'terminal:compose' %}"
+             class="inline-flex items-center justify-center rounded-lg bg-[var(--soft-teal)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition">
+            Write a review
+          </a>
+          <a href="{% url 'guides:questionnaire' %}"
+             class="inline-flex items-center justify-center rounded-lg bg-[var(--burnt-orange)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition">
+            Generate a guide
+          </a>
+        </div>
+      </div>
+
+      <!-- TRUST STRIP -->
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3 text-sm text-slate-700">
+        <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+          <span class="font-semibold text-[var(--sea-teal)]">Decision-focused</span>
+          <span class="text-slate-600">Pros, cons, worthiness, and tips.</span>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+          <span class="font-semibold text-[var(--sea-teal)]">Place-anchored</span>
+          <span class="text-slate-600">Find reviews by place or destination.</span>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+          <span class="font-semibold text-[var(--sea-teal)]">Plan-ready</span>
+          <span class="text-slate-600">Turn reviews into an explainable itinerary.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTERS + SEARCH -->
+  <section class="bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-6">
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <!-- SEARCH -->
+          <form method="get" action="{% url 'reviews:home' %}" class="flex flex-col sm:flex-row gap-2 flex-1">
+            {# Preserve other filters #}
+            {% if request.GET.category %}<input type="hidden" name="category" value="{{ request.GET.category }}">{% endif %}
+            {% if request.GET.rating %}<input type="hidden" name="rating" value="{{ request.GET.rating }}">{% endif %}
+            {% if request.GET.sort %}<input type="hidden" name="sort" value="{{ request.GET.sort }}">{% endif %}
+            <input type="hidden" name="page" value="">
+
+            <div class="flex-1">
+              <label for="q" class="sr-only">Search places or destinations</label>
+              <input
+                id="q"
+                type="text"
+                name="location"
+                value="{{ selected_loc }}"
+                placeholder="Search a place or destination (e.g., ‘Osteria Francescana’, ‘Kyoto’, ‘Hilton Midtown’)…"
+                class="w-full rounded-xl border border-slate-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]"
+              />
+              <p class="mt-1 text-[11px] text-slate-500">
+                Start with a place name for the most useful results.
+              </p>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="submit"
+                      class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition">
+                Search
+              </button>
+
+              <a href="?{% url_replace request category=None location=None rating=None sort=None page=None %}"
+                 class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+                Clear
+              </a>
+            </div>
+          </form>
+
+          <!-- VIEW TOGGLE + SORT + WORTHINESS -->
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div class="flex space-x-2" role="tablist" aria-label="View">
+              <button id="mapViewBtn"
+                      class="px-3 py-2 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 text-sm"
+                      aria-selected="false" aria-controls="mapPanel" role="tab">
+                Map
+              </button>
+              <button id="listViewBtn"
+                      class="px-3 py-2 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 text-sm"
+                      aria-selected="true" aria-controls="listPanel" role="tab">
+                List
+              </button>
+            </div>
+
+            <label for="ratingFilter" class="text-xs font-semibold text-slate-600 sm:ml-2">Worthiness</label>
+            <select id="ratingFilter"
+                    class="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    onchange="window.location.search='?{% url_replace request rating='__RATING__' page=None %}'.replace('__RATING__', this.value)">
+              <option value="">All</option>
+              <option value="5" {% if request.GET.rating == '5' %}selected{% endif %}>Essential Stop (5)</option>
+              <option value="4" {% if request.GET.rating == '4' %}selected{% endif %}>Hidden Gem (4+)</option>
+              <option value="3" {% if request.GET.rating == '3' %}selected{% endif %}>Good (3+)</option>
+            </select>
+
+            <label for="sortSelect" class="text-xs font-semibold text-slate-600 sm:ml-2">Sort</label>
+            <select id="sortSelect"
+                    class="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    onchange="window.location.search='?{% url_replace request sort='__SORT__' page=None %}'.replace('__SORT__', this.value)">
+              <option value="newest"  {% if request.GET.sort == 'newest' or not request.GET.sort %}selected{% endif %}>Newest</option>
+              <option value="upvoted" {% if request.GET.sort == 'upvoted' %}selected{% endif %}>Most upvoted</option>
+              <option value="highest" {% if request.GET.sort == 'highest' %}selected{% endif %}>Most worthwhile</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CATEGORY CHIPS -->
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a href="?{% url_replace request category=None page=None %}"
+             class="inline-flex items-center rounded-full px-3 py-1 text-sm border transition
+                    {% if not request.GET.category %}bg-[var(--soft-teal)] text-white border-transparent{% else %}bg-white border-slate-200 text-slate-700 hover:bg-slate-50{% endif %}"
+             {% if not request.GET.category %}aria-current="page"{% endif %}>
+            All
+          </a>
+
+          {% for cat in categories %}
+            {% with cat_id=cat.id|stringformat:"s" %}
+              <a href="?{% url_replace request category=cat.id page=None %}"
+                 class="inline-flex items-center rounded-full px-3 py-1 text-sm border transition
+                        {% if cat_id == request.GET.category %}bg-[var(--soft-teal)] text-white border-transparent{% else %}bg-white border-slate-200 text-slate-700 hover:bg-slate-50{% endif %}"
+                 {% if cat_id == request.GET.category %}aria-current="page"{% endif %}>
+                {{ cat.name }}
+              </a>
+            {% endwith %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- QUICK PATH TO PLANNING -->
+      <div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-slate-900">Turn this into a plan</p>
+            <p class="text-sm text-slate-600">
+              Generate an explainable guide, then drag-and-drop it into your itinerary.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <a href="{% url 'guides:questionnaire' %}"
+               class="inline-flex items-center justify-center rounded-xl bg-[var(--burnt-orange)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition">
+              Generate guide
+            </a>
+            <a href="{% url 'planner:landing' %}"
+               class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+              Open planner
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MAIN: MAP & LIST -->
+  <section class="bg-white">
+    <div class="max-w-6xl mx-auto px-4 pb-12">
+
+      {% if reviews|length == 0 %}
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 text-slate-700 shadow-sm">
+          {% if request.GET.category or request.GET.location or request.GET.rating or request.GET.sort %}
+            <p class="font-semibold text-slate-900">No reviews match your filters.</p>
+            <p class="mt-1 text-sm text-slate-600">
+              Try broadening your search or clearing filters.
+            </p>
+            <div class="mt-4">
+              <a class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
+                 href="?{% url_replace request category=None location=None rating=None sort=None page=None %}">
+                Clear filters
+              </a>
+            </div>
+          {% else %}
+            <p class="font-semibold text-slate-900">No reviews yet.</p>
+            <p class="mt-1 text-sm text-slate-600">
+              Start the library with a place-anchored review. Pros/cons and “trip worthiness” help others decide faster.
+            </p>
+            <div class="mt-4">
+              <a href="{% url 'terminal:compose' %}"
+                 class="inline-flex items-center justify-center rounded-xl bg-[var(--soft-teal)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition">
+                Write the first review
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      {% else %}
+
+        <!-- MAP (tabpanel) -->
+        <section id="mapPanel" class="hidden h-80 rounded-2xl shadow-sm border border-slate-200 mb-6 bg-white" role="tabpanel" aria-labelledby="mapViewBtn">
+          <div id="map" class="w-full h-full rounded-2xl"></div>
+        </section>
+
+        <!-- LIST (tabpanel) -->
+        <section id="listPanel" role="tabpanel" aria-labelledby="listViewBtn">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for r in reviews %}
+              <article class="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-md transition">
+                <div class="aspect-[4/3] min-h-[180px] overflow-hidden rounded-xl bg-slate-100 border border-slate-200">
+                  {% if r.photo %}
+                    <img
+                      src="{{ r.photo.url }}"
+                      alt="{{ r.place_name|default:'Review photo' }}"
+                      class="w-full h-full object-cover group-hover:scale-105 transition"
+                      loading="lazy"
+                      width="800" height="600"
+                      sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
+                    />
+                  {% else %}
+                    <div class="w-full h-full flex items-center justify-center text-slate-400 text-sm">
+                      No photo
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="mt-3">
+                  <h3 class="text-base font-semibold text-slate-900 leading-6">
+                    {{ r.title|default:r.place_name }}
+                  </h3>
+
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    {{ r.city_state_country }}
+                  </p>
+
+                  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-600">
+                    <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5">
+                      {{ r.category.name }}
+                    </span>
+
+                    {% if r.price_range %}
+                      <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5">
+                        {{ r.price_range }}
+                      </span>
+                    {% endif %}
+
+                    <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5">
+                      {{ r.get_trip_worthiness_display }}
+                    </span>
+
+                    {% if r.recommend %}
+                      <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5">
+                        Recommended
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  <p class="mt-2 text-sm text-slate-700 line-clamp-3">
+                    {{ r.content|truncatechars:130 }}
+                  </p>
+
+                  {% if r.pros or r.cons %}
+                    <div class="mt-3 space-y-1 text-xs text-slate-600">
+                      {% if r.pros %}
+                        <div class="line-clamp-1"><span class="font-semibold text-slate-700">Pros:</span> {{ r.pros }}</div>
+                      {% endif %}
+                      {% if r.cons %}
+                        <div class="line-clamp-1"><span class="font-semibold text-slate-700">Cons:</span> {{ r.cons }}</div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  <div class="mt-4 flex items-center justify-between gap-2">
+                    <a href="{% url 'reviews:detail' r.id %}"
+                       class="inline-flex items-center justify-center rounded-lg bg-[var(--soft-teal)] px-3 py-1.5 text-sm font-semibold text-white hover:opacity-90 transition">
+                      Read
+                    </a>
+
+                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                      <span title="Upvotes">▲ {{ r.upvotes }}</span>
+                      <span title="Downvotes">▼ {{ r.downvotes }}</span>
+                      {% if r.visit_date %}
+                        <span title="Visit date">• {{ r.visit_date|date:"M Y" }}</span>
+                      {% endif %}
+                    </div>
+                  </div>
+
+                  <div class="mt-3">
+                    <a href="{% url 'guides:questionnaire' %}"
+                       class="text-sm text-slate-600 hover:text-[var(--burnt-orange)] hover:underline">
+                      Plan from this →
+                    </a>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+
+          <!-- PAGINATION -->
+          <div class="mt-8 flex justify-center items-center gap-4">
+            {% if page_obj.has_previous %}
+              <a href="?{% url_replace request page=page_obj.previous_page_number %}"
+                 class="px-4 py-2 bg-white border border-slate-200 rounded-lg hover:bg-slate-50">
+                ‹ Prev
+              </a>
+            {% endif %}
+
+            <span class="text-sm text-slate-600">
+              Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+              <a href="?{% url_replace request page=page_obj.next_page_number %}"
+                 class="px-4 py-2 bg-white border border-slate-200 rounded-lg hover:bg-slate-50">
+                Next ›
+              </a>
+            {% endif %}
+          </div>
+        </section>
+
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- MOBILE FAB -->
+  <a href="{% url 'terminal:compose' %}"
+     class="fixed bottom-6 right-6 z-40 md:hidden rounded-full bg-[var(--soft-teal)] p-4 text-white shadow-xl hover:opacity-90"
+     aria-label="Write a Review">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.33-2.33a1.003 1.003 0 0 0-1.42 0l-1.34 1.34 3.75 3.75 1.34-1.34z"/>
+    </svg>
+  </a>
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    // Tabs: list is default
+    const mapBtn = document.getElementById('mapViewBtn');
+    const listBtn = document.getElementById('listViewBtn');
+    const mapPanel = document.getElementById('mapPanel');
+    const listPanel = document.getElementById('listPanel');
+    let mapInstance = null;
+
+    function setSelected(btnOn, btnOff, panelOn, panelOff) {
+      btnOn?.setAttribute('aria-selected', 'true');
+      btnOff?.setAttribute('aria-selected', 'false');
+      panelOn?.classList.remove('hidden');
+      panelOff?.classList.add('hidden');
+    }
+
+    async function loadLeaflet() {
+      if (window.L) return;
+      await Promise.all([
+        new Promise(res => { const l = document.createElement('link'); l.rel='stylesheet'; l.href='https://unpkg.com/leaflet/dist/leaflet.css'; l.onload=res; document.head.appendChild(l); }),
+        new Promise(res => { const s = document.createElement('script'); s.src='https://unpkg.com/leaflet/dist/leaflet.js'; s.defer=true; s.onload=res; document.body.appendChild(s); }),
+      ]);
+    }
+
+    function initMap() {
+      const points = {{ review_points_json|default:"[]"|safe }};
+      if (!points.length) return;
+      mapInstance = L.map('map').setView([points[0].lat, points[0].lng], 3);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(mapInstance);
+
+      points.forEach(pt =>
+        L.marker([pt.lat, pt.lng]).addTo(mapInstance)
+         .bindPopup(`<strong>${pt.place}</strong><br>${pt.category} • ${pt.date || ''}`));
+
+      setTimeout(() => mapInstance.invalidateSize(), 0);
+    }
+
+    mapBtn?.addEventListener('click', async () => {
+      setSelected(mapBtn, listBtn, mapPanel, listPanel);
+      await loadLeaflet();
+      if (!mapInstance) initMap();
+      else setTimeout(() => mapInstance.invalidateSize(), 0);
+    });
+
+    listBtn?.addEventListener('click', () => setSelected(listBtn, mapBtn, listPanel, mapPanel));
+    window.addEventListener('resize', () => { if (mapInstance) mapInstance.invalidateSize(); });
+  </script>
+{% endblock %}

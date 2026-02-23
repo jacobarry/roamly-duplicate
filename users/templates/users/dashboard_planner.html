@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Travel Planner | Roamly{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-100 flex">
+  <!-- Sidebar -->
+  <aside class="hidden md:block w-64 bg-white border-r border-gray-200 p-6 sticky top-0">
+    <h2 class="text-xl font-bold text-[var(--burnt-orange)] mb-6">My Account</h2>
+    <nav class="space-y-4 text-[var(--charcoal-gray)] text-sm font-medium">
+      <a href="{% url 'users:user_dashboard' %}" class="block hover:text-[var(--soft-teal)]">📊 Dashboard</a>
+      <a href="{% url 'users:dashboard_reviews' %}" class="block hover:text-[var(--soft-teal)]">📝 My Reviews</a>
+      <a href="{% url 'users:dashboard_guides' %}" class="block hover:text-[var(--soft-teal)]">📚 Saved Guides</a>
+      <a href="{% url 'users:dashboard_planner' %}" class="block text-[var(--soft-teal)] font-semibold">🧳 Travel Planner</a>
+      <a href="{% url 'users:notifications' %}" class="block hover:text-[var(--soft-teal)]">🔔 Notifications</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+        <h1 class="text-3xl font-bold text-[var(--charcoal-gray)]">Your Travel Plans</h1>
+        <a href="{% url 'planner:start-trip' %}"
+           class="inline-flex items-center bg-[var(--soft-teal)] hover:bg-teal-600 text-white font-semibold px-4 py-2 rounded-lg shadow transition">
+          ➕ Start a New Plan
+        </a>
+      </div>
+
+      {% if travel_plans %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {% for plan in travel_plans %}
+            <div class="bg-white shadow rounded-lg overflow-hidden flex flex-col">
+              <!-- Cover -->
+              {% if plan.cover_photo %}
+                <img src="{{ plan.cover_photo.url }}" alt="{{ plan.destination }} cover" class="h-40 w-full object-cover">
+              {% else %}
+                <img src="{% static 'images/planner-snapshot.png' %}" alt="Planner cover" class="h-40 w-full object-cover">
+              {% endif %}
+
+              <!-- Body -->
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h2 class="text-xl font-semibold text-gray-800">
+                    {{ plan.title|default:plan.destination }}
+                  </h2>
+                  <p class="text-sm text-gray-600 mt-1">
+                    {{ plan.start_date|date:"M j, Y" }} – {{ plan.end_date|date:"M j, Y" }}
+                  </p>
+                </div>
+
+                <div class="mt-5 flex items-center justify-between">
+                  <a href="{% url 'planner:trip-planner' plan.id %}"
+                     class="text-[var(--soft-teal)] hover:underline text-sm font-medium">
+                    Open Planner →
+                  </a>
+                  <div class="flex items-center gap-3 text-sm">
+                    <a href="{% url 'planner:planner_export_csv' plan.id %}" class="text-gray-500 hover:text-gray-700">CSV</a>
+                    <a href="{% url 'guides:export_guide_pdf' plan.destination %}" class="text-gray-500 hover:text-gray-700">PDF</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="bg-white border rounded-lg p-6 text-center">
+          <p class="text-gray-600">You haven’t created any travel plans yet.</p>
+          <a href="{% url 'planner:start-trip' %}"
+             class="inline-block mt-3 bg-[var(--soft-teal)] hover:bg-teal-600 text-white font-semibold px-4 py-2 rounded-lg shadow transition">
+            Create Your First Plan
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

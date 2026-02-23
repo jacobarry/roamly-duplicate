@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}AI Travel Guides – Roamly{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50">
+
+<!-- HERO -->
+<section class="relative overflow-hidden min-h-[520px]">
+  <!-- Image layer (robust + debuggable) -->
+  <img
+    src="{% static 'images/fallback.jpg' %}"
+    alt=""
+    class="absolute inset-0 w-full h-full object-cover"
+  />
+
+  <!-- Gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-r from-[var(--burnt-orange)]/80 to-[var(--soft-teal)]/80"></div>
+
+  <!-- Content -->
+  <div class="relative max-w-7xl mx-auto px-4 py-20 text-center text-white">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+      Personalize your next trip with AI-crafted guides
+    </h1>
+    <p class="mt-4 text-white/90 max-w-3xl mx-auto">
+      Tell us your style, pace, and budget. We’ll assemble a day-by-day plan with places,
+      tips, and a packing checklist—ready to send to the Planner.
+    </p>
+    <div class="mt-8 flex justify-center gap-4">
+      <a href="{% url 'users:sign_up' %}"
+         class="px-6 py-3 bg-white text-[var(--burnt-orange)] font-semibold rounded-lg hover:bg-gray-100">
+        Sign up free
+      </a>
+      <a href="{% url 'guides:questionnaire' %}"
+         class="px-6 py-3 bg-black/30 backdrop-blur text-white font-semibold rounded-lg hover:bg-black/40">
+        Try the questionnaire
+      </a>
+    </div>
+  </div>
+</section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-bold text-[var(--charcoal-gray)] text-center">How it works</h2>
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="text-3xl">🧭</div>
+          <h3 class="font-semibold mt-3">1) Share basics</h3>
+          <p class="text-gray-600 mt-2">Destination, dates, group, interests, pace, and budget.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="text-3xl">🧪</div>
+          <h3 class="font-semibold mt-3">2) We generate</h3>
+          <p class="text-gray-600 mt-2">Daily schedule + highlights, hotels, eats, and hidden gems.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="text-3xl">🧳</div>
+          <h3 class="font-semibold mt-3">3) Send to Planner</h3>
+          <p class="text-gray-600 mt-2">Open in the Planner to drag &amp; drop, add times, export.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-bold text-[var(--charcoal-gray)] text-center">What you’ll get</h2>
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="border rounded-xl p-6">
+          <h3 class="font-semibold">Day-by-day itinerary</h3>
+          <p class="text-gray-600 mt-2">Morning/afternoon/evening plan with pacing matched to your style.</p>
+        </div>
+        <div class="border rounded-xl p-6">
+          <h3 class="font-semibold">Hotels &amp; restaurants</h3>
+          <p class="text-gray-600 mt-2">Curated options with budget alignment and quick links.</p>
+        </div>
+        <div class="border rounded-xl p-6">
+          <h3 class="font-semibold">Hidden gems</h3>
+          <p class="text-gray-600 mt-2">Less obvious stops to make your trip feel special.</p>
+        </div>
+        <div class="border rounded-xl p-6">
+          <h3 class="font-semibold">What to avoid</h3>
+          <p class="text-gray-600 mt-2">Tourist traps, timing gotchas, seasonal closures, and safety tips.</p>
+        </div>
+        <div class="border rounded-xl p-6">
+          <h3 class="font-semibold">Packing list</h3>
+          <p class="text-gray-600 mt-2">Weather-aware essentials based on month and activities.</p>
+        </div>
+        <div class="border rounded-xl p-6">
+          <h3 class="font-semibold">One-click to Planner</h3>
+          <p class="text-gray-600 mt-2">Open the guide in Planner to finalize times and exports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTAS & CREDITS -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-bold text-[var(--charcoal-gray)] text-center">
+        Fair usage that grows with you
+      </h2>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl shadow p-6 text-center">
+          <div class="text-sm uppercase tracking-wide text-gray-500">Free</div>
+          <div class="mt-2 text-3xl font-bold">{{ free_limit }}</div>
+          <div class="text-gray-600 mt-1">guide/month</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-6 text-center">
+          <div class="text-sm uppercase tracking-wide text-gray-500">Ad-Free</div>
+          <div class="mt-2 text-3xl font-bold">{{ ad_free_limit }}</div>
+          <div class="text-gray-600 mt-1">guides/month</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-6 text-center">
+          <div class="text-sm uppercase tracking-wide text-gray-500">Guide Credits</div>
+          <div class="mt-2 text-3xl font-bold">+1</div>
+          <div class="text-gray-600 mt-1">per {{ reviews_per_credit }} approved reviews</div>
+        </div>
+      </div>
+      <p class="text-xs text-gray-500 mt-4 text-center">
+        No payments for reviews. Credits are an optional unlock to generate extra guides.
+      </p>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h3 class="text-xl md:text-2xl font-semibold text-[var(--charcoal-gray)]">
+        Ready to craft your first guide?
+      </h3>
+      <div class="mt-6 flex justify-center gap-4">
+        <a href="{% url 'users:sign_up' %}"
+           class="px-6 py-3 bg-[var(--soft-teal)] text-white rounded-lg hover:bg-[var(--soft-teal)]/90">
+          Create an account
+        </a>
+        <a href="{% url 'guides:questionnaire' %}"
+           class="px-6 py-3 border border-[var(--soft-teal)] text-[var(--soft-teal)] rounded-lg hover:bg-[var(--soft-teal)]/10">
+          Try the questionnaire
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

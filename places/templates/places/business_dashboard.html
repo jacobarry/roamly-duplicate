@@ -1,0 +1,194 @@
+{# places/business_dashboard.html #}
+{% extends "base.html" %}
+{% block title %}Business Dashboard · {{ place.name }}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+  <header class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="text-xl font-semibold text-slate-900 truncate">{{ place.name }}</h1>
+
+          <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold
+              {% if business.is_verified %}border-emerald-200 bg-emerald-50 text-emerald-700{% else %}border-slate-200 bg-slate-50 text-slate-700{% endif %}">
+            {% if business.is_verified %}✔ Verified{% else %}Claimed{% endif %}
+          </span>
+        </div>
+
+        <div class="mt-1 text-sm text-slate-600">
+          Manage how travelers see you on Roamly — and track real planning interest.
+        </div>
+
+        <div class="mt-2 text-xs text-slate-500">
+          {{ place.city }}{% if place.state %}, {{ place.state }}{% endif %}{% if place.country %} • {{ place.country }}{% endif %}
+        </div>
+
+        <div class="mt-3 flex flex-wrap gap-2 text-xs">
+          <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
+            Posts (30d): <span class="font-semibold">{{ posts_30|default:0 }}</span>
+          </span>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
+            Likes (30d): <span class="font-semibold">{{ likes_30|default:0 }}</span>
+          </span>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
+            Saves (30d): <span class="font-semibold">{{ saves_30|default:0 }}</span>
+          </span>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
+            Unique savers (30d): <span class="font-semibold">{{ unique_savers_30|default:0 }}</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="{% url 'places:detail' place.slug %}" class="rounded-xl border border-slate-200 px-3 py-2 text-sm hover:bg-slate-50">
+          View public page
+        </a>
+        <a href="{% url 'places:business_edit' place.slug %}" class="rounded-xl bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+          Edit business profile
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="grid grid-cols-1 md:grid-cols-4 gap-3">
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div class="text-[11px] uppercase tracking-wide text-slate-500">Likes</div>
+      <div class="mt-1 text-2xl font-semibold text-slate-900">{{ totals.total_likes|default:0 }}</div>
+      <div class="mt-1 text-xs text-slate-500">Across posts tagged to this place</div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div class="text-[11px] uppercase tracking-wide text-slate-500">Saves</div>
+      <div class="mt-1 text-2xl font-semibold text-slate-900">{{ totals.total_saves|default:0 }}</div>
+      <div class="mt-1 text-xs text-slate-500">High-intent “maybe” travelers</div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div class="text-[11px] uppercase tracking-wide text-slate-500">Reviews</div>
+      <div class="mt-1 text-2xl font-semibold text-slate-900">{{ totals.total_reviews|default:0 }}</div>
+      <div class="mt-1 text-xs text-slate-500">
+        Avg rating: {% if totals.avg_rating %}{{ totals.avg_rating|floatformat:1 }}{% else %}—{% endif %}
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div class="text-[11px] uppercase tracking-wide text-slate-500">Added to Trips</div>
+      <div class="mt-1 text-2xl font-semibold text-slate-900">{{ added.trips_30|default:0 }}</div>
+      <div class="mt-1 text-xs text-slate-500">
+        Last 30 days (beta): {{ added.users_30|default:0 }} users • {{ added.events_30|default:0 }} events
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="lg:col-span-2 space-y-4">
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-slate-900">Recent activity</h2>
+          <div class="text-xs text-slate-500">
+            {{ totals.total_posts|default:0 }} post{{ totals.total_posts|default:0|pluralize }}
+          </div>
+        </div>
+
+        {% if recent_posts %}
+          <div class="mt-3 space-y-3">
+            {% for p in recent_posts %}
+              <div class="flex items-start justify-between gap-3 rounded-xl border border-slate-200 p-3">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-slate-900 truncate">
+                    {% if p.title %}{{ p.title }}{% elif p.content %}{{ p.content|truncatechars:90 }}{% else %}(post){% endif %}
+                  </div>
+                  <div class="mt-1 text-xs text-slate-500">
+                    {{ p.get_type_display }} • {{ p.created_at|timesince }} ago
+                  </div>
+                </div>
+                <a class="text-xs text-[var(--soft-teal)] hover:underline shrink-0" href="{% url 'terminal:post_detail' p.id %}">
+                  View
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="mt-2 text-sm text-slate-500">No posts yet for this place.</div>
+        {% endif %}
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-slate-900">Top saved posts (last 30 days)</h2>
+          <div class="text-xs text-slate-500">Signals planning intent</div>
+        </div>
+
+        {% if top_saved_posts_30 %}
+          <div class="mt-3 space-y-3">
+            {% for p in top_saved_posts_30 %}
+              <div class="flex items-start justify-between gap-3 rounded-xl border border-slate-200 p-3">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-slate-900 truncate">
+                    {% if p.title %}{{ p.title }}{% elif p.content %}{{ p.content|truncatechars:90 }}{% else %}(post){% endif %}
+                  </div>
+                  <div class="mt-1 text-xs text-slate-500">
+                    {{ p.save_count }} save{{ p.save_count|pluralize }} • {{ p.created_at|timesince }} ago
+                  </div>
+                </div>
+                <a class="text-xs text-[var(--soft-teal)] hover:underline shrink-0" href="{% url 'terminal:post_detail' p.id %}">
+                  View
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="mt-2 text-sm text-slate-500">No saves yet in the last 30 days.</div>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-semibold text-slate-900">Profile strength</h2>
+        <div class="text-xs text-slate-500">{{ completion_pct }}%</div>
+      </div>
+
+      <div class="mt-3 h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+        <div class="h-full bg-slate-900" style="width: {{ completion_pct }}%"></div>
+      </div>
+
+      <ul class="mt-3 space-y-2 text-sm">
+        {% for label, ok in checklist %}
+          <li class="flex items-center justify-between">
+            <span class="text-slate-700">{{ label }}</span>
+            {% if ok %}
+              <span class="text-emerald-700 text-xs font-semibold">✓</span>
+            {% else %}
+              <span class="text-slate-400 text-xs">—</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+
+      <div class="mt-4 space-y-2">
+        <a href="{% url 'places:business_edit' place.slug %}"
+           class="inline-flex items-center justify-center w-full rounded-xl bg-[var(--sea-teal)] px-3 py-2 text-sm font-semibold text-white hover:opacity-90">
+          Improve profile
+        </a>
+
+        {% if not business.is_verified %}
+          <a href="{% url 'places:request_verification' place.slug %}"
+             class="inline-flex items-center justify-center w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold hover:bg-slate-50">
+            Request verification
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="mt-3 text-[11px] text-slate-500">
+        Added-to-trips is a v1 “best effort” based on planner coordinates near this place. We can make it exact later with a direct FK.
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+{% block title %}{% if is_edit %}Edit Post{% else %}New Post{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container mx-auto max-w-2xl px-4 py-6">
+  <form id="composer-form"
+        method="post"
+        enctype="multipart/form-data"
+        class="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    {% csrf_token %}
+
+    {# ✅ Pass prefill_place through so the visible input can show the place name #}
+    {% include "terminal/_composer_form_body.html" with form=form is_edit=is_edit post=post prefill_place=prefill_place %}
+
+    {% if prefill_place and not is_edit %}
+      <p class="-mt-2 text-xs text-slate-500">
+        Posting about <span class="font-medium text-slate-700">{{ prefill_place.name }}</span>
+      </p>
+    {% endif %}
+
+    <div class="flex items-center justify-between pt-2">
+      <p class="text-xs text-slate-500">
+        {% if is_edit %}Editing an existing post.{% else %}Sharing to your Roamly feed.{% endif %}
+      </p>
+      <button id="composer-submit"
+              type="submit"
+              class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed">
+        <span id="composer-submit-text">{% if is_edit %}Save changes{% else %}Post{% endif %}</span>
+      </button>
+    </div>
+  </form>
+</div>
+
+{# Toast #}
+<div id="toast"
+     class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-sm text-white shadow-lg">
+  <span id="toast-text"></span>
+</div>
+
+{# Back to top #}
+<button id="back-to-top"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 hidden rounded-full bg-white p-3 shadow hover:bg-slate-50 border border-slate-200"
+        aria-label="Back to top">
+  ↑
+</button>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // -----------------------
+  // Helpers
+  // -----------------------
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+  const csrftoken = getCookie('csrftoken');
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    const txt = document.getElementById("toast-text");
+    if (!t || !txt) return;
+    txt.textContent = msg;
+    t.classList.remove("hidden");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 1400);
+  }
+
+  // -----------------------
+  // Autogrow textarea
+  // -----------------------
+  (function () {
+    const el = document.getElementById('composer-content');
+    if (!el) return;
+
+    function resize() {
+      el.style.height = "auto";
+      el.style.height = (el.scrollHeight) + "px";
+    }
+
+    el.addEventListener('input', resize);
+    resize();
+  })();
+
+  // -----------------------
+  // Character counter
+  // -----------------------
+  (function () {
+    const el = document.getElementById('composer-content');
+    const counter = document.getElementById('composer-count');
+    if (!el || !counter) return;
+    function update() { counter.textContent = String(el.value.length); }
+    el.addEventListener('input', update);
+    update();
+  })();
+
+  // -----------------------
+  // Disable submit until valid + Posting state
+  // -----------------------
+  (function () {
+    const form = document.getElementById("composer-form");
+    const btn  = document.getElementById("composer-submit");
+    const btnTxt = document.getElementById("composer-submit-text");
+    const content = document.getElementById("composer-content");
+    const title = document.getElementById("id_title");
+    if (!form || !btn) return;
+
+    function isValid() {
+      const c = (content && content.value || "").trim();
+      const t = (title && title.value || "").trim();
+      return (c.length > 0 || t.length > 0);
+    }
+
+    function sync() {
+      btn.disabled = !isValid();
+    }
+
+    if (content) content.addEventListener("input", sync);
+    if (title) title.addEventListener("input", sync);
+    sync();
+
+    form.addEventListener("submit", () => {
+      btn.disabled = true;
+      if (btnTxt) btnTxt.textContent = "Posting…";
+      btn.classList.add("opacity-80");
+    });
+  })();
+
+  // -----------------------
+  // Photo preview: remove individual + count + remove all
+  // -----------------------
+  (function () {
+    const input = document.getElementById('id_photos');
+    const wrap  = document.getElementById('photo-preview');
+    const grid  = document.getElementById('photo-preview-grid');
+    const removeBtn = document.getElementById('photo-remove-btn');
+    const countEl = document.getElementById('photo-count'); // optional; ok if missing
+    if (!input || !wrap || !grid) return;
+
+    function setCount(n) {
+      if (!countEl) return;
+      countEl.textContent = n ? `${n} selected` : "";
+    }
+
+    function clearAll() {
+      try { input.value = ""; } catch (e) {}
+      grid.innerHTML = "";
+      wrap.classList.add('hidden');
+      setCount(0);
+    }
+
+    function removeAt(index) {
+      const files = input.files ? Array.from(input.files) : [];
+      if (!files.length) return;
+
+      files.splice(index, 1);
+
+      const dt = new DataTransfer();
+      files.forEach(f => dt.items.add(f));
+      input.files = dt.files;
+
+      render();
+    }
+
+    function render() {
+      const files = input.files ? Array.from(input.files) : [];
+      if (!files.length) return clearAll();
+
+      grid.innerHTML = "";
+      files.forEach((file, idx) => {
+        const cell = document.createElement('div');
+        cell.className = "relative";
+
+        const img = document.createElement('img');
+        img.alt = "";
+        img.className = "rounded-xl object-cover w-full h-40 border border-slate-200";
+
+        const x = document.createElement("button");
+        x.type = "button";
+        x.className = "absolute top-2 right-2 h-7 w-7 rounded-full bg-black/60 text-white text-sm hover:bg-black/80";
+        x.textContent = "✕";
+        x.addEventListener("click", () => removeAt(idx));
+
+        cell.appendChild(img);
+        cell.appendChild(x);
+        grid.appendChild(cell);
+
+        const reader = new FileReader();
+        reader.onload = e => { img.src = e.target.result; };
+        reader.readAsDataURL(file);
+      });
+
+      wrap.classList.remove('hidden');
+      setCount(files.length);
+    }
+
+    input.addEventListener('change', render);
+    if (removeBtn) removeBtn.addEventListener('click', clearAll);
+  })();
+
+  // -----------------------
+  // Place Autocomplete
+  // -----------------------
+  (function () {
+    try {
+      if (typeof attachPlaceAutocomplete === "function") {
+        attachPlaceAutocomplete({
+          inputId: "composer-place-search",
+          hiddenId: "composer-place-id",
+          onResolved: (place) => {
+            const loc = document.getElementById("composer-location");
+            if (loc && !loc.value) loc.value = place.display_name || place.name || "";
+          }
+        });
+      }
+    } catch (e) {}
+  })();
+
+  // -----------------------
+  // Delete existing media (AJAX)
+  // -----------------------
+  (function () {
+    document.querySelectorAll('.js-media-delete').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mediaId = btn.dataset.mediaId;
+        if (!mediaId) return;
+        if (!confirm("Delete this photo?")) return;
+
+        fetch(`/terminal/media/${mediaId}/delete/`, {
+          method: "POST",
+          headers: {
+            "X-CSRFToken": csrftoken,
+            "X-Requested-With": "XMLHttpRequest"
+          }
+        })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !data.ok) return;
+          const card = btn.closest(".media-item");
+          if (card) card.remove();
+          trySaveOrder();
+          showToast("Photo deleted");
+        })
+        .catch(() => {});
+      });
+    });
+  })();
+
+  // -----------------------
+  // Drag/drop reorder + save order (AJAX)
+  // -----------------------
+  (function () {
+    const grid = document.getElementById("existing-media-grid");
+    if (!grid) return;
+
+    let dragged = null;
+
+    function getOrder() {
+      return Array.from(grid.querySelectorAll(".media-item")).map(el => el.dataset.mediaId);
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById("reorder-status");
+      if (el) el.textContent = msg || "";
+    }
+
+    window.trySaveOrder = function trySaveOrder() {
+      const first = grid.querySelector(".media-item");
+      const postId = first ? first.dataset.postId : null;
+      if (!postId) return;
+
+      const order = getOrder();
+      setStatus("Saving order…");
+
+      fetch(`/terminal/p/${postId}/media/reorder/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": csrftoken,
+          "X-Requested-With": "XMLHttpRequest"
+        },
+        body: JSON.stringify({ order })
+      })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && data.ok) {
+          setStatus("Order saved ✅");
+          showToast("Order saved");
+        } else {
+          setStatus("Could not save order.");
+        }
+        setTimeout(() => setStatus(""), 1200);
+      })
+      .catch(() => setStatus("Could not save order."));
+    }
+
+    grid.querySelectorAll(".media-item").forEach(item => {
+      item.addEventListener("dragstart", (e) => {
+        dragged = item;
+        item.classList.add("opacity-60");
+        e.dataTransfer.effectAllowed = "move";
+      });
+
+      item.addEventListener("dragend", () => {
+        if (dragged) dragged.classList.remove("opacity-60");
+        dragged = null;
+      });
+
+      item.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+      });
+
+      item.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (!dragged || dragged === item) return;
+
+        const rect = item.getBoundingClientRect();
+        const before = (e.clientY - rect.top) < (rect.height / 2);
+
+        if (before) grid.insertBefore(dragged, item);
+        else grid.insertBefore(dragged, item.nextSibling);
+
+        trySaveOrder();
+      });
+    });
+  })();
+
+  // -----------------------
+  // Back to top
+  // -----------------------
+  (function () {
+    const btn = document.getElementById("back-to-top");
+    if (!btn) return;
+
+    function sync() {
+      if (window.scrollY > 600) btn.classList.remove("hidden");
+      else btn.classList.add("hidden");
+    }
+    window.addEventListener("scroll", sync, { passive: true });
+    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    sync();
+  })();
+</script>
+{% endblock %}

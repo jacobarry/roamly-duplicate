@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}AI Travel Guides | Roamly{% endblock %}
+
+{% block head_extra %}
+  <meta name="description" content="Generate explainable AI travel guides built from real traveler insight. Create itineraries, save favorites, export PDFs, and move your plan into Roamly’s drag-and-drop Planner.">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+  <meta property="og:title" content="AI Travel Guides | Roamly">
+  <meta property="og:description" content="Explainable itineraries built from real traveler insight — not ads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero (Public) -->
+<section class="relative overflow-hidden" role="region" aria-label="Guides hero">
+  <div class="absolute inset-0"
+       style="background: linear-gradient(90deg, var(--burnt-orange), var(--soft-teal)); opacity: .95;"></div>
+
+  <div class="absolute inset-0 opacity-25"
+       style="background-image:
+         radial-gradient(circle at 18% 22%, rgba(255,255,255,.55) 0, rgba(255,255,255,0) 45%),
+         radial-gradient(circle at 82% 28%, rgba(255,255,255,.35) 0, rgba(255,255,255,0) 42%),
+         radial-gradient(circle at 50% 88%, rgba(0,0,0,.22) 0, rgba(0,0,0,0) 58%);"></div>
+
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <div class="relative h-80 md:h-96 flex flex-col items-center justify-center text-white px-4 text-center">
+    <p class="text-white/85 text-sm font-semibold tracking-wide mb-2">
+      Roamly Guides
+    </p>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold drop-shadow-lg">
+      Explainable AI Travel Guides
+    </h1>
+
+    <p class="mt-2 text-lg md:text-xl text-white/90 max-w-3xl drop-shadow-sm">
+      Turn real traveler insight into a day-by-day itinerary — then drag-and-drop everything into the Planner.
+    </p>
+
+    <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+      {% if user.is_authenticated %}
+        <a href="{% url 'guides:questionnaire' %}"
+           class="inline-flex items-center justify-center rounded-lg bg-[var(--burnt-orange)] px-6 py-3 font-semibold text-white hover:opacity-90 transition shadow">
+          Generate a Guide
+        </a>
+        <a href="{% url 'guides:home' %}"
+           class="inline-flex items-center justify-center rounded-lg bg-white/15 px-6 py-3 font-semibold text-white
+                  ring-1 ring-inset ring-white/30 hover:bg-white/20 transition">
+          View My Guides
+        </a>
+      {% else %}
+        <a href="{% url 'users:sign_up' %}?next={% url 'guides:questionnaire' %}"
+           class="inline-flex items-center justify-center rounded-lg bg-[var(--burnt-orange)] px-6 py-3 font-semibold text-white hover:opacity-90 transition shadow">
+          Create Account (Free) to Generate
+        </a>
+        <a href="{% url 'reviews:home' %}"
+           class="inline-flex items-center justify-center rounded-lg bg-white/15 px-6 py-3 font-semibold text-white
+                  ring-1 ring-inset ring-white/30 hover:bg-white/20 transition">
+          Browse Reviews
+        </a>
+      {% endif %}
+    </div>
+
+    <p class="mt-3 text-sm text-white/85">
+      Ads never affect recommendations.
+      <a href="{% url 'home:neutrality_ads' %}" class="underline hover:opacity-90">Bias Firewall →</a>
+    </p>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto py-12 px-6 space-y-12">
+
+  <!-- What you get -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="rounded-xl bg-white border border-slate-200 p-4">
+      <p class="text-xs text-slate-500 mb-1">Feature</p>
+      <p class="font-semibold text-slate-900">Day-by-day itinerary</p>
+      <p class="text-sm text-slate-600 mt-1">A schedule that covers the day with timed activities and practical pacing.</p>
+    </div>
+    <div class="rounded-xl bg-white border border-slate-200 p-4">
+      <p class="text-xs text-slate-500 mb-1">Feature</p>
+      <p class="font-semibold text-slate-900">Hotels, food, and hidden gems</p>
+      <p class="text-sm text-slate-600 mt-1">Curated recommendations, then easy handoff to your plan.</p>
+    </div>
+    <div class="rounded-xl bg-white border border-slate-200 p-4">
+      <p class="text-xs text-slate-500 mb-1">Feature</p>
+      <p class="font-semibold text-slate-900">Export + Planner-ready</p>
+      <p class="text-sm text-slate-600 mt-1">Save guides, export PDFs, and move items into the drag-and-drop Planner.</p>
+    </div>
+  </section>
+
+  <!-- True North steps -->
+  <section class="rounded-2xl bg-slate-50 border border-slate-200 p-6">
+    <h2 class="text-2xl font-semibold text-slate-900">How it works</h2>
+    <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="rounded-xl bg-white border border-slate-200 p-4">
+        <p class="text-xs text-slate-500 mb-1">Step 1</p>
+        <p class="font-semibold text-slate-900">Tell us the trip basics</p>
+        <p class="text-sm text-slate-600 mt-1">Destination, days, month/season, travel style, budget.</p>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4">
+        <p class="text-xs text-slate-500 mb-1">Step 2</p>
+        <p class="font-semibold text-slate-900">Generate your guide</p>
+        <p class="text-sm text-slate-600 mt-1">Explainable output with the sections you actually need.</p>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-4">
+        <p class="text-xs text-slate-500 mb-1">Step 3</p>
+        <p class="font-semibold text-slate-900">Plan with drag-and-drop</p>
+        <p class="text-sm text-slate-600 mt-1">Move events into the Planner and export when ready.</p>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+      {% if user.is_authenticated %}
+        <a href="{% url 'guides:questionnaire' %}"
+           class="inline-flex items-center justify-center rounded-lg bg-[var(--burnt-orange)] px-6 py-3 font-semibold text-white hover:opacity-90 transition">
+          Generate a Guide
+        </a>
+        <a href="{% url 'planner:landing' %}"
+           class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 hover:bg-slate-100 transition">
+          Explore Planner
+        </a>
+      {% else %}
+        <a href="{% url 'users:sign_up' %}?next={% url 'guides:questionnaire' %}"
+           class="inline-flex items-center justify-center rounded-lg bg-[var(--burnt-orange)] px-6 py-3 font-semibold text-white hover:opacity-90 transition">
+          Create Account (Free)
+        </a>
+        <a href="{% url 'users:sign_up' %}?next={% url 'planner:landing' %}"
+           class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 hover:bg-slate-100 transition">
+          Create Account to Plan
+        </a>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+    <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Ready to build a better trip plan?</h2>
+    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">
+      Start with reviews, generate a guide, then drag-and-drop everything into your Planner.
+    </p>
+    <div class="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
+      {% if user.is_authenticated %}
+        <a href="{% url 'guides:questionnaire' %}"
+           class="inline-flex items-center justify-center rounded-lg bg-[var(--burnt-orange)] px-6 py-3 font-semibold text-white hover:opacity-90 transition">
+          Generate a Guide
+        </a>
+        <a href="{% url 'reviews:home' %}"
+           class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 hover:bg-slate-50 transition">
+          Browse Reviews
+        </a>
+      {% else %}
+        <a href="{% url 'users:sign_up' %}?next={% url 'guides:questionnaire' %}"
+           class="inline-flex items-center justify-center rounded-lg bg-[var(--burnt-orange)] px-6 py-3 font-semibold text-white hover:opacity-90 transition">
+          Create Account (Free)
+        </a>
+        <a href="{% url 'reviews:home' %}"
+           class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 hover:bg-slate-50 transition">
+          Browse Reviews
+        </a>
+      {% endif %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}

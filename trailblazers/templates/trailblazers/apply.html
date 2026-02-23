@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-xl mx-auto mt-10 bg-white p-6 rounded shadow">
+  <h2 class="text-xl font-bold mb-4">Become a Trailblazer 🌍</h2>
+  <p class="mb-4">Submit your application to become a Trailblazer and start sharing your own guides and plans.</p>
+  <form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="bg-orange-500 text-white px-4 py-2 rounded">Apply</button>
+  </form>
+</div>
+{% endblock %}

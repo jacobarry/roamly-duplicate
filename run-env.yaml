@@ -1,0 +1,29 @@
+# run-env.yaml
+
+# --- Django ---
+DJANGO_SETTINGS_MODULE: "roamly_project.settings"
+DEBUG: "False"
+
+# --- Database: Cloud SQL Postgres over Unix socket ---
+DB_ENGINE: "django.db.backends.postgresql"
+DB_NAME: "roamly"
+DB_USER: "roamly"
+DB_HOST: "/cloudsql/iron-entropy-458223-j8:us-central1:roamly-db"
+DB_PORT: "5432"
+
+# --- Networking / headers behind Cloud Run proxy ---
+USE_X_FORWARDED_HOST: "1"
+
+# Include Cloud Run wildcard domains + custom domains
+DJANGO_ALLOWED_HOSTS: ".a.run.app,.run.app,roamlytravel.co,www.roamlytravel.co"
+
+# CSRF: include wildcards + custom domains
+DJANGO_CSRF_TRUSTED_ORIGINS: "https://*.a.run.app,https://*.run.app,https://roamlytravel.co,https://www.roamlytravel.co"
+
+# --- GCP ---
+GOOGLE_CLOUD_PROJECT: "iron-entropy-458223-j8"
+
+# --- Media storage (GCS) ---
+USE_GS: "1"
+GS_BUCKET_NAME: "roamly-media"
+GS_LOCATION: "media"

@@ -1,0 +1,233 @@
+{# terminal/_composer_form_body.html #}
+
+{% if form.non_field_errors %}
+  <div class="mb-3 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
+    {% for err in form.non_field_errors %}
+      <div>{{ err }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="hidden">
+  {{ form.type }}
+</div>
+
+<div id="title-wrapper" class="mb-3">
+  <label for="{{ form.title.id_for_label }}" class="mb-1 block text-xs font-semibold text-slate-700">Title</label>
+  {{ form.title }}
+  <p id="composer-title-hint" class="mt-1 text-xs text-slate-500">Title is optional.</p>
+  {% if form.title.errors %}<p class="mt-1 text-xs text-red-600">{{ form.title.errors|join:", " }}</p>{% endif %}
+</div>
+
+<div class="mb-3">
+  <label id="composer-content-label" for="{{ form.content.id_for_label }}" class="mb-1 block text-xs font-semibold text-slate-700">
+    Story / details
+  </label>
+  {{ form.content }}
+  <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500">
+    <span>What do you want other travelers to know?</span>
+    <span><span id="composer-count">0</span> characters</span>
+  </div>
+  {% if form.content.errors %}<p class="mt-1 text-xs text-red-600">{{ form.content.errors|join:", " }}</p>{% endif %}
+</div>
+
+{# ✅ Star rating (replaces numeric input UI) #}
+{% if form.rating %}
+  <div class="mb-3">
+    <label class="mb-1 block text-xs font-semibold text-slate-700">Rating (optional)</label>
+
+    <div class="hidden">
+      {{ form.rating }}
+    </div>
+
+    <div
+      class="flex items-center gap-1 select-none"
+      id="composer-rating-stars"
+      data-inited="0"
+      aria-label="Select a rating from 1 to 5 stars"
+    >
+      {% for i in "12345" %}
+        <button
+          type="button"
+          class="star-btn p-0.5"
+          data-value="{{ forloop.counter }}"
+          aria-label="Rate {{ forloop.counter }} out of 5"
+        >
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path>
+          </svg>
+        </button>
+      {% endfor %}
+
+      <button
+        type="button"
+        id="composer-rating-clear"
+        class="ml-2 text-xs text-slate-500 hover:text-slate-800"
+        aria-label="Clear rating"
+      >
+        Clear
+      </button>
+    </div>
+
+    {% if form.rating.errors %}<p class="mt-1 text-xs text-red-600">{{ form.rating.errors|join:", " }}</p>{% endif %}
+  </div>
+{% endif %}
+
+{# ✅ Place picker (supports prefill via context: prefill_place) #}
+<div class="mb-3">
+  <label for="composer-place-search" class="mb-1 block text-xs font-semibold text-slate-700">Place</label>
+
+  <input
+    type="text"
+    id="composer-place-search"
+    autocomplete="off"
+    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+    placeholder="Where were you? (search places…)"
+    value="{% if prefill_place %}{{ prefill_place.name|escape }}{% endif %}"
+    data-prefilled="{% if prefill_place %}1{% else %}0{% endif %}"
+  />
+
+  {# Hidden place FK field (FeedItemForm sets id="composer-place-id") #}
+  {{ form.place }}
+
+  {% if prefill_place %}
+    <p class="mt-1 text-[11px] text-slate-500">
+      Prefilled from the place page — you can change it.
+    </p>
+  {% endif %}
+</div>
+
+{# ✅ Existing photos with delete + drag reorder (edit only) #}
+{% if is_edit and post %}
+  {% with existing=post.media.all %}
+    {% if existing %}
+      <div class="mb-4">
+        <div class="mb-2 flex items-center justify-between">
+          <p class="text-xs font-semibold text-slate-700">Existing photos</p>
+          <p class="text-[11px] text-slate-500">Drag to reorder • Click ✕ to delete</p>
+        </div>
+
+        <div id="existing-media-grid" class="grid grid-cols-2 gap-2 md:grid-cols-3">
+          {% for m in existing %}
+            <div
+              class="media-item group relative rounded-xl border border-slate-200 bg-white overflow-hidden"
+              draggable="true"
+              data-media-id="{{ m.id }}"
+              data-post-id="{{ post.id }}"
+            >
+              <img src="{{ m.image.url }}" alt="{{ m.alt_text }}" loading="lazy"
+                   class="object-cover w-full h-40">
+
+              <div class="absolute left-2 top-2 rounded-md bg-black/50 px-2 py-1 text-[11px] text-white cursor-move select-none">
+                ↕ Drag
+              </div>
+
+              <button
+                type="button"
+                class="js-media-delete absolute right-2 top-2 h-7 w-7 rounded-full bg-black/60 text-white text-sm leading-7 hover:bg-black/80"
+                title="Delete photo"
+                aria-label="Delete photo"
+                data-media-id="{{ m.id }}"
+              >✕</button>
+            </div>
+          {% endfor %}
+        </div>
+
+        <p id="reorder-status" class="mt-2 text-[11px] text-slate-500"></p>
+      </div>
+    {% endif %}
+  {% endwith %}
+{% endif %}
+
+{# ✅ Add new photos #}
+<div class="mb-2">
+  <label for="id_photos" class="mb-1 block text-xs font-semibold text-slate-700">
+    Photos
+  </label>
+
+  <input
+    type="file"
+    id="id_photos"
+    name="photos"
+    multiple
+    accept="image/*"
+    class="block w-full text-sm text-slate-700 file:mr-3 file:rounded-full file:border-0 file:bg-slate-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-slate-800">
+
+  <div id="photo-preview" class="mt-3 hidden">
+    <div class="mb-1 flex items-center justify-between">
+      <p class="text-xs text-slate-500">New photo preview</p>
+      <button type="button" id="photo-remove-btn" class="text-xs text-slate-500 hover:text-slate-800">
+        Remove all
+      </button>
+    </div>
+    <div id="photo-preview-grid" class="grid grid-cols-2 gap-2 md:grid-cols-3"></div>
+  </div>
+</div>
+
+{# ✅ Star rating behavior #}
+<script>
+(function () {
+  const wrap = document.getElementById("composer-rating-stars");
+  if (!wrap) return;
+  if (wrap.dataset.inited === "1") return;
+  wrap.dataset.inited = "1";
+
+  const input = document.getElementById("composer-rating") || document.getElementById("id_rating");
+  if (!input) return;
+
+  const buttons = Array.from(wrap.querySelectorAll(".star-btn"));
+  const clearBtn = document.getElementById("composer-rating-clear");
+
+  function getValue() {
+    const n = parseInt(input.value || "0", 10);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function setValue(n) {
+    const val = Math.max(0, Math.min(5, parseInt(n || "0", 10)));
+    input.value = String(val);
+    paint(val);
+  }
+
+  function paint(val) {
+    buttons.forEach((btn) => {
+      const n = parseInt(btn.dataset.value || "0", 10);
+      const svg = btn.querySelector("svg");
+      if (!svg) return;
+      if (n <= val) {
+        svg.classList.add("text-amber-400");
+        svg.classList.remove("text-slate-300");
+      } else {
+        svg.classList.add("text-slate-300");
+        svg.classList.remove("text-amber-400");
+      }
+    });
+  }
+
+  paint(getValue());
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => setValue(btn.dataset.value));
+    btn.addEventListener("mouseenter", () => paint(parseInt(btn.dataset.value || "0", 10)));
+  });
+
+  wrap.addEventListener("mouseleave", () => paint(getValue()));
+  if (clearBtn) clearBtn.addEventListener("click", () => setValue(0));
+})();
+</script>
+
+{# ✅ Optional: protect prefilled value from being cleared on init by any JS #}
+<script>
+(function () {
+  const input = document.getElementById("composer-place-search");
+  const hidden = document.getElementById("composer-place-id");
+  if (!input || !hidden) return;
+
+  // If we have a prefilled visible value AND hidden has a value, keep it.
+  const prefilled = input.dataset.prefilled === "1";
+  if (prefilled && hidden.value && !input.value) {
+    // should not happen, but safe
+    input.value = input.getAttribute("value") || "";
+  }
+})();
+</script>

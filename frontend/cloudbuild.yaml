@@ -1,0 +1,45 @@
+substitutions:
+  _REGION: us-central1
+  _REPO: roamly
+  _IMAGE_NAME: roamly
+
+steps:
+  # 1) Build frontend with Vite
+  - name: 'node:20'
+    id: Build frontend (Vite)
+    dir: .
+    entrypoint: bash
+    args:
+      - -lc
+      - |
+        set -euo pipefail
+        if [ -f package-lock.json ]; then npm ci; else npm i; fi
+        npm run build
+
+  # 2) Build Django image (tag with BUILD_ID and latest)
+  - name: 'gcr.io/cloud-builders/docker'
+    id: Build image
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE_NAME}:$BUILD_ID
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE_NAME}:latest
+      - .
+
+  # 3) Push both tags
+  - name: 'gcr.io/cloud-builders/docker'
+    id: Push BUILD_ID
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE_NAME}:$BUILD_ID
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: Push latest
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE_NAME}:latest
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE_NAME}:$BUILD_ID
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_IMAGE_NAME}:latest

@@ -1,0 +1,170 @@
+{# users/templates/users/profile_form.html #}
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  {% if mode == "edit" %}Edit Profile | Roamly{% else %}Complete Your Profile | Roamly{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-cover bg-center flex items-start md:items-center justify-center relative"
+     style="background-image: url('{% static "images/signin-hero.jpg" %}');">
+  <!-- Soft overlay -->
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <!-- Card -->
+  <div class="relative z-10 w-full max-w-4xl bg-white/95 backdrop-blur-sm p-6 md:p-8 rounded-2xl shadow-xl mx-4 my-8">
+    <!-- Header (no step counter/progress) -->
+    <div class="flex items-center justify-between flex-wrap gap-3">
+      <h1 class="text-2xl md:text-3xl font-extrabold text-[var(--ink)]">
+        {% if mode == "edit" %}
+          Edit Your <span class="text-[var(--sunset-coral)]">Roamly</span> Profile
+        {% else %}
+          Complete Your <span class="text-[var(--sunset-coral)]">Roamly</span> Profile
+        {% endif %}
+      </h1>
+    </div>
+
+    <!-- Global form errors -->
+    {% if form.non_field_errors %}
+      <div class="mt-4 p-3 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <!-- Form -->
+    <form method="post" enctype="multipart/form-data" class="mt-6 space-y-10">
+      {% csrf_token %}
+
+      <!-- Profile Info -->
+      <section aria-labelledby="profile-info-heading">
+        <h2 id="profile-info-heading" class="text-xl font-semibold text-gray-800 mb-4">Your Profile</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ form.first_name.id_for_label }}">
+              First Name<span class="text-red-500">*</span>
+            </label>
+            {{ form.first_name }}
+            {% if form.first_name.errors %}<p class="mt-1 text-sm text-red-600">{{ form.first_name.errors.0 }}</p>{% endif %}
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ form.last_name.id_for_label }}">
+              Last Name<span class="text-red-500">*</span>
+            </label>
+            {{ form.last_name }}
+            {% if form.last_name.errors %}<p class="mt-1 text-sm text-red-600">{{ form.last_name.errors.0 }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          {% if form.display_name %}
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ form.display_name.id_for_label }}">Display Name</label>
+            {{ form.display_name }}
+            {% if form.display_name.errors %}<p class="mt-1 text-sm text-red-600">{{ form.display_name.errors.0 }}</p>{% endif %}
+          </div>
+          {% endif %}
+
+          {% if form.tagline %}
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ form.tagline.id_for_label }}">Tagline</label>
+            {{ form.tagline }}
+            {% if form.tagline.errors %}<p class="mt-1 text-sm text-red-600">{{ form.tagline.errors.0 }}</p>{% endif %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ form.hometown.id_for_label }}">Hometown</label>
+            {{ form.hometown }}
+            {% if form.hometown.errors %}<p class="mt-1 text-sm text-red-600">{{ form.hometown.errors.0 }}</p>{% endif %}
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ form.favorite_location.id_for_label }}">Favorite Vacation Location</label>
+            {{ form.favorite_location }}
+            {% if form.favorite_location.errors %}<p class="mt-1 text-sm text-red-600">{{ form.favorite_location.errors.0 }}</p>{% endif %}
+          </div>
+        </div>
+
+        <!-- Bucket List Trip -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ form.bucket_list_trip.id_for_label }}">Bucket List Trip</label>
+            {{ form.bucket_list_trip }}
+            {% if form.bucket_list_trip.errors %}<p class="mt-1 text-sm text-red-600">{{ form.bucket_list_trip.errors.0 }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ form.bio.id_for_label }}">About Me</label>
+          {{ form.bio }}
+          {% if form.bio.errors %}<p class="mt-1 text-sm text-red-600">{{ form.bio.errors.0 }}</p>{% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ form.profile_picture.id_for_label }}">Profile Picture</label>
+            {{ form.profile_picture }}
+            {% if form.profile_picture.errors %}<p class="mt-1 text-sm text-red-600">{{ form.profile_picture.errors.0 }}</p>{% endif %}
+            <div class="mt-4 text-center">
+              <img id="previewImage"
+                   src="{% if profile and profile.profile_picture %}{{ profile.profile_picture.url }}{% else %}{% static 'images/default-avatar.png' %}{% endif %}"
+                   alt="Profile preview" class="w-24 h-24 object-cover rounded-full mx-auto border shadow">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ form.cover_photo.id_for_label }}">Cover Photo</label>
+            {{ form.cover_photo }}
+            {% if form.cover_photo.errors %}<p class="mt-1 text-sm text-red-600">{{ form.cover_photo.errors.0 }}</p>{% endif %}
+            <div class="mt-4">
+              <img id="coverPreview"
+                   src="{% if profile and profile.cover_photo %}{{ profile.cover_photo.url }}{% else %}{% static 'images/default-cover.jpg' %}{% endif %}"
+                   alt="Cover preview" class="w-full h-40 object-cover rounded-lg border shadow">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit -->
+      <div class="flex items-center justify-end pt-2">
+        <button type="submit"
+                class="px-5 py-2 rounded-md bg-[var(--sea-teal)] text-white hover:bg-[var(--sunset-coral)]">
+          {% if mode == "edit" %}Save Changes{% else %}Finish &amp; Save{% endif %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- JS: image previews -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Profile picture preview
+  const profileInputId = "{{ form.profile_picture.id_for_label|default_if_none:'' }}";
+  const profileInput = document.getElementById(profileInputId);
+  const previewImage = document.getElementById("previewImage");
+  if (profileInput && previewImage) {
+    profileInput.addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (f) previewImage.src = URL.createObjectURL(f);
+    });
+  }
+
+  // Cover photo preview
+  const coverInputId = "{{ form.cover_photo.id_for_label|default_if_none:'' }}";
+  const coverInput = document.getElementById(coverInputId);
+  const coverPreview = document.getElementById("coverPreview");
+  if (coverInput && coverPreview) {
+    coverInput.addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (f) coverPreview.src = URL.createObjectURL(f);
+    });
+  }
+});
+</script>
+{% endblock %}

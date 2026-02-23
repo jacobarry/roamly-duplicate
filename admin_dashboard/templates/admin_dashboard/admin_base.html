@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Admin Dashboard - Roamly{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md p-6 space-y-6">
+        <div class="text-2xl font-bold text-[var(--burnt-orange)] mb-8">Roamly Admin</div>
+
+        <nav class="space-y-4">
+            <a href="{% url 'admin_dashboard' %}" class="block text-gray-700 hover:text-[var(--soft-teal)] font-medium">📊 Metrics Dashboard</a>
+            <a href="{% url 'admin_approvals' %}" class="block text-gray-700 hover:text-[var(--soft-teal)] font-medium">✅ Review Approvals</a>
+            <!-- Add more links here in future -->
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-10">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+</body>
+</html>

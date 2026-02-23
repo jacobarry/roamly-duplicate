@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Activity</h1>
+{% for a in page.object_list %}
+  <div class="card" style="margin-bottom:12px;padding:12px;">
+    <div><strong>{{ a.actor }}</strong> {{ a.verb }}{% if a.target %} {{ a.target }}{% endif %}</div>
+    <div class="muted" style="font-size:12px;">{{ a.created_at }}</div>
+  </div>
+{% empty %}
+  <p>No activity yet.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Notifications</h1>
+<form method="post" action="{% url 'social:mark_read' %}">
+  {% csrf_token %}
+  <div style="margin-bottom:8px;">
+    <button type="submit">Mark selected read</button>
+  </div>
+  {% for n in page.object_list %}
+    <label class="card" style="display:block;margin-bottom:10px;padding:10px;border:1px solid #eee;">
+      <input type="checkbox" name="ids" value="{{ n.id }}" />
+      <strong>{% if n.actor %}{{ n.actor }}{% else %}System{% endif %}</strong> {{ n.verb }}
+      {% if n.message %} — {{ n.message }}{% endif %}
+      <div class="muted" style="font-size:12px;">{{ n.created_at }} {% if not n.is_read %}• unread{% endif %}</div>
+    </label>
+  {% empty %}
+    <p>No notifications yet.</p>
+  {% endfor %}
+</form>
+{% endblock %}

@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Complete Your Profile | Roamly{% endblock %}
+
+{% block content %}
+<div class="min-h-screen w-full bg-cover bg-center"
+     style="background-image:url('{% static "images/signin.jpg" %}');">
+
+  <!-- Glass card, centered and NOT full-width -->
+  <div class="mx-auto max-w-4xl px-6 py-10">
+    <div id="wizard-card"
+         class="relative bg-white/90 backdrop-blur-sm shadow-xl rounded-2xl ring-1 ring-black/5">
+
+      <!-- Header + progress -->
+      <div class="px-6 pt-6">
+        <h1 class="text-3xl font-bold text-center text-[var(--charcoal-gray)]">
+          Complete Your <span class="text-[var(--burnt-orange)]">Roamly</span> Profile
+        </h1>
+
+        <div class="mt-6">
+          <div class="flex justify-between mb-2 text-sm text-gray-600 font-medium">
+            <span>Step <span id="current-step-label">1</span> of 4</span>
+            <span id="step-title">Profile Info</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden"
+               role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+            <div id="progress-bar"
+                 class="h-2 bg-[var(--soft-teal)] rounded-full transition-[width] duration-300"
+                 style="width:25%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form method="post" enctype="multipart/form-data" class="px-6 pb-28 pt-6">
+        {% csrf_token %}
+
+        <!-- STEP 1: Profile Info -->
+        <section class="step" id="step-1" role="tabpanel" aria-labelledby="tab-1">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">Your Profile- TEST</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+            <div>
+              <label for="{{ form.first_name.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                First Name<span class="text-red-500">*</span>
+              </label>
+              {{ form.first_name|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+              {% if form.first_name.errors %}
+                <p class="text-sm text-red-600 mt-1">{{ form.first_name.errors.0 }}</p>
+              {% endif %}
+            </div>
+            <div>
+              <label for="{{ form.last_name.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                Last Name<span class="text-red-500">*</span>
+              </label>
+              {{ form.last_name|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+              {% if form.last_name.errors %}
+                <p class="text-sm text-red-600 mt-1">{{ form.last_name.errors.0 }}</p>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="{{ form.hometown.id_for_label }}" class="block text-sm font-medium text-gray-700">Hometown</label>
+            {{ form.hometown|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+            {% if form.hometown.errors %}
+              <p class="text-sm text-red-600 mt-1">{{ form.hometown.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <div class="mb-4">
+            <label for="{{ form.bio.id_for_label }}" class="block text-sm font-medium text-gray-700">About Me</label>
+            {{ form.bio|add_class:"w-full px-4 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+            {% if form.bio.errors %}
+              <p class="text-sm text-red-600 mt-1">{{ form.bio.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="{{ form.profile_picture.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                Profile Picture
+              </label>
+              {{ form.profile_picture|add_class:"w-full px-3 py-2 border rounded-md bg-white" }}
+              {% if form.profile_picture.errors %}
+                <p class="text-sm text-red-600 mt-1">{{ form.profile_picture.errors.0 }}</p>
+              {% endif %}
+              <div class="mt-4 text-center">
+                <img id="previewImage"
+                     src="{% if form.instance.profile_picture %}{{ form.instance.profile_picture.url }}{% else %}{% static 'images/default-avatar.png' %}{% endif %}"
+                     alt="Profile preview"
+                     class="w-24 h-24 object-cover rounded-full mx-auto border shadow" />
+              </div>
+            </div>
+
+            <div>
+              <label for="{{ form.cover_photo.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                Cover Photo
+              </label>
+              {{ form.cover_photo|add_class:"w-full px-3 py-2 border rounded-md bg-white" }}
+              {% if form.cover_photo.errors %}
+                <p class="text-sm text-red-600 mt-1">{{ form.cover_photo.errors.0 }}</p>
+              {% endif %}
+              <div class="mt-4">
+                <img id="coverPreview"
+                     src="{% if form.instance.cover_photo %}{{ form.instance.cover_photo.url }}{% else %}{% static 'images/default-cover.jpg' %}{% endif %}"
+                     alt="Cover preview"
+                     class="w-full h-48 object-cover rounded-lg border shadow" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: Travel Preferences -->
+        <section class="step hidden" id="step-2" role="tabpanel" aria-hidden="true">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">Travel Preferences</h2>
+
+          <div class="mb-4">
+            <label for="{{ form.favorite_location.id_for_label }}" class="block text-sm font-medium text-gray-700">
+              Favorite Travel Location
+            </label>
+            {{ form.favorite_location|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+            {% if form.favorite_location.errors %}
+              <p class="text-sm text-red-600 mt-1">{{ form.favorite_location.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <div class="mb-4">
+            <label for="{{ form.bucket_list_trip.id_for_label }}" class="block text-sm font-medium text-gray-700">
+              Bucket List Trip
+            </label>
+            {{ form.bucket_list_trip|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+            {% if form.bucket_list_trip.errors %}
+              <p class="text-sm text-red-600 mt-1">{{ form.bucket_list_trip.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <div class="mb-2">
+            <span class="block text-sm font-medium text-gray-700 mb-2">
+              Preferred Travel Type(s)<span class="text-red-500">*</span>
+            </span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {% for value, label in form.travel_types.field.choices %}
+                <label class="cursor-pointer block">
+                  <input type="checkbox"
+                         id="id_travel_types_{{ forloop.counter0 }}"
+                         name="{{ form.travel_types.name }}"
+                         value="{{ value }}"
+                         class="hidden peer"
+                         {% if value in form.travel_types.value %}checked{% endif %}>
+                  <span class="block w-full text-center px-4 py-2 rounded-full border border-gray-300 text-sm font-medium
+                               text-gray-800 bg-white transition
+                               peer-checked:bg-[var(--soft-teal)] peer-checked:text-white
+                               peer-checked:border-[var(--soft-teal)]
+                               peer-checked:ring-2 peer-checked:ring-[var(--soft-teal)] ring-offset-2">
+                    {{ label }}
+                  </span>
+                </label>
+              {% endfor %}
+            </div>
+            {% if form.travel_types.errors %}
+              <p class="text-sm text-red-600 mt-1">{{ form.travel_types.errors.0 }}</p>
+            {% endif %}
+          </div>
+        </section>
+
+        <!-- STEP 3: Subscription -->
+        <section class="step hidden" id="step-3" role="tabpanel" aria-hidden="true">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">Choose Your Plan</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            {% for value, label in form.subscription_type.field.choices %}
+              <label class="cursor-pointer" for="id_subscription_type_{{ forloop.counter0 }}">
+                <input type="radio"
+                       id="id_subscription_type_{{ forloop.counter0 }}"
+                       name="{{ form.subscription_type.name }}"
+                       value="{{ value }}"
+                       class="hidden peer"
+                       {% if form.subscription_type.value == value %}checked{% elif not form.subscription_type.value and value == 'free' %}checked{% endif %}>
+                <div class="border rounded-lg p-4 text-center transition
+                            peer-checked:bg-[var(--burnt-orange)] peer-checked:text-white
+                            peer-checked:border-[var(--burnt-orange)] hover:shadow-md">
+                  <div class="text-lg font-semibold">{{ label }}</div>
+                  <div class="text-sm mt-1 text-gray-500 peer-checked:text-white/90">
+                    {% if value == 'free' %}Basic access to Roamly{% endif %}
+                    {% if value == 'roamly' %}AI Itineraries + Premium Guides{% endif %}
+                    {% if value == 'pro' %}All Features + Creator Tools{% endif %}
+                  </div>
+                </div>
+              </label>
+            {% endfor %}
+          </div>
+          {% if form.subscription_type.errors %}
+            <p class="text-sm text-red-600 mt-1">{{ form.subscription_type.errors.0 }}</p>
+          {% endif %}
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Billing Cycle<span class="text-red-500">*</span></label>
+            <div class="flex flex-wrap gap-3">
+              {% for value, label in form.billing_cycle.field.choices %}
+                <label class="inline-flex items-center cursor-pointer" for="id_billing_cycle_{{ forloop.counter0 }}">
+                  <input type="radio"
+                         id="id_billing_cycle_{{ forloop.counter0 }}"
+                         name="{{ form.billing_cycle.name }}"
+                         value="{{ value }}"
+                         class="hidden peer"
+                         {% if form.billing_cycle.value == value %}checked{% elif not form.billing_cycle.value and forloop.first %}checked{% endif %}>
+                  <span class="px-4 py-2 rounded-full border border-gray-300 text-sm font-medium
+                               peer-checked:bg-[var(--burnt-orange)] peer-checked:text-white
+                               peer-checked:border-[var(--burnt-orange)] transition">
+                    {{ label }}
+                  </span>
+                </label>
+              {% endfor %}
+            </div>
+            {% if form.billing_cycle.errors %}
+              <p class="text-sm text-red-600 mt-1">{{ form.billing_cycle.errors.0 }}</p>
+            {% endif %}
+          </div>
+        </section>
+
+        <!-- STEP 4: Payment -->
+        <section class="step hidden" id="step-4" role="tabpanel" aria-hidden="true">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">Payment Details</h2>
+
+          <div id="free-plan-message" class="hidden text-sm text-gray-600 mb-6">
+            You’ve selected the <strong>Free</strong> plan. No payment is required.
+          </div>
+
+          <div id="payment-fields" class="grid grid-cols-1 gap-4">
+            <div>
+              <label for="{{ form.cardholder_name.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                Cardholder Name<span class="text-red-500">*</span>
+              </label>
+              {{ form.cardholder_name|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+            </div>
+            <div>
+              <label for="{{ form.card_number.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                Card Number<span class="text-red-500">*</span>
+              </label>
+              {{ form.card_number|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="{{ form.expiry_date.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                  Expiry Date<span class="text-red-500">*</span>
+                </label>
+                {{ form.expiry_date|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+              </div>
+              <div>
+                <label for="{{ form.cvv.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                  CVV<span class="text-red-500">*</span>
+                </label>
+                {{ form.cvv|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+              </div>
+            </div>
+            <div>
+              <label for="{{ form.zip_code.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                Billing ZIP Code<span class="text-red-500">*</span>
+              </label>
+              {{ form.zip_code|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--soft-teal)]" }}
+            </div>
+          </div>
+        </section>
+
+        <!-- Sticky action bar (always visible & above footer) -->
+        <div class="sticky bottom-0 left-0 right-0 z-40 -mx-6">
+          <div class="pointer-events-none absolute inset-x-0 -top-6 h-6 bg-gradient-to-b from-transparent to-white/90"></div>
+          <div class="pointer-events-auto bg-white/90 backdrop-blur-sm border-t rounded-b-2xl px-6 py-4 flex justify-between">
+            <button type="button" id="prev-btn"
+                    class="px-4 py-2 rounded bg-gray-200 text-gray-800 hover:bg-gray-300 disabled:opacity-50"
+                    disabled>
+              Back
+            </button>
+            <div class="space-x-3">
+              <button type="button" id="next-btn"
+                      class="px-4 py-2 rounded bg-[var(--soft-teal)] text-white hover:bg-[var(--burnt-orange)]">
+                Next
+              </button>
+              <button type="submit" id="submit-btn"
+                      class="hidden px-4 py-2 rounded bg-[var(--soft-teal)] text-white hover:bg-[var(--burnt-orange)]">
+                Finish &amp; Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Wizard logic -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const steps = [...document.querySelectorAll(".step")];
+  const nextBtn = document.getElementById("next-btn");
+  const prevBtn = document.getElementById("prev-btn");
+  const submitBtn = document.getElementById("submit-btn");
+  const progressBar = document.getElementById("progress-bar");
+  const stepTitle = document.getElementById("step-title");
+  const currentStepLabel = document.getElementById("current-step-label");
+  const progressContainer = document.querySelector('[role="progressbar"]');
+
+  const titles = ["Profile Info", "Travel Preferences", "Subscription Plan", "Payment Details"];
+  let currentStep = 0;
+
+  function updateAriaProgress() {
+    progressContainer.setAttribute("aria-valuenow", String(currentStep + 1));
+  }
+
+  function showStep(i) {
+    steps.forEach((el, idx) => {
+      const active = idx === i;
+      el.classList.toggle("hidden", !active);
+      el.setAttribute("aria-hidden", (!active).toString());
+    });
+    currentStepLabel.textContent = String(i + 1);
+    stepTitle.textContent = titles[i];
+    progressBar.style.width = `${Math.round(((i + 1) / steps.length) * 100)}%`;
+    updateAriaProgress();
+
+    prevBtn.disabled = i === 0;
+    nextBtn.classList.toggle("hidden", i === steps.length - 1);
+    submitBtn.classList.toggle("hidden", i !== steps.length - 1);
+
+    if (i === 3) {
+      const plan = document.querySelector('input[name="{{ form.subscription_type.name }}"]:checked')?.value;
+      document.getElementById("payment-fields").classList.toggle("hidden", plan === "free");
+      document.getElementById("free-plan-message").classList.toggle("hidden", plan !== "free");
+    }
+  }
+
+  function validateStep() {
+    if (currentStep === 0) {
+      const f = document.getElementById("{{ form.first_name.id_for_label }}");
+      const l = document.getElementById("{{ form.last_name.id_for_label }}");
+      if (!f.value.trim() || !l.value.trim()) {
+        alert("Please enter both First and Last name.");
+        return false;
+      }
+    }
+    if (currentStep === 1) {
+      const checked = document.querySelectorAll('input[name="{{ form.travel_types.name }}"]:checked').length;
+      if (!checked) {
+        alert("Please select at least one preferred travel type.");
+        return false;
+      }
+    }
+    if (currentStep === 2) {
+      const plan = document.querySelector('input[name="{{ form.subscription_type.name }}"]:checked');
+      const cycle = document.querySelector('input[name="{{ form.billing_cycle.name }}"]:checked');
+      if (!plan || !cycle) {
+        alert("Please choose a plan and billing cycle.");
+        return false;
+      }
+    }
+    return true;
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if (!validateStep()) return;
+    if (currentStep < steps.length - 1) {
+      currentStep += 1;
+      showStep(currentStep);
+      // keep sticky bar visible if the page scrolled under footer
+      document.getElementById("wizard-card").scrollIntoView({ block: "nearest" });
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentStep > 0) {
+      currentStep -= 1;
+      showStep(currentStep);
+      document.getElementById("wizard-card").scrollIntoView({ block: "nearest" });
+    }
+  });
+
+  // Live update of payment section when plan changes on step 4
+  document.querySelectorAll('input[name="{{ form.subscription_type.name }}"]').forEach(r =>
+    r.addEventListener("change", () => { if (currentStep === 3) showStep(currentStep); })
+  );
+
+  // Image previews
+  const profInput = document.getElementById("{{ form.profile_picture.id_for_label }}");
+  const profPrev  = document.getElementById("previewImage");
+  profInput?.addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (f) profPrev.src = URL.createObjectURL(f);
+  });
+
+  const coverInput = document.getElementById("{{ form.cover_photo.id_for_label }}");
+  const coverPrev  = document.getElementById("coverPreview");
+  coverInput?.addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (f) coverPrev.src = URL.createObjectURL(f);
+  });
+
+  showStep(currentStep);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,37 @@
+/* Required for react-grid-layout & react-resizable */
+@import "react-grid-layout/css/styles.css";
+@import "react-resizable/css/styles.css";
+
+/* ---------- Public Profile Editor (scoped) ---------- */
+
+/* Ensure the mount behaves like a normal block element */
+#public-profile-editor {
+  display: block;
+}
+
+/* Keep the grid tall enough to accept drops */
+#public-profile-editor .react-grid-layout {
+  min-height: 560px;
+}
+
+/* Let items render outside while dragging (pairs with overflow-visible in JSX) */
+#public-profile-editor .rgl {
+  overflow: visible;
+}
+
+/* Make resize handle clickable over borders */
+#public-profile-editor .react-grid-item > .react-resizable-handle {
+  z-index: 10;
+}
+
+/* Prevent text selection while dragging the header bar */
+#public-profile-editor .widget-drag-handle {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Avoid content clipping inside grid items */
+#public-profile-editor .react-grid-item {
+  min-width: 0;
+}

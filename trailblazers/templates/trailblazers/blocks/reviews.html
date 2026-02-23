@@ -1,0 +1,23 @@
+{% with props=block.props %}
+  {% with title=props.title|default_if_none:"My Reviews" limit=props.limit|default_if_none:5 %}
+    <div class="mb-8">
+      <h2 class="text-xl font-semibold mb-2">{{ title }}</h2>
+
+      {% if reviews %}
+        <ul class="space-y-3">
+          {% for review in reviews|slice:":%s"|format:limit %}
+            <li class="bg-gray-100 p-4 rounded-lg shadow">
+              <strong>{{ review.title }}</strong>
+              <p class="text-sm text-gray-700">{{ review.snippet|truncatewords:20 }}</p>
+              <a href="{% url 'review_detail' review.id %}" class="text-teal-600 text-sm hover:underline">
+                Read more
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-gray-500">No reviews yet.</p>
+      {% endif %}
+    </div>
+  {% endwith %}
+{% endwith %}

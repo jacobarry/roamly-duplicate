@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Trailblazers – Roamly{% endblock %}
+
+{% block content %}
+<div class="relative w-full h-96 md:h-80 lg:h-96 bg-cover bg-center"
+     style="background-image: url('/static/images/trailblazers-hero.jpg');">
+  <div class="absolute inset-0 bg-black/50"></div>
+  <div class="relative z-10 flex items-center justify-center h-full px-4">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg">
+      Become a Roamly Trailblazer
+    </h1>
+  </div>
+</div>
+
+<section class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl font-bold text-[var(--burnt-orange)] mb-8 text-center">
+      Meet Our Trailblazers
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {% for tb in trailblazers %}
+        <a href="/trailblazers/{{ tb.slug }}/" class="block bg-white rounded-lg shadow overflow-hidden hover:shadow-md transition">
+          <div class="h-48 bg-gray-200">
+            {% if tb.profile_image %}
+              <img src="{{ tb.profile_image.url }}" alt="profile image" class="w-full h-full object-cover">
+            {% else %}
+              <img src="/static/images/default-avatar.png" alt="avatar" class="w-full h-full object-cover">
+            {% endif %}
+          </div>
+          <div class="p-4 text-center">
+            {% if tb.display_name %}
+              <p class="font-medium text-gray-800">{{ tb.display_name }}</p>
+            {% else %}
+              {% if tb.owner %}
+                <p class="font-medium text-gray-800">
+                  {{ tb.owner.get_full_name|default:tb.owner.email }}
+                </p>
+              {% else %}
+                <p class="font-medium text-gray-800">Trailblazer</p>
+              {% endif %}
+            {% endif %}
+            {% if tb.tagline %}
+              <p class="mt-1 text-sm text-gray-600">{{ tb.tagline }}</p>
+            {% endif %}
+          </div>
+        </a>
+      {% empty %}
+        <p class="col-span-4 text-center text-gray-500">No Trailblazers to preview yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-16 bg-gray-50">
+  <div class="max-w-xl mx-auto px-4 text-center">
+    <a href="/trailblazers/apply/"
+       class="inline-block bg-[var(--soft-teal)] text-white font-semibold px-8 py-3 rounded-lg hover:bg-[var(--soft-teal)/90] transition">
+      Apply to be a Trailblazer
+    </a>
+  </div>
+</section>
+{% endblock %}

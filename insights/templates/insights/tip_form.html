@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ form.instance.pk|yesno:"Edit Tip,Add Tip" }}{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <h1 class="text-2xl font-bold mb-4">{{ form.instance.pk|yesno:"Edit Tip,Add Tip" }}</h1>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Title</label>
+      {{ form.title }}
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Location</label>
+      {{ form.location }}
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Tip</label>
+      {{ form.content }}
+      <p class="text-xs text-gray-500 mt-1">Keep it concise and actionable.</p>
+    </div>
+    <div class="flex gap-2">
+      <button class="rounded-md bg-[var(--sea-teal)] text-white px-4 py-2">Save</button>
+      <a href="{% url 'insights:feed' %}" class="rounded-md border px-4 py-2 bg-white hover:bg-gray-50">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

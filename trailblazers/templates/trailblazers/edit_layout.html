@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+  <div class="max-w-5xl mx-auto py-10 px-4">
+    <h1 class="text-2xl font-bold mb-6">Layout Editor</h1>
+
+    <!-- Mount point for React -->
+    <div id="layout-editor-root"></div>
+  </div>
+
+  <!-- Load the React app (compiled with Vite) -->
+  <script type="module" src="{% static 'assets/index-BFclrcWh.js' %}"></script>
+{% endblock %}

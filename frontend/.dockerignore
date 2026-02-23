@@ -1,0 +1,11 @@
+# Ignore VCS and caches
+.git
+**/.git
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+
+# Do NOT ignore frontend/dist (we need it in the container)
+# Do NOT ignore requirements.txt
+# Optionally ignore large local node_modules (Cloud Build runs its own npm install)
+**/node_modules

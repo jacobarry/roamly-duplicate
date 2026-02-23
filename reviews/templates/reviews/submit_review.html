@@ -1,0 +1,289 @@
+{# templates/reviews/submit_review.html #}
+{% extends "base.html" %}
+{% load static widget_tweaks %}
+
+{% block title %}Submit Review | Roamly{% endblock %}
+
+{% block head_extra %}
+  <meta name="description" content="Share your travel story on Roamly. Add a quick review, photos, and helpful details for fellow travelers.">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+  <!-- Banner -->
+  <div class="w-full h-56 bg-cover bg-center" style="background-image: url('{% static "images/travel-banner.jpg" %}');">
+    <div class="h-full w-full bg-black/40 flex items-center justify-center">
+      <h1 class="text-3xl text-white font-bold drop-shadow-lg">Share Your Travel Story</h1>
+    </div>
+  </div>
+
+  <section class="bg-gray-50 py-12">
+    <div class="max-w-2xl mx-auto px-4">
+      <div class="bg-white shadow-xl rounded-2xl p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-2 text-center">Submit a Quick Review</h2>
+        <p class="text-xs text-gray-600 mb-6 text-center">Fields marked <span class="text-red-500">*</span> are required.</p>
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="mb-4 p-3 rounded-lg {% if message.tags %}{{ message.tags }}{% else %}bg-blue-50 text-blue-800{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" class="space-y-6" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+
+          {# Hidden category field (kept bound to Django form, JS sets its value) #}
+          {{ form.category.as_hidden }}
+
+          <!-- Category Selection (source of truth = form.category.field.queryset) -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Category <span class="text-red-500">*</span>
+            </label>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="categoryGrid">
+              {% with qs=form.category.field.queryset %}
+                {% for cat in qs %}
+                  <button
+                    type="button"
+                    class="category-option group flex flex-col items-center justify-center border rounded-xl p-4 bg-white hover:border-[var(--soft-teal)] transition"
+                    data-value="{{ cat.id }}"
+                    aria-pressed="false"
+                  >
+                    {% if cat.slug %}
+                      <img
+                        src="{% static 'icons/'|add:cat.slug|add:'.svg' %}"
+                        alt=""
+                        class="h-10 w-10 mb-2 opacity-80 group-hover:opacity-100 transition"
+                        onerror="this.style.display='none'"
+                      />
+                    {% endif %}
+                    <span class="text-sm font-semibold text-gray-800">{{ cat.name }}</span>
+                  </button>
+                {% empty %}
+                  <p class="text-sm text-gray-500">No categories available.</p>
+                {% endfor %}
+              {% endwith %}
+            </div>
+
+            {% if form.category.errors %}
+              <p class="mt-1 text-sm text-red-600">{{ form.category.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <!-- Place Name (use bound Django field so value persists) -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+              Place Name <span class="text-red-500">*</span>
+            </label>
+            {{ form.place_name|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+            {% if form.place_name.errors %}
+              <p class="mt-1 text-sm text-red-600">{{ form.place_name.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <!-- City / State / Country (bound field) -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+              City, State/Province, Country <span class="text-red-500">*</span>
+            </label>
+            {{ form.city_state_country|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+            {% if form.city_state_country.errors %}
+              <p class="mt-1 text-sm text-red-600">{{ form.city_state_country.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <!-- Trip Worthiness (emoji cards + hidden field) -->
+          {{ form.trip_worthiness }}
+          {% if form.trip_worthiness.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.trip_worthiness.errors.0 }}</p>
+          {% endif %}
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Trip Worthiness <span class="text-red-500">*</span></label>
+            <div class="grid grid-cols-5 gap-2 sm:gap-3 mt-2" id="worthinessGrid">
+              <button type="button" class="rating-card flex flex-col items-center border border-gray-300 p-3 rounded-lg text-center" data-score="1" title="Skip it">
+                <span class="text-2xl leading-none">🫤</span>
+                <span class="text-xs mt-1">Skip it</span>
+              </button>
+              <button type="button" class="rating-card flex flex-col items-center border border-gray-300 p-3 rounded-lg text-center" data-score="2" title="Just okay">
+                <span class="text-2xl leading-none">🙂</span>
+                <span class="text-xs mt-1">Just okay</span>
+              </button>
+              <button type="button" class="rating-card flex flex-col items-center border border-gray-300 p-3 rounded-lg text-center" data-score="3" title="Solid choice">
+                <span class="text-2xl leading-none">👍</span>
+                <span class="text-xs mt-1">Solid</span>
+              </button>
+              <button type="button" class="rating-card flex flex-col items-center border border-gray-300 p-3 rounded-lg text-center" data-score="4" title="Definitely">
+                <span class="text-2xl leading-none">🌟</span>
+                <span class="text-xs mt-1">Definitely</span>
+              </button>
+              <button type="button" class="rating-card flex flex-col items-center border border-gray-300 p-3 rounded-lg text-center" data-score="5" title="Unmissable">
+                <span class="text-2xl leading-none">🤩</span>
+                <span class="text-xs mt-1">Unmissable</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Your Thoughts -->
+          <div class="relative">
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+              Your Thoughts <span class="text-red-500">*</span>
+            </label>
+            {{ form.content|add_class:"w-full p-2 border border-gray-300 rounded-md h-32" }}
+            <p id="charCount" class="absolute bottom-1 right-2 text-xs text-gray-500">0 / 50</p>
+            {% if form.content.errors %}
+              <p class="mt-1 text-sm text-red-600">{{ form.content.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <!-- Photo -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Upload Photo (optional)</label>
+            <div id="photoPreviewContainer"></div>
+            {{ form.photo|add_class:"w-full text-gray-600" }}
+            {% if form.photo.errors %}
+              <p class="mt-1 text-sm text-red-600">{{ form.photo.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <!-- Category-Specific Questions (AJAX only; REMOVE server-side duplicate loop) -->
+          <div id="categoryQuestions" class="space-y-4"></div>
+
+          <div class="pt-2">
+            <button id="submitBtn" type="submit" class="w-full bg-[var(--soft-teal)] text-white py-2 rounded-md transition opacity-50 cursor-not-allowed" disabled>
+              Submit Review
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    // helpers
+    const qs  = (s, el=document) => el.querySelector(s);
+    const qsa = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+    function setSubmitEnabled(on) {
+      const btn = qs('#submitBtn');
+      if (!btn) return;
+      btn.disabled = !on;
+      btn.classList.toggle('opacity-50', !on);
+      btn.classList.toggle('cursor-not-allowed', !on);
+    }
+    function currentReady() {
+      const cat = qs('#id_category');
+      const tw  = qs('#id_trip_worthiness');
+      return Boolean(cat && cat.value && tw && tw.value);
+    }
+    function updateSubmitState() { setSubmitEnabled(currentReady()); }
+
+    // category select
+    function selectCategory(btn) {
+      const val = btn.dataset.value;
+      const hidden = qs('#id_category');
+      if (!hidden) return;
+      hidden.value = val;
+
+      qsa('.category-option').forEach(b => {
+        b.classList.remove('border-[var(--soft-teal)]','ring-2','ring-[var(--soft-teal)]','bg-[var(--soft-teal)/10]');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('border-[var(--soft-teal)]','ring-2','ring-[var(--soft-teal)]','bg-[var(--soft-teal)/10]');
+      btn.setAttribute('aria-pressed','true');
+
+      // load questions
+      fetch(`/reviews/category-questions/${val}/`, {credentials:'same-origin'})
+        .then(r => (r.ok ? r.json() : []))
+        .then(list => {
+          const box = qs('#categoryQuestions');
+          if (!box) return;
+          box.innerHTML = '';
+          (list || []).forEach(q => {
+            const id = `question_${q.id}`;
+            const hint = q.help_text || '';
+            const isScale = (q.type || q.input_type) === 'scale';
+            const input = isScale
+              ? `<div class="flex items-center gap-2">
+                   <input type="range" min="${q.min || 1}" max="${q.max || 5}" step="1" name="question_${q.id}" id="${id}" value="${q.min || 1}" class="w-full">
+                   <span class="text-xs text-gray-600" aria-hidden="true">${q.min || 1}–${q.max || 5}</span>
+                 </div>`
+              : `<input type="text" name="question_${q.id}" id="${id}" class="w-full p-2 border border-gray-300 rounded-md" placeholder="${q.placeholder || ''}">`;
+            const el = document.createElement('div');
+            el.innerHTML = `
+              <label for="${id}" class="block text-sm font-medium text-gray-700 mb-1">${q.label || q.question_text}</label>
+              ${input}
+              ${hint ? `<p class="text-xs text-gray-500 mt-1">${hint}</p>` : ''}
+            `;
+            box.appendChild(el);
+          });
+        })
+        .catch(() => {})
+        .finally(updateSubmitState);
+    }
+    window.selectCategory = selectCategory;
+
+    // bind category buttons
+    qsa('.category-option').forEach(btn => btn.addEventListener('click', () => selectCategory(btn)));
+
+    // trip worthiness
+    qsa('.rating-card').forEach(card => {
+      card.addEventListener('click', () => {
+        qsa('.rating-card').forEach(c => c.classList.remove('border-[var(--soft-teal)]','bg-[var(--soft-teal)/15]'));
+        card.classList.add('border-[var(--soft-teal)]','bg-[var(--soft-teal)/15]');
+        const hidden = qs('#id_trip_worthiness');
+        if (hidden) hidden.value = card.dataset.score;
+        updateSubmitState();
+      });
+    });
+
+    // char counter
+    (function () {
+      const input = document.getElementById('{{ form.content.id_for_label }}') || qs('textarea[name="content"]');
+      const counter = qs('#charCount');
+      if (!input || !counter) return;
+      const update = () => { counter.textContent = `${input.value.length} / 50`; };
+      input.addEventListener('input', update);
+      update();
+    })();
+
+    // photo preview
+    (function () {
+      const input = document.getElementById('{{ form.photo.id_for_label }}') || qs('input[type="file"][name="photo"]');
+      if (!input) return;
+      input.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        const box = qs('#photoPreviewContainer');
+        if (!box) return;
+        box.innerHTML = '';
+        if (file) {
+          const img = document.createElement('img');
+          img.src = URL.createObjectURL(file);
+          img.className = "w-32 h-32 object-cover rounded-lg mb-2";
+          box.appendChild(img);
+        }
+      });
+    })();
+
+    // preselect from bound form
+    document.addEventListener('DOMContentLoaded', () => {
+      const hiddenCat = qs('#id_category');
+      if (hiddenCat && hiddenCat.value) {
+        const btn = qsa('.category-option').find(b => b.dataset.value === hiddenCat.value);
+        if (btn) selectCategory(btn);
+      }
+      const tw = qs('#id_trip_worthiness');
+      if (tw && tw.value) {
+        const btn = qsa('.rating-card').find(b => b.dataset.score === tw.value);
+        if (btn) btn.click();
+      }
+      updateSubmitState();
+    });
+  </script>
+{% endblock %}

@@ -1,0 +1,841 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Terminal — Your travel feed{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    {# =============== LEFT COLUMN =============== #}
+    <aside class="lg:col-span-3 space-y-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        {% if request.user.is_authenticated %}
+          <div class="flex items-start gap-3">
+            {% if request.user.profile.profile_picture %}
+              <img src="{{ request.user.profile.profile_picture.url }}" alt="Your avatar" class="h-12 w-12 rounded-full object-cover border">
+            {% else %}
+              <div class="h-12 w-12 rounded-full bg-[var(--soft-teal)] text-white flex items-center justify-center font-semibold">
+                {% if request.user.profile.first_name %}
+                  {{ request.user.profile.first_name|slice:":1"|upper }}
+                {% elif request.user.first_name %}
+                  {{ request.user.first_name|slice:":1"|upper }}
+                {% else %}
+                  {{ request.user.email|slice:":1"|upper }}
+                {% endif %}
+              </div>
+            {% endif %}
+
+            <div class="min-w-0">
+              {% if request.user.profile.public_slug %}
+                <a href="{% url 'users:public_profile' request.user.profile.public_slug %}" class="font-semibold text-base truncate text-slate-900 hover:underline">
+                  {% if request.user.get_full_name %}
+                    {{ request.user.get_full_name }}
+                  {% elif request.user.profile.first_name or request.user.profile.last_name %}
+                    {{ request.user.profile.first_name }} {{ request.user.profile.last_name }}
+                  {% elif request.user.profile.public_slug %}
+                    {{ request.user.profile.public_slug|title }}
+                  {% else %}
+                    {{ request.user.email }}
+                  {% endif %}
+                </a>
+              {% else %}
+                <div class="font-semibold text-base truncate text-slate-900">
+                  {% if request.user.get_full_name %}
+                    {{ request.user.get_full_name }}
+                  {% elif request.user.profile.first_name or request.user.profile.last_name %}
+                    {{ request.user.profile.first_name }} {{ request.user.profile.last_name }}
+                  {% elif request.user.profile.public_slug %}
+                    {{ request.user.profile.public_slug|title }}
+                  {% else %}
+                    {{ request.user.email }}
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              {% if request.user.profile.hometown %}
+                <div class="text-xs text-slate-500 truncate">{{ request.user.profile.hometown }}</div>
+              {% endif %}
+
+              {% if request.user.profile.public_slug %}
+                <div class="mt-1">
+                  <a class="text-sm text-[var(--soft-teal)] hover:underline" href="{% url 'users:public_profile' request.user.profile.public_slug %}">
+                    View Public Profile
+                  </a>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+
+          {# Shortcuts #}
+          <div class="mt-4 grid grid-cols-1 gap-2">
+            <a href="{% url 'reviews:home' %}" class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 hover:bg-slate-50">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <span>Reviews</span>
+            </a>
+
+            <a href="{% url 'guides:landing' %}" class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 hover:bg-slate-50">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 2H8c-1.1 0-2 .9-2 2v2H5c-1.1 0-2 .9-2 2v10a2 2 0 0 0 2 2h9l5 3V4c0-1.1-.9-2-2-2z"/></svg>
+              <span>AI Guides</span>
+            </a>
+
+            <a href="{% url 'planner:landing' %}" class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 hover:bg-slate-50">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H5V10h14v8z"/></svg>
+              <span>Planner</span>
+            </a>
+
+            {# Travel Crew #}
+            <div class="rounded-lg border border-slate-200 px-3 py-2 mt-2">
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                <span class="font-medium">Travel Crew</span>
+              </div>
+              <div class="mt-2 grid grid-cols-2 gap-2 text-sm">
+                {% if request.user.profile.public_slug %}
+                  <a class="flex items-center justify-between rounded-md bg-slate-50 px-2 py-1 hover:bg-slate-100"
+                     href="{% url 'social:followers_list' request.user.profile.public_slug %}">
+                    <span>Followers</span>
+                    <span id="crew-followers" class="ml-2 inline-flex min-w-[1.5rem] justify-center rounded-full bg-slate-200 px-1 text-xs">—</span>
+                  </a>
+                  <a class="flex items-center justify-between rounded-md bg-slate-50 px-2 py-1 hover:bg-slate-100"
+                     href="{% url 'social:following_list' request.user.profile.public_slug %}">
+                    <span>Following</span>
+                    <span id="crew-following" class="ml-2 inline-flex min-w-[1.5rem] justify-center rounded-full bg-slate-200 px-1 text-xs">—</span>
+                  </a>
+                {% else %}
+                  <div class="col-span-2 text-xs text-slate-500">Create a public slug to see your crew.</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <p class="text-sm text-slate-600">Sign in to post and personalize your feed.</p>
+          <div class="mt-2">
+            <a href="{% url 'users:login' %}" class="rounded-lg bg-[var(--soft-teal)] px-3 py-2 text-white">Sign In</a>
+          </div>
+        {% endif %}
+      </div>
+    </aside>
+
+    {# =============== CENTER COLUMN =============== #}
+    <main class="lg:col-span-6 space-y-4">
+
+      {# Tabs / Sort #}
+      {% with tab=request.GET.tab|default:"discover" sort=request.GET.sort|default:"latest" %}
+      <div class="rounded-xl border border-slate-200 bg-white/80 backdrop-blur px-3 py-2 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <nav class="flex flex-wrap gap-1.5" aria-label="Feed tabs">
+            <a href="?tab=following&sort={{ sort }}" class="px-3 py-1.5 rounded-full text-sm font-medium {% if tab == 'following' %}bg-[var(--soft-teal)] text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">Following</a>
+            <a href="?tab=discover&sort={{ sort }}"  class="px-3 py-1.5 rounded-full text-sm font-medium {% if tab == 'discover'  %}bg-[var(--soft-teal)] text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">Discover</a>
+            <a href="?tab=tips&sort={{ sort }}"      class="px-3 py-1.5 rounded-full text-sm font-medium {% if tab == 'tips'      %}bg-[var(--soft-teal)] text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">Tips</a>
+            <a href="?tab=trips&sort={{ sort }}"     class="px-3 py-1.5 rounded-full text-sm font-medium {% if tab == 'trips'     %}bg-[var(--soft-teal)] text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">Trip Shares</a>
+          </nav>
+
+          <div class="flex items-center gap-1.5" role="group" aria-label="Sort feed">
+            <a href="?tab={{ tab }}&sort=latest" class="px-2 py-1 rounded text-xs {% if sort == 'latest' %}bg-slate-900 text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">Latest</a>
+            <a href="?tab={{ tab }}&sort=top"    class="px-2 py-1 rounded text-xs {% if sort == 'top'    %}bg-slate-900 text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">Top</a>
+          </div>
+        </div>
+      </div>
+      {% endwith %}
+
+      {# =============== COMPOSER =============== #}
+      {% if request.user.is_authenticated %}
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        {% if prefill_place %}
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+            <div class="text-xs text-slate-700">
+              Posting about:
+              <a href="{% url 'places:detail' prefill_place.slug %}" class="font-semibold text-slate-900 hover:underline">
+                {{ prefill_place.name }}
+              </a>
+              <span class="text-slate-500">
+                {% if prefill_place.city %} • {{ prefill_place.city }}{% endif %}
+                {% if prefill_place.state %}{{ prefill_place.city|yesno:", " }}{{ prefill_place.state }}{% endif %}
+              </span>
+            </div>
+
+            <a href="{% url 'terminal:feed' %}?tab={{ active_tab }}&sort={{ active_sort }}"
+               class="text-xs rounded-lg px-2 py-1 border border-slate-300 hover:bg-white">
+              Clear
+            </a>
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'terminal:compose' %}" enctype="multipart/form-data">
+          {% csrf_token %}
+          {% include "terminal/_composer_form_body.html" with form=post_form %}
+          <div class="mt-3 flex justify-end">
+            <button type="submit"
+                    class="px-4 py-2 rounded-xl bg-[var(--soft-teal)] text-white font-semibold hover:opacity-90">
+              Post
+            </button>
+          </div>
+        </form>
+      </div>
+      {% endif %}
+
+      {# =============== FEED LIST =============== #}
+      <section aria-label="Feed" class="space-y-4">
+        {% for post in posts %}
+          <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <header class="flex items-start justify-between">
+              <div class="flex items-start gap-3">
+                {% if post.user.profile.profile_picture %}
+                  <a href="{% if post.user.profile.public_slug %}{% url 'users:public_profile' post.user.profile.public_slug %}{% else %}#{% endif %}">
+                    <img src="{{ post.user.profile.profile_picture.url }}" alt="{{ post.user.email }} avatar" class="h-10 w-10 rounded-full object-cover border">
+                  </a>
+                {% else %}
+                  <a href="{% if post.user.profile.public_slug %}{% url 'users:public_profile' post.user.profile.public_slug %}{% else %}#{% endif %}">
+                    <div class="h-10 w-10 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-semibold">
+                      {% if post.user.profile.first_name %}
+                        {{ post.user.profile.first_name|slice:":1"|upper }}
+                      {% else %}
+                        {{ post.user.email|slice:":1"|upper }}
+                      {% endif %}
+                    </div>
+                  </a>
+                {% endif %}
+
+                <div>
+                  {% if post.user.profile.public_slug %}
+                    <a href="{% url 'users:public_profile' post.user.profile.public_slug %}" class="font-semibold hover:underline">
+                      {% if post.user.profile.display_name %}
+                        {{ post.user.profile.display_name }}
+                      {% elif post.user.profile.first_name or post.user.profile.last_name %}
+                        {{ post.user.profile.first_name }} {{ post.user.profile.last_name }}
+                      {% else %}
+                        {{ post.user.email }}
+                      {% endif %}
+                    </a>
+                  {% else %}
+                    <div class="font-semibold">
+                      {% if post.user.profile.display_name %}
+                        {{ post.user.profile.display_name }}
+                      {% elif post.user.profile.first_name or post.user.profile.last_name %}
+                        {{ post.user.profile.first_name }} {{ post.user.profile.last_name }}
+                      {% else %}
+                        {{ post.user.email }}
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                  <div class="text-xs text-slate-500">
+                    {{ post.created_at|timesince }} ago • {{ post.get_type_display }}
+                    {% if post.place %}
+                      • <a href="{% url 'places:detail' post.place.slug %}" class="hover:underline">
+                        {{ post.place.name }}
+                      </a>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+
+              {% if request.user.is_authenticated and request.user.id != post.user_id and post.user.profile.public_slug %}
+                <form method="post" action="{% url 'terminal:follow_toggle' post.user.profile.public_slug %}">
+                  {% csrf_token %}
+                  <button class="text-xs rounded-lg px-3 py-1 border border-slate-300 hover:bg-slate-50">
+                    Follow / Unfollow
+                  </button>
+                </form>
+              {% endif %}
+            </header>
+
+            {% if post.title %}
+              <div class="mt-3 text-slate-900 font-semibold text-[15px] leading-6">
+                {{ post.title }}
+              </div>
+            {% endif %}
+
+            {% if post.content %}
+              <div class="{% if post.title %}mt-2{% else %}mt-3{% endif %} text-slate-800 text-[15px] leading-6 whitespace-pre-line">
+                {{ post.content|urlize }}
+              </div>
+            {% endif %}
+
+            {# =============== MEDIA (carousel) =============== #}
+            {% with media_list=post.media.all %}
+              {% if media_list %}
+                {% with count=media_list|length %}
+                  {% if count == 1 %}
+                    {% for m in media_list %}
+                      <div class="mt-3">
+                        <img src="{{ m.image.url }}"
+                             alt="{{ m.alt_text }}"
+                             loading="lazy"
+                             class="rounded-xl object-cover w-full aspect-[4/3] bg-slate-50">
+                      </div>
+                    {% endfor %}
+                  {% else %}
+                    <div class="mt-3">
+                      <div class="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+                           data-carousel
+                           data-post-id="{{ post.id }}">
+                        <div class="flex transition-transform duration-300 ease-out"
+                             data-carousel-track>
+                          {% for m in media_list %}
+                            <div class="w-full shrink-0">
+                              <img src="{{ m.image.url }}"
+                                   alt="{{ m.alt_text }}"
+                                   loading="lazy"
+                                   class="w-full object-cover aspect-[4/3] bg-slate-50" />
+                            </div>
+                          {% endfor %}
+                        </div>
+
+                        <button type="button"
+                                class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 shadow hover:bg-white"
+                                aria-label="Previous photo"
+                                data-carousel-prev>
+                          ‹
+                        </button>
+
+                        <button type="button"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 shadow hover:bg-white"
+                                aria-label="Next photo"
+                                data-carousel-next>
+                          ›
+                        </button>
+
+                        <div class="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-1 text-xs text-white"
+                             data-carousel-counter>
+                          1 / {{ count }}
+                        </div>
+
+                        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5 rounded-full bg-black/30 px-2 py-1"
+                             data-carousel-dots>
+                          {% for m in media_list %}
+                            <button type="button"
+                                    class="h-2 w-2 rounded-full bg-white/70 hover:bg-white"
+                                    aria-label="Go to photo {{ forloop.counter }}"
+                                    data-carousel-dot
+                                    data-index="{{ forloop.counter0 }}"></button>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endwith %}
+              {% elif post.photo %}
+                <div class="mt-3">
+                  <img src="{{ post.photo.url }}" alt="" loading="lazy"
+                       class="rounded-xl object-cover w-full aspect-[4/3] bg-slate-50">
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            {# =============== COMMENTS INLINE =============== #}
+            <section id="comments-{{ post.id }}" class="mt-4 space-y-3">
+              {% with cc=post.comments_count|default:post.comments.count %}
+                {% if cc and cc|add:"0" > 0 %}
+                  <div class="space-y-2">
+                    {% for c in post.comments.all|slice:":3" %}
+                      <div class="flex gap-2 text-sm">
+                        {% if c.author.profile.public_slug %}
+                          <a href="{% url 'users:public_profile' c.author.profile.public_slug %}"
+                             class="font-semibold hover:underline">
+                            {% if c.author.profile.display_name %}
+                              {{ c.author.profile.display_name }}
+                            {% elif c.author.profile.first_name or c.author.profile.last_name %}
+                              {{ c.author.profile.first_name }} {{ c.author.profile.last_name }}
+                            {% else %}
+                              {{ c.author.email }}
+                            {% endif %}
+                          </a>
+                        {% else %}
+                          <span class="font-semibold">
+                            {% if c.author.profile.display_name %}
+                              {{ c.author.profile.display_name }}
+                            {% elif c.author.profile.first_name or c.author.profile.last_name %}
+                              {{ c.author.profile.first_name }} {{ c.author.profile.last_name }}
+                            {% else %}
+                              {{ c.author.email }}
+                            {% endif %}
+                          </span>
+                        {% endif %}
+                        <span class="text-slate-700">{{ c.text }}</span>
+                      </div>
+                    {% endfor %}
+                    {% if post.comments.count > 3 %}
+                      <a href="{% url 'terminal:post_detail' post.id %}"
+                         class="text-xs text-slate-500 hover:underline">
+                        View all {{ post.comments.count }} comments
+                      </a>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              {% endwith %}
+
+              {% if request.user.is_authenticated %}
+                <form method="post"
+                      action="{% url 'terminal:comment' post.id %}"
+                      class="flex items-start gap-2">
+                  {% csrf_token %}
+                  <textarea name="text"
+                            rows="1"
+                            class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                            placeholder="Add a comment…"></textarea>
+                  <button type="submit"
+                          class="rounded-lg px-3 py-1 text-xs font-medium bg-slate-900 text-white hover:bg-slate-800">
+                    Post
+                  </button>
+                </form>
+              {% endif %}
+            </section>
+
+            {# =============== ACTION BAR =============== #}
+            <footer class="mt-4 flex flex-wrap items-center gap-2">
+              <a href="#comments-{{ post.id }}"
+                 class="rounded-lg px-3 py-1 text-sm border border-slate-300 hover:bg-slate-50">
+                Comment ({{ post.comments_count|default:post.comments.count }})
+              </a>
+
+              {% if request.user.is_authenticated %}
+                <button type="button"
+                        class="rounded-lg px-3 py-1 text-sm border js-like-btn
+                               {% if post.has_cheered %}is-liked bg-amber-50 border-amber-300 text-amber-700{% else %}border-slate-300 hover:bg-slate-50{% endif %}"
+                        data-post-id="{{ post.id }}">
+                  Like
+                </button>
+
+                <button type="button"
+                        class="rounded-lg px-3 py-1 text-sm border js-save-btn
+                               {% if post.has_packed %}is-saved bg-indigo-50 border-indigo-300 text-indigo-700{% else %}border-slate-300 hover:bg-slate-50{% endif %}"
+                        data-post-id="{{ post.id }}">
+                  Save
+                </button>
+              {% else %}
+                <span class="text-xs text-slate-400">
+                  Sign in to like or save posts.
+                </span>
+              {% endif %}
+
+              {% if request.user.is_authenticated %}
+                {% if request.user.id == post.user_id or request.user.is_staff %}
+                  <a href="{% url 'terminal:post_edit' post.id %}"
+                     class="rounded-lg px-3 py-1 text-sm border border-slate-300 hover:bg-slate-50">
+                    Edit
+                  </a>
+                  <form method="post" action="{% url 'terminal:post_delete' post.id %}" onsubmit="return confirm('Delete this post?');">
+                    {% csrf_token %}
+                    <button class="rounded-lg px-3 py-1 text-sm border border-red-300 text-red-600 hover:bg-red-50">
+                      Delete
+                    </button>
+                  </form>
+                {% endif %}
+              {% endif %}
+            </footer>
+          </article>
+        {% empty %}
+          <div class="text-center text-slate-500">No posts yet. Be the first to share something!</div>
+        {% endfor %}
+      </section>
+
+    </main>
+
+    {# =============== RIGHT COLUMN =============== #}
+    <aside class="lg:col-span-3 space-y-4">
+
+      {# Trending Posts #}
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="mb-3 flex items-center justify-between">
+          <div class="text-sm font-semibold text-slate-900">Trending</div>
+          <div class="text-xs text-slate-500">last 7 days</div>
+        </div>
+
+        {% if trending_posts %}
+          <div class="space-y-3">
+            {% for p in trending_posts %}
+              <a href="{% url 'terminal:post_detail' p.id %}"
+                class="group block rounded-xl border border-slate-200 p-2 hover:bg-slate-50">
+                <div class="flex gap-3">
+                  {% with m=p.media.all|first %}
+                    {% if m %}
+                      <img src="{{ m.image.url }}"
+                          alt=""
+                          loading="lazy"
+                          class="h-14 w-14 shrink-0 rounded-lg object-cover border border-slate-200 bg-slate-100">
+                    {% else %}
+                      <div class="h-14 w-14 shrink-0 rounded-lg border border-slate-200 bg-slate-100 flex items-center justify-center text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5 11 16l3.5-4.5L19 17H5l3.5-3.5z"/>
+                        </svg>
+                      </div>
+                    {% endif %}
+                  {% endwith %}
+
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-medium text-slate-900 line-clamp-2">
+                      {% if p.title %}
+                        {{ p.title }}
+                      {% elif p.content %}
+                        {{ p.content }}
+                      {% else %}
+                        (post)
+                      {% endif %}
+                    </div>
+
+                    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500">
+                      <span class="inline-flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        {{ p.cheers }} cheers
+                      </span>
+                      <span>•</span>
+                      <span>{{ p.created_at|timesince }} ago</span>
+                      {% if p.place %}
+                        <span>•</span>
+                        <span class="truncate max-w-[12rem]">{{ p.place.name }}</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-sm text-slate-500">Nothing trending yet.</div>
+        {% endif %}
+      </div>
+
+      {# Trending Places #}
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="mb-3 flex items-center justify-between">
+          <div class="text-sm font-semibold text-slate-900">Trending Places</div>
+          <div class="text-xs text-slate-500">last 14 days</div>
+        </div>
+
+        {% if trending_places %}
+          <div class="grid grid-cols-1 gap-2">
+            {% for pl in trending_places %}
+              <a href="{% url 'places:detail' pl.slug %}"
+                class="group rounded-xl border border-slate-200 px-3 py-2 hover:bg-slate-50">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-sm font-medium text-slate-900 truncate">{{ pl.name }}</div>
+                    <div class="text-xs text-slate-500">{{ pl.posts }} posts</div>
+                  </div>
+                  <div class="text-slate-400 group-hover:text-slate-600">›</div>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-sm text-slate-500">No places yet.</div>
+        {% endif %}
+      </div>
+
+      {# Suggested People #}
+      {% if request.user.is_authenticated %}
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div class="mb-3 flex items-center justify-between">
+            <div class="text-sm font-semibold text-slate-900">Suggested People</div>
+            <div class="text-xs text-slate-500">grow your crew</div>
+          </div>
+
+          {% if suggested_users %}
+            <div class="space-y-2">
+              {% for u in suggested_users %}
+                <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-3 py-2">
+                  <div class="flex items-center gap-3 min-w-0">
+                    {% if u.profile.profile_picture %}
+                      <img src="{{ u.profile.profile_picture.url }}"
+                          alt=""
+                          loading="lazy"
+                          class="h-10 w-10 rounded-full object-cover border border-slate-200">
+                    {% else %}
+                      <div class="h-10 w-10 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-semibold border border-slate-200">
+                        {% if u.first_name %}
+                          {{ u.first_name|slice:":1"|upper }}
+                        {% else %}
+                          {{ u.email|slice:":1"|upper }}
+                        {% endif %}
+                      </div>
+                    {% endif %}
+
+                    <div class="min-w-0">
+                      <div class="text-sm font-medium text-slate-900 truncate">
+                        {% if u.first_name %}
+                          {{ u.first_name }}
+                          {% if u.last_name %} {{ u.last_name|slice:":1"|upper }}.{% endif %}
+                        {% else %}
+                          {{ u.get_full_name|default:u.email }}
+                        {% endif %}
+                      </div>
+
+                      <div class="text-xs text-slate-500 truncate">
+                        {{ u.profile.hometown|default:"" }}
+                      </div>
+
+                      <div class="mt-1 flex flex-wrap gap-1 text-[11px] text-slate-500">
+                        {% if u.same_hometown %}
+                          <span class="rounded-full bg-slate-100 px-2 py-0.5">Same hometown</span>
+                        {% endif %}
+                        {% if u.shared_type %}
+                          <span class="rounded-full bg-slate-100 px-2 py-0.5">Similar travel style</span>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+
+                  {% if u.profile.public_slug %}
+                    <form method="post" action="{% url 'terminal:follow_toggle' u.profile.public_slug %}">
+                      {% csrf_token %}
+                      <button class="text-xs rounded-lg px-3 py-1 border border-slate-300 hover:bg-slate-50">
+                        Follow
+                      </button>
+                    </form>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="text-sm text-slate-500">No suggestions yet.</div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+    </aside>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Travel Crew follower/following counts
+  (function () {
+    const followersEl = document.getElementById('crew-followers');
+    const followingEl = document.getElementById('crew-following');
+    {% if request.user.is_authenticated and request.user.profile.public_slug %}
+      const meSlug = "{{ request.user.profile.public_slug|escapejs }}";
+      const url = `/social/api/p/${encodeURIComponent(meSlug)}/follow/status/`;
+      fetch(url, { credentials: 'same-origin' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !data.counts) return;
+          if (followersEl) followersEl.textContent = String(data.counts.followers ?? 0);
+          if (followingEl) followingEl.textContent = String(data.counts.following ?? 0);
+        })
+        .catch(() => {});
+    {% endif %}
+  })();
+
+  // Character counter (composer)
+  (function () {
+    const el = document.getElementById('composer-content');
+    const counter = document.getElementById('composer-count');
+    if (!el || !counter) return;
+    function update() { counter.textContent = String(el.value.length); }
+    el.addEventListener('input', update);
+    update();
+  })();
+
+  // Photo preview (multi) + remove all (composer)
+  (function () {
+    const input = document.getElementById('id_photos');
+    const wrap  = document.getElementById('photo-preview');
+    const grid  = document.getElementById('photo-preview-grid');
+    const removeBtn = document.getElementById('photo-remove-btn');
+
+    if (!input || !wrap || !grid) return;
+
+    function clearPhotos() {
+      try { input.value = ""; } catch (e) {}
+      grid.innerHTML = "";
+      wrap.classList.add('hidden');
+    }
+
+    input.addEventListener('change', () => {
+      const files = input.files ? Array.from(input.files) : [];
+      if (!files.length) return clearPhotos();
+
+      grid.innerHTML = "";
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const cell = document.createElement('div');
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.alt = "";
+          img.className = "rounded-xl object-cover w-full aspect-[4/3] border border-slate-200 bg-slate-50";
+          cell.appendChild(img);
+          grid.appendChild(cell);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      wrap.classList.remove('hidden');
+    });
+
+    if (removeBtn) removeBtn.addEventListener('click', clearPhotos);
+  })();
+
+  // Place Autocomplete (uses helper in base.html)
+  (function () {
+    try {
+      if (typeof attachPlaceAutocomplete === "function") {
+        attachPlaceAutocomplete({
+          inputId: "composer-place-search",
+          hiddenId: "composer-place-id"
+        });
+      }
+    } catch (e) {}
+  })();
+
+  // Prefill composer from server context (if present)
+  (function () {
+    const placeIdEl = document.getElementById("composer-place-id");
+    const placeSearchEl = document.getElementById("composer-place-search");
+    {% if prefill_place %}
+      if (placeIdEl) placeIdEl.value = "{{ prefill_place.id }}";
+      if (placeSearchEl) placeSearchEl.value = "{{ prefill_place.name|escapejs }}";
+    {% endif %}
+  })();
+
+  // ========== LIKE / SAVE AJAX TOGGLES ==========
+  (function () {
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+    const csrftoken = getCookie('csrftoken');
+
+    document.querySelectorAll('.js-like-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const postId = btn.dataset.postId;
+        if (!postId) return;
+
+        fetch(`/terminal/p/${postId}/like/ajax/`, {
+          method: 'POST',
+          headers: { 'X-CSRFToken': csrftoken, 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data) return;
+          const liked = data.status === 'liked';
+
+          btn.classList.remove('border-slate-300', 'hover:bg-slate-50', 'bg-amber-50', 'border-amber-300', 'text-amber-700');
+          if (liked) btn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-700');
+          else btn.classList.add('border-slate-300', 'hover:bg-slate-50');
+        })
+        .catch(() => {});
+      });
+    });
+
+    document.querySelectorAll('.js-save-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const postId = btn.dataset.postId;
+        if (!postId) return;
+
+        fetch(`/terminal/p/${postId}/save/ajax/`, {
+          method: 'POST',
+          headers: { 'X-CSRFToken': csrftoken, 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data) return;
+          const saved = data.status === 'saved';
+
+          btn.classList.remove('border-slate-300', 'hover:bg-slate-50', 'bg-indigo-50', 'border-indigo-300', 'text-indigo-700');
+          if (saved) btn.classList.add('bg-indigo-50', 'border-indigo-300', 'text-indigo-700');
+          else btn.classList.add('border-slate-300', 'hover:bg-slate-50');
+        })
+        .catch(() => {});
+      });
+    });
+  })();
+
+  // ======== Carousel (feed) ========
+  (function () {
+    const carousels = document.querySelectorAll('[data-carousel]');
+    if (!carousels.length) return;
+
+    function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
+
+    carousels.forEach(carousel => {
+      const track = carousel.querySelector('[data-carousel-track]');
+      const prevBtn = carousel.querySelector('[data-carousel-prev]');
+      const nextBtn = carousel.querySelector('[data-carousel-next]');
+      const dotsWrap = carousel.querySelector('[data-carousel-dots]');
+      const counter = carousel.querySelector('[data-carousel-counter]');
+      const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('[data-carousel-dot]')) : [];
+
+      if (!track) return;
+
+      const slides = Array.from(track.children);
+      const total = slides.length;
+      let index = 0;
+
+      function update() {
+        const width = carousel.clientWidth;
+        track.style.transform = `translateX(${-index * width}px)`;
+
+        if (counter) counter.textContent = `${index + 1} / ${total}`;
+
+        dots.forEach((d, i) => {
+          if (i === index) {
+            d.classList.add('bg-white');
+            d.classList.remove('bg-white/70');
+          } else {
+            d.classList.remove('bg-white');
+            d.classList.add('bg-white/70');
+          }
+        });
+      }
+
+      function goTo(i) { index = clamp(i, 0, total - 1); update(); }
+      function next() { goTo(index + 1); }
+      function prev() { goTo(index - 1); }
+
+      if (nextBtn) nextBtn.addEventListener('click', next);
+      if (prevBtn) prevBtn.addEventListener('click', prev);
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          const i = parseInt(dot.dataset.index || "0", 10);
+          goTo(i);
+        });
+      });
+
+      // Swipe support
+      let startX = null;
+      let dx = 0;
+
+      carousel.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        startX = e.touches[0].clientX;
+        dx = 0;
+      }, { passive: true });
+
+      carousel.addEventListener('touchmove', (e) => {
+        if (startX === null || !e.touches || !e.touches.length) return;
+        dx = e.touches[0].clientX - startX;
+      }, { passive: true });
+
+      carousel.addEventListener('touchend', () => {
+        if (startX === null) return;
+        if (dx < -40) next();
+        if (dx > 40) prev();
+        startX = null;
+        dx = 0;
+      });
+
+      window.addEventListener('resize', update);
+      update();
+    });
+  })();
+</script>
+{% endblock %}

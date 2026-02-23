@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto py-10 px-4">
+
+  <!-- Profile Header -->
+  <div class="text-center mb-10">
+    {% if profile.cover_image %}
+      <img src="{{ profile.cover_image.url }}" class="w-full h-64 object-cover rounded-lg mb-4" alt="Cover Image">
+    {% else %}
+      <div class="w-full h-64 bg-gray-200 rounded-lg mb-4 flex items-center justify-center text-gray-500">
+        No Cover Image
+      </div>
+    {% endif %}
+
+    <img src="{{ profile.profile_image.url|default:'/static/images/default-avatar.png' }}"
+         class="h-24 w-24 rounded-full mx-auto mb-2 border"
+         alt="Profile Image">
+
+    <h1 class="text-2xl font-bold">{{ profile.display_name }}</h1>
+    <p class="text-gray-600">{{ profile.tagline }}</p>
+  </div>
+
+  <!-- Dynamic Layout Blocks -->
+  {% if layout_blocks %}
+    {% for block in layout_blocks %}
+      {% if block.visible %}
+        {% include "trailblazers/blocks/"|add:block.type|add:".html" with block=block profile=profile %}
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    <p class="text-center text-gray-500">This creator hasn’t set up their profile yet.</p>
+  {% endif %}
+
+</div>
+{% endblock %}

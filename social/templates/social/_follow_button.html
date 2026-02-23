@@ -1,0 +1,20 @@
+{# templates/social/_follow_button.html #}
+{% load static %}
+{% if request.user.is_authenticated and profile.user != request.user %}
+  <form method="post"
+        action="{% url 'social:follow_by_slug' slug=profile.public_slug %}"
+        style="display:inline">
+    {% csrf_token %}
+    {% if is_following %}
+      <button type="submit"
+              formaction="{% url 'social:unfollow_by_slug' slug=profile.public_slug %}"
+              class="btn btn-sm">
+        Unfollow
+      </button>
+    {% else %}
+      <button type="submit" class="btn btn-sm btn-primary">
+        Follow
+      </button>
+    {% endif %}
+  </form>
+{% endif %}

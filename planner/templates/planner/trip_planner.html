@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Plan: {{ trip.title }}{% endblock %}
+
+{% block content %}
+  <style>
+    footer { display: none !important; }
+    main { min-height: 100vh; padding: 0; }
+    html, body { height: 100%; }
+  </style>
+
+  <div
+    id="planner-root"
+    data-trip-id="{{ trip.id }}"
+    data-start-date="{{ trip.start_date|date:'Y-m-d' }}"
+    data-end-date="{{ trip.end_date|date:'Y-m-d' }}"
+    data-trip-title="{{ trip.title }}"
+    data-city="{{ trip.destination }}"
+    data-cover-photo="{{ cover_url }}"
+    style="width:100%; height:100vh;"
+  ></div>
+
+  <!-- Same single bundle serves both apps -->
+  <link rel="stylesheet" href="{% static 'users/public_profile_editor/main.css' %}">
+  <script type="module" src="{% static 'users/public_profile_editor/main.js' %}"></script>
+{% endblock %}

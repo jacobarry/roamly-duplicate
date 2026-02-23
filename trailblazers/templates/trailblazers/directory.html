@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Meet the Trailblazers | Roamly{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-10">
+  <h1 class="text-3xl font-bold mb-6 text-[var(--burnt-orange)]">Meet the Trailblazers</h1>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for profile in trailblazers %}
+      <a href="{% url 'trailblazer_profile' profile.public_slug %}" class="bg-white rounded-xl shadow p-4 hover:shadow-md transition">
+        <img src="{{ profile.profile_image.url|default:'/static/images/default-avatar.png' }}" class="w-20 h-20 rounded-full mb-4">
+        <h2 class="text-xl font-semibold">{{ profile.display_name }}</h2>
+        <p class="text-sm text-gray-600">{{ profile.tagline }}</p>
+      </a>
+    {% empty %}
+      <p>No Trailblazers found.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

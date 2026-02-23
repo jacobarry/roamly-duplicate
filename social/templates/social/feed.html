@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Feed</h1>
+{% for a in page.object_list %}
+  <div class="card" style="margin-bottom:12px;padding:12px;">
+    <div><strong>{{ a.actor }}</strong> {{ a.verb }}{% if a.target %} {{ a.target }}{% endif %}</div>
+    <div class="muted" style="font-size:12px;">{{ a.created_at }}</div>
+  </div>
+{% empty %}
+  <p>No activity yet.</p>
+{% endfor %}
+{% if page.has_other_pages %}
+  <nav>
+    {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Prev</a>{% endif %}
+    <span>Page {{ page.number }} / {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}
+  </nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,407 @@
+{# templates/reviews/submit_full_review.html #}
+{% extends "base.html" %}
+{% load static widget_tweaks %}
+
+{% block title %}Submit Full-Trip Review | Roamly{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-12">
+  <h2 class="text-3xl font-bold text-[var(--charcoal-gray)] mb-6">Submit a Full-Trip Review</h2>
+
+  <form method="post" enctype="multipart/form-data" class="space-y-8">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    {# --- Trip Details Section --- #}
+    <div class="bg-white shadow rounded-lg p-6 space-y-6">
+      <h3 class="text-xl font-semibold text-[var(--charcoal-gray)]">Trip Details</h3>
+
+      {# Title #}
+      <div>
+        <label for="{{ form.title.id_for_label }}" class="block text-sm font-medium text-gray-700">Title <span class="text-red-500">*</span></label>
+        {{ form.title|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.title.errors }}
+      </div>
+
+      {# Destination #}
+      <div>
+        <label for="{{ form.destination.id_for_label }}" class="block text-sm font-medium text-gray-700">Destination <span class="text-red-500">*</span></label>
+        {{ form.destination|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.destination.errors }}
+      </div>
+
+      {# Start Date #}
+      <div>
+        <label for="{{ form.start_date.id_for_label }}" class="block text-sm font-medium text-gray-700">Start Date <span class="text-red-500">*</span></label>
+        {{ form.start_date|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.start_date.errors }}
+      </div>
+
+      {# End Date #}
+      <div>
+        <label for="{{ form.end_date.id_for_label }}" class="block text-sm font-medium text-gray-700">End Date <span class="text-red-500">*</span></label>
+        {{ form.end_date|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.end_date.errors }}
+      </div>
+
+      {# Time of Year #}
+      <div>
+        <label for="{{ form.time_of_year.id_for_label }}" class="block text-sm font-medium text-gray-700">Time of Year <span class="text-red-500">*</span></label>
+        {{ form.time_of_year|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.time_of_year.errors }}
+      </div>
+
+      {# Flights #}
+      <div>
+        <label for="{{ form.flights.id_for_label }}" class="block text-sm font-medium text-gray-700">Flights (optional)</label>
+        {{ form.flights|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.flights.errors }}
+      </div>
+
+      {# Hotels #}
+      <div>
+        <label for="{{ form.hotels.id_for_label }}" class="block text-sm font-medium text-gray-700">Hotels (optional)</label>
+        {{ form.hotels|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.hotels.errors }}
+      </div>
+
+      {# Restaurants #}
+      <div>
+        <label for="{{ form.restaurants.id_for_label }}" class="block text-sm font-medium text-gray-700">Restaurants (optional)</label>
+        {{ form.restaurants|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.restaurants.errors }}
+      </div>
+
+      {# Tours #}
+      <div>
+        <label for="{{ form.tours.id_for_label }}" class="block text-sm font-medium text-gray-700">Tours (optional)</label>
+        {{ form.tours|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.tours.errors }}
+      </div>
+
+      {# Budget Level #}
+      <div>
+        <label for="{{ form.budget_level.id_for_label }}" class="block text-sm font-medium text-gray-700">Budget Level <span class="text-red-500">*</span></label>
+        {{ form.budget_level|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.budget_level.errors }}
+      </div>
+
+      {# Travel Style #}
+      <div>
+        <label for="{{ form.travel_style.id_for_label }}" class="block text-sm font-medium text-gray-700">Travel Style <span class="text-red-500">*</span></label>
+        {{ form.travel_style|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.travel_style.errors }}
+      </div>
+
+      {# Overall Rating #}
+      <div>
+        <label for="{{ form.overall_rating.id_for_label }}" class="block text-sm font-medium text-gray-700">Overall Rating <span class="text-red-500">*</span></label>
+        {{ form.overall_rating|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.overall_rating.errors }}
+      </div>
+
+      {# Highlights #}
+      <div>
+        <label for="{{ form.highlights.id_for_label }}" class="block text-sm font-medium text-gray-700">Highlights <span class="text-red-500">*</span></label>
+        {{ form.highlights|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.highlights.errors }}
+      </div>
+
+      {# Pain Points #}
+      <div>
+        <label for="{{ form.pain_points.id_for_label }}" class="block text-sm font-medium text-gray-700">Pain Points (optional)</label>
+        {{ form.pain_points|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.pain_points.errors }}
+      </div>
+
+      {# Tips #}
+      <div>
+        <label for="{{ form.tips.id_for_label }}" class="block text-sm font-medium text-gray-700">Tips (optional)</label>
+        {{ form.tips|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.tips.errors }}
+      </div>
+
+      {# Changes #}
+      <div>
+        <label for="{{ form.changes.id_for_label }}" class="block text-sm font-medium text-gray-700">What Would You Change? (optional)</label>
+        {{ form.changes|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.changes.errors }}
+      </div>
+
+      {# Favorite Part #}
+      <div>
+        <label for="{{ form.favorite_part.id_for_label }}" class="block text-sm font-medium text-gray-700">Favorite Part (optional)</label>
+        {{ form.favorite_part|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+        {{ form.favorite_part.errors }}
+      </div>
+
+      {# Photos #}
+      <div>
+        <label for="{{ form.photos.id_for_label }}" class="block text-sm font-medium text-gray-700">Upload Photos (optional)</label>
+        {{ form.photos|add_class:"w-full text-gray-600" }}
+        {{ form.photos.errors }}
+      </div>
+    </div>
+
+    {# --- Quick Reviews Inline Formset --- #}
+    <div class="bg-white shadow rounded-lg p-6 space-y-4">
+      <h3 class="text-xl font-semibold text-[var(--charcoal-gray)]">Quick Reviews for Each Category</h3>
+
+      {# Management form (required) #}
+      {{ formset.management_form }}
+
+      {% for subform in formset %}
+        <div class="border rounded-lg p-4 space-y-4">
+          {{ subform.non_field_errors }}
+
+          {# Hidden fields: full_trip and category #}
+          {{ subform.full_trip }}
+          {{ subform.category }}
+
+          {# Category name header – use the initial.category if present #}
+          <h4 class="text-md font-medium text-gray-800 mb-2">
+           <h4 class="text-md font-medium text-gray-800 mb-2">
+          {% if subform.initial.category %}
+            {% for choice in subform.fields.category.choices %}
+              {% if choice.0 == subform.initial.category %}
+                {{ choice.1 }}
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            Category
+          {% endif %}
+        </h4>
+
+
+          {# Place Name #}
+          <div>
+            <label for="{{ subform.place_name.id_for_label }}" class="block text-sm font-medium text-gray-700">
+              Place Name <span class="text-red-500">*</span>
+            </label>
+            {{ subform.place_name|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+            {{ subform.place_name.errors }}
+          </div>
+
+          {# City, State, Country #}
+          <div>
+            <label for="{{ subform.city_state_country.id_for_label }}" class="block text-sm font-medium text-gray-700">
+              City, State/Province, Country <span class="text-red-500">*</span>
+            </label>
+            {{ subform.city_state_country|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+            {{ subform.city_state_country.errors }}
+          </div>
+
+          {# Visit Date #}
+          <div>
+            <label for="{{ subform.visit_date.id_for_label }}" class="block text-sm font-medium text-gray-700">
+              Date of Visit
+            </label>
+            {{ subform.visit_date|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+            {{ subform.visit_date.errors }}
+          </div>
+
+          {# Price Range #}
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Price Range</label>
+            <div class="grid grid-cols-3 gap-2 mt-1">
+              <label class="flex items-center">
+                <input type="radio" name="{{ subform.prefix }}-price_range" value="$" class="mr-2"
+                       {% if subform.price_range.value == '$' %}checked{% endif %} />
+                <span>$</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="{{ subform.prefix }}-price_range" value="$$" class="mr-2"
+                       {% if subform.price_range.value == '$$' %}checked{% endif %} />
+                <span>$$</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="{{ subform.prefix }}-price_range" value="$$$" class="mr-2"
+                       {% if subform.price_range.value == '$$$' %}checked{% endif %} />
+                <span>$$$</span>
+              </label>
+            </div>
+            {{ subform.price_range.errors }}
+          </div>
+
+          {# Recommend #}
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Would You Recommend?</label>
+            <div class="flex space-x-4 mt-1">
+              <label class="flex items-center">
+                <input type="radio" name="{{ subform.prefix }}-recommend" value="True" class="mr-2"
+                       {% if subform.recommend.value == 'True' %}checked{% endif %} />
+                <span>Yes</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="{{ subform.prefix }}-recommend" value="False" class="mr-2"
+                       {% if subform.recommend.value == 'False' %}checked{% endif %} />
+                <span>No</span>
+              </label>
+            </div>
+            {{ subform.recommend.errors }}
+          </div>
+
+          {# Pros (optional) #}
+          <div>
+            <label for="{{ subform.pros.id_for_label }}" class="block text-sm font-medium text-gray-700">
+              Pros (optional)
+            </label>
+            {{ subform.pros|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+            {{ subform.pros.errors }}
+          </div>
+
+          {# Cons (optional) #}
+          <div>
+            <label for="{{ subform.cons.id_for_label }}" class="block text-sm font-medium text-gray-700">
+              Cons (optional)
+            </label>
+            {{ subform.cons|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+            {{ subform.cons.errors }}
+          </div>
+
+          {# Post Anonymously #}
+          <div class="flex items-center space-x-2">
+            <input type="checkbox" name="{{ subform.prefix }}-post_anonymously"
+                   id="{{ subform.post_anonymously.id_for_label }}"
+                   {% if subform.post_anonymously.value %}checked{% endif %} />
+            <label for="{{ subform.post_anonymously.id_for_label }}" class="text-sm text-gray-700">Post Anonymously</label>
+            {{ subform.post_anonymously.errors }}
+          </div>
+
+          {# Dynamic Category Questions Placeholder #}
+          <div id="questions-{{ forloop.counter0 }}" class="space-y-4"></div>
+
+          {# Trip Worthiness (hidden) #}
+          {{ subform.trip_worthiness }}
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+              How Worthwhile Was This Place? <span class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-5 gap-2 mt-1">
+              {% for value, label in subform.trip_worthiness.field.choices %}
+                <button
+                  type="button"
+                  class="sub-trip-worth-card border border-gray-300 p-2 rounded-lg text-center"
+                  data-score="{{ value }}"
+                  data-prefix="{{ subform.prefix }}"
+                >
+                  {{ label }}
+                </button>
+              {% endfor %}
+            </div>
+            {{ subform.trip_worthiness.errors }}
+          </div>
+
+          {# Content #}
+          <div>
+            <label for="{{ subform.content.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+              Describe Your Experience… <span class="text-red-500">*</span>
+            </label>
+            {{ subform.content|add_class:"w-full p-2 border border-gray-300 rounded-md" }}
+            {{ subform.content.errors }}
+          </div>
+
+          {# Photo (optional) #}
+          <div>
+            <label for="{{ subform.photo.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+              Upload Photo (optional)
+            </label>
+            {{ subform.photo|add_class:"w-full text-gray-600" }}
+            {{ subform.photo.errors }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {# --- Submit Button --- #}
+    <div class="pt-6 text-right">
+      <button
+        type="submit"
+        class="px-6 py-3 bg-[var(--soft-teal)] text-white font-semibold rounded-lg hover:bg-[var(--soft-teal)/90] transition"
+      >
+        Submit Full-Trip Review
+      </button>
+    </div>
+  </form>
+</div>
+
+{# --- JavaScript for the inline “quick review” subforms --- #}
+<script>
+  // Helper: select an element
+  const $qs = s => document.querySelector(s);
+
+  // 1) For each subform, wire up the “trip-worth-card” buttons
+  document.querySelectorAll(".sub-trip-worth-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const prefix = card.dataset.prefix; // e.g. "reviews-0"
+      // remove old highlight
+      document.querySelectorAll(`[data-prefix="${prefix}"].sub-trip-worth-card`).forEach(c => {
+        c.classList.remove("border-[var(--soft-teal)]", "bg-[var(--soft-teal)/20]");
+      });
+      // highlight clicked
+      card.classList.add("border-[var(--soft-teal)]", "bg-[var(--soft-teal)/20]");
+      // set the hidden input
+      $qs(`#id_${prefix}-trip_worthiness`).value = card.dataset.score;
+    });
+  });
+
+  // 2) For each subform, load dynamic CategoryQuestion fields on page load (if category is pre-filled)
+  document.querySelectorAll("input[id$='-category']").forEach(input => {
+    const prefix = input.id.replace("id_", "").replace("-category", "");
+    const catId = input.value;
+    if (catId) {
+      fetch(`/reviews/category-questions/${catId}/`)
+        .then(res => res.json())
+        .then(data => {
+          const container = document.getElementById(`questions-${prefix.split('-')[1]}`);
+          container.innerHTML = "";
+          data.forEach(q => {
+            const div = document.createElement("div");
+            div.innerHTML = `
+              <label class="block text-sm font-medium text-gray-700 mb-1">${q.question_text}</label>
+              <input
+                type="text"
+                name="${prefix}-question_${q.id}"
+                class="w-full p-2 border border-gray-300 rounded-md"
+                placeholder="${q.placeholder || ''}"
+              />
+            `;
+            container.appendChild(div);
+          });
+        });
+    }
+  });
+
+  // 3) Whenever a category hidden-input changes, reload questions
+  document.querySelectorAll("input[id$='-category']").forEach(input => {
+    input.addEventListener("change", e => {
+      const catId = e.target.value;
+      const prefix = e.target.id.replace("id_", "").replace("-category", "");
+      const container = document.getElementById(`questions-${prefix.split('-')[1]}`);
+      container.innerHTML = "";
+      if (!catId) return;
+      fetch(`/reviews/category-questions/${catId}/`)
+        .then(res => res.json())
+        .then(data => {
+          data.forEach(q => {
+            const div = document.createElement("div");
+            div.innerHTML = `
+              <label class="block text-sm font-medium text-gray-700 mb-1">${q.question_text}</label>
+              <input
+                type="text"
+                name="${prefix}-question_${q.id}"
+                class="w-full p-2 border border-gray-300 rounded-md"
+                placeholder="${q.placeholder || ''}"
+              />
+            `;
+            container.appendChild(div);
+          });
+        });
+    });
+  });
+</script>
+
+{# Leaflet (if you want to show a mini-map per subform) – otherwise remove #}
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+{% endblock %}

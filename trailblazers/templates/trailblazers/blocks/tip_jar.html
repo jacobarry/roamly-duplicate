@@ -1,0 +1,21 @@
+{% with props=block.props %}
+  <div class="mb-8 text-center">
+    <h2 class="text-xl font-semibold mb-2">
+      {{ props.title|default_if_none:"Support My Work" }}
+    </h2>
+
+    {% if props.message %}
+      <p class="text-gray-600 mb-4 max-w-md mx-auto">
+        {{ props.message }}
+      </p>
+    {% endif %}
+
+    {% if props.link %}
+      <a href="{{ props.link }}" target="_blank" class="inline-block px-5 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition">
+        💸 Leave a Tip
+      </a>
+    {% else %}
+      <p class="text-sm text-gray-400">No tip link provided.</p>
+    {% endif %}
+  </div>
+{% endwith %}

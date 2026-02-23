@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Public Profile | Roamly{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-12">
+  <h1 class="text-2xl font-bold mb-6">Edit Your Public Profile</h1>
+  <form method="post" enctype="multipart/form-data" class="space-y-6">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div>
+      {{ form.first_name.label_tag }} 
+      {{ form.first_name }}
+      {{ form.first_name.errors }}
+    </div>
+    <div>
+      {{ form.last_name.label_tag }} 
+      {{ form.last_name }}
+      {{ form.last_name.errors }}
+    </div>
+    <div>
+      {{ form.bio.label_tag }} 
+      {{ form.bio }}
+      {{ form.bio.errors }}
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        {{ form.hometown.label_tag }} 
+        {{ form.hometown }}
+        {{ form.hometown.errors }}
+      </div>
+      <div>
+        {{ form.favorite_location.label_tag }} 
+        {{ form.favorite_location }}
+        {{ form.favorite_location.errors }}
+      </div>
+      <div>
+        {{ form.bucket_list_trip.label_tag }} 
+        {{ form.bucket_list_trip }}
+        {{ form.bucket_list_trip.errors }}
+      </div>
+    </div>
+
+    <div>
+      {{ form.travel_types.label_tag }}
+      {{ form.travel_types }}
+      {{ form.travel_types.errors }}
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        {{ form.profile_picture.label_tag }} 
+        {{ form.profile_picture }}
+        {{ form.profile_picture.errors }}
+      </div>
+      <div>
+        {{ form.cover_photo.label_tag }} 
+        {{ form.cover_photo }}
+        {{ form.cover_photo.errors }}
+      </div>
+    </div>
+
+    <button type="submit" class="bg-[var(--soft-teal)] text-white px-6 py-2 rounded">
+      Save & Publish
+    </button>
+  </form>
+</div>
+{% endblock %}

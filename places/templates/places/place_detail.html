@@ -1,0 +1,821 @@
+{# places/place_detail.html #}
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ place.name }} – Places · Roamly{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+  {# ===================== HEADER ===================== #}
+  <header class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+
+      {# -------- LEFT: PLACE INFO -------- #}
+      <div class="min-w-0 flex-1">
+
+        {# Name + badge #}
+        <div class="flex items-center gap-2 min-w-0">
+          <h1 class="text-2xl font-semibold text-slate-900 truncate">{{ place.name }}</h1>
+
+          {# Verified / Claimed badge #}
+          {% if business and business.tier != "free" %}
+            <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold
+                        {% if business.is_verified %}border-emerald-200 bg-emerald-50 text-emerald-700{% else %}border-slate-200 bg-slate-50 text-slate-700{% endif %}">
+              {% if business.is_verified %}✔ Verified{% else %}Claimed{% endif %}
+            </span>
+          {% endif %}
+        </div>
+
+        {% if place.display_name %}
+          <p class="mt-1 text-sm text-slate-600">
+            {{ place.display_name }}
+          </p>
+        {% endif %}
+
+        <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+          {% if place.city %}<span>{{ place.city }}</span>{% endif %}
+          {% if place.state %}
+            {% if place.city %}<span>•</span>{% endif %}
+            <span>{{ place.state }}</span>
+          {% endif %}
+          {% if place.country %}
+            {% if place.city or place.state %}<span>•</span>{% endif %}
+            <span>{{ place.country }}</span>
+          {% endif %}
+        </div>
+
+        {# ===================================================================== #}
+        {# BUSINESS OVERLAY (tiered: claimed/basic vs verified/pro)              #}
+        {# ===================================================================== #}
+        {% if business and business.tier != "free" %}
+
+          {% if business.is_verified %}
+            {# ===================== VERIFIED: PROFESSIONAL BLOCK ===================== #}
+            <section class="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+              {# Hero image banner #}
+              {% if business.hero_image %}
+                <div class="relative h-48 sm:h-56 w-full bg-slate-100">
+                  <img src="{{ business.hero_image.url }}"
+                       alt=""
+                       class="absolute inset-0 h-full w-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent"></div>
+
+                  <div class="absolute left-4 bottom-4 right-4 flex items-end justify-between gap-3">
+                    <div class="flex items-end gap-3 min-w-0">
+                      {% if business.logo_image %}
+                        <img src="{{ business.logo_image.url }}"
+                             alt=""
+                             class="h-14 w-14 rounded-2xl object-cover border border-white/70 bg-white shadow shrink-0">
+                      {% endif %}
+
+                      <div class="min-w-0">
+                        <div class="text-white text-lg font-semibold leading-6 drop-shadow truncate">
+                          {{ business.display_title|default:place.name }}
+                        </div>
+                        {% if business.short_description %}
+                          <div class="mt-1 text-white/90 text-sm line-clamp-2 drop-shadow">
+                            {{ business.short_description }}
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+
+                    {% if business.cta_url and business.cta_text %}
+                      <a href="{{ business.cta_url }}"
+                         target="_blank" rel="noopener"
+                         class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-white/95 px-3 py-2 text-xs font-semibold text-slate-900 shadow hover:bg-white">
+                        {{ business.cta_text }}
+                        <span class="opacity-70">↗</span>
+                      </a>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endif %}
+
+              {# Body #}
+              <div class="p-5">
+
+                {# If no hero image, show a clean header row #}
+                {% if not business.hero_image %}
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                      <div class="text-base font-semibold text-slate-900">
+                        {{ business.display_title|default:place.name }}
+                      </div>
+                      {% if business.short_description %}
+                        <div class="mt-1 text-sm text-slate-600">{{ business.short_description }}</div>
+                      {% endif %}
+                    </div>
+
+                    {% if business.logo_image %}
+                      <img src="{{ business.logo_image.url }}"
+                           alt=""
+                           class="h-12 w-12 rounded-xl object-cover border border-slate-200 bg-white">
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+                {# Long description #}
+                {% if business.long_description %}
+                  <div class="{% if business.hero_image %}mt-4{% else %}mt-3{% endif %} text-sm text-slate-700 whitespace-pre-line">
+                    {{ business.long_description }}
+                  </div>
+                {% endif %}
+
+                {# Contact row #}
+                <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-600">
+                  {% if business.website_url %}
+                    <a class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 hover:bg-slate-100"
+                       href="{{ business.website_url }}" target="_blank" rel="noopener">
+                      Website <span class="opacity-70">↗</span>
+                    </a>
+                  {% endif %}
+                  {% if business.booking_url %}
+                    <a class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 hover:bg-slate-100"
+                       href="{{ business.booking_url }}" target="_blank" rel="noopener">
+                      Book <span class="opacity-70">↗</span>
+                    </a>
+                  {% endif %}
+                  {% if business.phone %}
+                    <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-2.5 py-1">
+                      {{ business.phone }}
+                    </span>
+                  {% endif %}
+                  {% if business.email %}
+                    <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-2.5 py-1">
+                      {{ business.email }}
+                    </span>
+                  {% endif %}
+                </div>
+
+                {# CTA fallback (if no hero) #}
+                {% if not business.hero_image and business.cta_url and business.cta_text %}
+                  <div class="mt-4">
+                    <a href="{{ business.cta_url }}" target="_blank" rel="noopener"
+                       class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+                      {{ business.cta_text }}
+                      <span class="opacity-70">↗</span>
+                    </a>
+                  </div>
+                {% endif %}
+              </div>
+            </section>
+
+            {# ===================== VERIFIED: FEATURED PHOTOS + INSIGHTS ===================== #}
+            {% if featured_media %}
+              <section class="mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-3">
+                  <h2 class="text-base font-semibold text-slate-900">Traveler photos</h2>
+                  <div class="text-xs text-slate-500">recent</div>
+                </div>
+
+                <div class="mt-3 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
+                  {% for m in featured_media %}
+                    <a href="{% url 'terminal:post_detail' m.feed_item_id %}"
+                       class="group block overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                      <img src="{{ m.image.url }}"
+                           alt="{{ m.alt_text }}"
+                           loading="lazy"
+                           class="h-20 w-full object-cover group-hover:scale-[1.02] transition-transform" />
+                    </a>
+                  {% endfor %}
+                </div>
+              </section>
+            {% endif %}
+
+            {% if insights %}
+              <section class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <div class="text-[11px] uppercase tracking-wide text-slate-500">Likes</div>
+                  <div class="mt-1 text-2xl font-semibold text-slate-900">{{ insights.total_likes|default:0 }}</div>
+                  <div class="mt-1 text-xs text-slate-500">All-time</div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <div class="text-[11px] uppercase tracking-wide text-slate-500">Saves</div>
+                  <div class="mt-1 text-2xl font-semibold text-slate-900">{{ insights.total_saves|default:0 }}</div>
+                  <div class="mt-1 text-xs text-slate-500">All-time</div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <div class="text-[11px] uppercase tracking-wide text-slate-500">Reviews</div>
+                  <div class="mt-1 text-2xl font-semibold text-slate-900">{{ insights.total_reviews|default:0 }}</div>
+                  <div class="mt-1 text-xs text-slate-500">
+                    Avg: {% if insights.avg_rating %}{{ insights.avg_rating|floatformat:1 }}{% else %}—{% endif %}
+                  </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <div class="text-[11px] uppercase tracking-wide text-slate-500">Last 30 days</div>
+                  <div class="mt-1 text-sm text-slate-700 space-y-1">
+                    <div class="flex items-center justify-between">
+                      <span>Posts</span><span class="font-semibold text-slate-900">{{ insights_30d.posts_30d|default:0 }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Likes</span><span class="font-semibold text-slate-900">{{ insights_30d.likes_30d|default:0 }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Saves</span><span class="font-semibold text-slate-900">{{ insights_30d.saves_30d|default:0 }}</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            {% endif %}
+
+          {% else %}
+            {# ===================== CLAIMED ONLY: SIMPLE BLOCK ===================== #}
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div class="flex items-start justify-between gap-4">
+                <div class="min-w-0">
+                  {% if business.display_title %}
+                    <div class="text-sm font-semibold text-slate-900">{{ business.display_title }}</div>
+                  {% endif %}
+                  {% if business.short_description %}
+                    <div class="mt-1 text-sm text-slate-600">{{ business.short_description }}</div>
+                  {% endif %}
+
+                  <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-600">
+                    {% if business.website_url %}
+                      <a class="underline hover:text-slate-800" href="{{ business.website_url }}" target="_blank" rel="noopener">Website</a>
+                    {% endif %}
+                    {% if business.phone %}
+                      <span class="text-slate-300">•</span><span>{{ business.phone }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+
+                {% if business.logo_image %}
+                  <img src="{{ business.logo_image.url }}" alt=""
+                       class="h-12 w-12 rounded-xl object-cover border border-slate-200 bg-white">
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+
+        {% endif %}
+
+        {# -------- CTAs -------- #}
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <a href="{% url 'terminal:compose' %}?place={{ place.slug }}"
+             class="inline-flex items-center gap-2 rounded-lg bg-[var(--sea-teal)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90">
+            Share your experience
+          </a>
+
+          {% if request.user.is_authenticated %}
+            {% if is_manager %}
+              <a href="{% url 'places:business_dashboard' place.slug %}"
+                 class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                ✅ You manage this place <span class="text-slate-400">→</span>
+              </a>
+            {% elif active_claim %}
+              <span class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">
+                Claim status: {{ active_claim.get_status_display }}
+              </span>
+            {% else %}
+              <a href="{% url 'places:claim' place.slug %}"
+                 class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                Claim this place
+              </a>
+            {% endif %}
+          {% else %}
+            <a href="{% url 'users:login' %}?next={% url 'places:claim' place.slug %}"
+               class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+              Sign in to claim
+            </a>
+          {% endif %}
+
+          {% if place.lat and place.lon %}
+            <a href="https://www.google.com/maps/search/?api=1&query={{ place.lat }},{{ place.lon }}"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
+              Open in Google Maps
+              <span class="text-slate-400">↗</span>
+            </a>
+          {% endif %}
+        </div>
+
+        {# -------- SIMPLE STATS -------- #}
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <div class="text-[11px] uppercase tracking-wide text-slate-500">Experiences shared</div>
+            <div class="mt-1 text-2xl font-semibold text-slate-900">
+              {{ stats.total_posts|default:0 }}
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <div class="text-[11px] uppercase tracking-wide text-slate-500">Average rating</div>
+
+            {% if stats.avg_rating %}
+              <div class="mt-1 flex items-center gap-2">
+                <div class="flex items-center gap-0.5 text-lg leading-none">
+                  {% for _ in "12345"|make_list %}
+                    {% if forloop.counter <= stats.avg_rating|floatformat:0 %}
+                      <span class="text-amber-500">★</span>
+                    {% else %}
+                      <span class="text-slate-300">★</span>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+                <div class="text-sm font-semibold text-slate-900">
+                  {{ stats.avg_rating|floatformat:1 }}
+                </div>
+              </div>
+            {% else %}
+              <div class="mt-1 text-sm text-slate-500">No ratings yet</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {# -------- RIGHT: MAP (Hybrid) -------- #}
+      <div class="w-full lg:w-[22rem]">
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50">
+          <div class="relative h-56 w-full">
+
+            <iframe
+              id="gmaps-iframe"
+              class="absolute inset-0 h-full w-full"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              data-name="{{ place.name|escapejs }}"
+              data-lat="{{ place.lat }}"
+              data-lon="{{ place.lon }}"
+              title="Google Map"
+              allowfullscreen>
+            </iframe>
+
+            <div id="place-map-fallback"
+                 class="absolute inset-0 h-full w-full hidden"
+                 data-name="{{ place.name|escapejs }}"
+                 data-lat="{{ place.lat }}"
+                 data-lon="{{ place.lon }}"></div>
+
+            <div class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] text-slate-700 shadow">
+              Map
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-2 text-[11px] text-slate-500">
+          Uses Google Maps when available. Fallback map © OpenStreetMap contributors.
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  {# ===================== TABS ===================== #}
+  <div class="sticky top-3 z-10">
+    <div class="rounded-xl border border-slate-200 bg-white/90 backdrop-blur px-3 py-2 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <nav class="flex flex-wrap gap-1.5" aria-label="Place tabs">
+          <a href="?tab=overview"
+             class="px-3 py-1.5 rounded-full text-sm font-medium {% if tab == 'overview' %}bg-[var(--sea-teal)] text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+            Overview
+          </a>
+          <a href="?tab=posts"
+             class="px-3 py-1.5 rounded-full text-sm font-medium {% if tab == 'posts' %}bg-[var(--sea-teal)] text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+            Posts
+          </a>
+          <a href="?tab=tips"
+             class="px-3 py-1.5 rounded-full text-sm font-medium {% if tab == 'tips' %}bg-[var(--sea-teal)] text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+            Tips
+          </a>
+          <a href="?tab=trips"
+             class="px-3 py-1.5 rounded-full text-sm font-medium {% if tab == 'trips' %}bg-[var(--sea-teal)] text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+            Reviews
+          </a>
+        </nav>
+
+        <div class="text-xs text-slate-500">
+          {% if tab == 'overview' %}Highlights{% elif tab == 'tips' %}Tips only{% elif tab == 'trips' %}Reviews only{% else %}All posts{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# ===================== OVERVIEW: TRENDING HERE ===================== #}
+  {% if tab == "overview" %}
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-semibold text-slate-900">Trending at this place</h2>
+        <div class="text-xs text-slate-500">last 30 days</div>
+      </div>
+
+      {% if trending_here %}
+        <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+          {% for p in trending_here %}
+            <a href="{% url 'terminal:post_detail' p.id %}"
+               class="group rounded-xl border border-slate-200 p-3 hover:bg-slate-50">
+              <div class="flex gap-3">
+                {% with m=p.media.all|first %}
+                  {% if m %}
+                    <img src="{{ m.image.url }}"
+                         alt=""
+                         loading="lazy"
+                         class="h-14 w-14 shrink-0 rounded-lg object-cover border border-slate-200 bg-slate-100">
+                  {% else %}
+                    <div class="h-14 w-14 shrink-0 rounded-lg border border-slate-200 bg-slate-100 flex items-center justify-center text-slate-400">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5 11 16l3.5-4.5L19 17H5l3.5-3.5z"/>
+                      </svg>
+                    </div>
+                  {% endif %}
+                {% endwith %}
+
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-semibold text-slate-900 line-clamp-2">
+                    {% if p.title %}{{ p.title }}{% elif p.content %}{{ p.content }}{% else %}(post){% endif %}
+                  </div>
+
+                  <div class="mt-1 text-[11px] text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span>{{ p.cheers|default:0 }} cheers</span>
+                    <span>•</span>
+                    <span>{{ p.created_at|timesince }} ago</span>
+                    <span>•</span>
+                    <span>{{ p.get_type_display }}</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="mt-2 text-sm text-slate-500">Nothing trending here yet.</div>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {# ===================== POSTS LIST ===================== #}
+  <section class="space-y-3">
+    <div class="flex items-center justify-between">
+      <h2 class="text-base font-semibold text-slate-900">
+        {% if tab == "tips" %}Tips{% elif tab == "trips" %}Reviews{% elif tab == "posts" %}Posts{% else %}Latest posts{% endif %}
+      </h2>
+      <span class="text-xs text-slate-500">
+        {{ stats.total_posts|default:0 }} post{{ stats.total_posts|default:0|pluralize }}
+      </span>
+    </div>
+
+    {% if posts %}
+      <div class="space-y-4">
+        {% for post in posts %}
+          <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <header class="flex items-start justify-between">
+              <div class="flex items-start gap-3">
+                {% if post.user.profile.profile_picture %}
+                  <a href="{% if post.user.profile.public_slug %}{% url 'users:public_profile' post.user.profile.public_slug %}{% else %}#{% endif %}">
+                    <img src="{{ post.user.profile.profile_picture.url }}" alt="{{ post.user.email }} avatar" class="h-10 w-10 rounded-full object-cover border">
+                  </a>
+                {% else %}
+                  <a href="{% if post.user.profile.public_slug %}{% url 'users:public_profile' post.user.profile.public_slug %}{% else %}#{% endif %}">
+                    <div class="h-10 w-10 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-semibold">
+                      {% if post.user.profile.first_name %}
+                        {{ post.user.profile.first_name|slice:":1"|upper }}
+                      {% else %}
+                        {{ post.user.email|slice:":1"|upper }}
+                      {% endif %}
+                    </div>
+                  </a>
+                {% endif %}
+
+                <div>
+                  {% if post.user.profile.public_slug %}
+                    <a href="{% url 'users:public_profile' post.user.profile.public_slug %}" class="font-semibold hover:underline">
+                      {% if post.user.profile.display_name %}
+                        {{ post.user.profile.display_name }}
+                      {% elif post.user.profile.first_name or post.user.profile.last_name %}
+                        {{ post.user.profile.first_name }} {{ post.user.profile.last_name }}
+                      {% else %}
+                        {{ post.user.email }}
+                      {% endif %}
+                    </a>
+                  {% else %}
+                    <div class="font-semibold">
+                      {% if post.user.profile.display_name %}
+                        {{ post.user.profile.display_name }}
+                      {% elif post.user.profile.first_name or post.user.profile.last_name %}
+                        {{ post.user.profile.first_name }} {{ post.user.profile.last_name }}
+                      {% else %}
+                        {{ post.user.email }}
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  <div class="text-xs text-slate-500">
+                    {{ post.created_at|timesince }} ago • {{ post.get_type_display }}
+                  </div>
+                </div>
+              </div>
+
+              <a href="{% url 'terminal:post_detail' post.id %}"
+                 class="shrink-0 text-xs text-[var(--soft-teal)] hover:underline">
+                View post
+              </a>
+            </header>
+
+            {% if post.title %}
+              <div class="mt-3 text-slate-900 font-semibold text-[15px] leading-6">
+                {{ post.title }}
+              </div>
+            {% endif %}
+
+            {% if post.content %}
+              <div class="{% if post.title %}mt-2{% else %}mt-3{% endif %} text-slate-800 text-[15px] leading-6 whitespace-pre-line">
+                {{ post.content|urlize }}
+              </div>
+            {% endif %}
+
+            {% with media_list=post.media.all %}
+              {% if media_list %}
+                {% with count=media_list|length %}
+                  {% if count == 1 %}
+                    {% for m in media_list %}
+                      <div class="mt-3">
+                        <img src="{{ m.image.url }}"
+                             alt="{{ m.alt_text }}"
+                             loading="lazy"
+                             class="rounded-xl object-cover w-full aspect-[4/3] bg-slate-50">
+                      </div>
+                    {% endfor %}
+                  {% else %}
+                    <div class="mt-3">
+                      <div class="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+                           data-carousel
+                           data-post-id="{{ post.id }}">
+                        <div class="flex transition-transform duration-300 ease-out"
+                             data-carousel-track>
+                          {% for m in media_list %}
+                            <div class="w-full shrink-0">
+                              <img src="{{ m.image.url }}"
+                                   alt="{{ m.alt_text }}"
+                                   loading="lazy"
+                                   class="w-full object-cover aspect-[4/3] bg-slate-50" />
+                            </div>
+                          {% endfor %}
+                        </div>
+
+                        <button type="button"
+                                class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 shadow hover:bg-white"
+                                aria-label="Previous photo"
+                                data-carousel-prev>‹</button>
+
+                        <button type="button"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-2 shadow hover:bg-white"
+                                aria-label="Next photo"
+                                data-carousel-next>›</button>
+
+                        <div class="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-1 text-xs text-white"
+                             data-carousel-counter>
+                          1 / {{ count }}
+                        </div>
+
+                        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5 rounded-full bg-black/30 px-2 py-1"
+                             data-carousel-dots>
+                          {% for m in media_list %}
+                            <button type="button"
+                                    class="h-2 w-2 rounded-full bg-white/70 hover:bg-white"
+                                    aria-label="Go to photo {{ forloop.counter }}"
+                                    data-carousel-dot
+                                    data-index="{{ forloop.counter0 }}"></button>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endwith %}
+              {% elif post.photo %}
+                <div class="mt-3">
+                  <img src="{{ post.photo.url }}" alt="" loading="lazy"
+                       class="rounded-xl object-cover w-full aspect-[4/3] bg-slate-50">
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <footer class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span>{{ post.comments_count|default:0 }} comment{{ post.comments_count|default:0|pluralize }}</span>
+              <span>•</span>
+              <span>{{ post.cheers|default:0 }} cheer{{ post.cheers|default:0|pluralize }}</span>
+            </footer>
+
+            <footer class="mt-4 flex flex-wrap items-center gap-2">
+              <a href="{% url 'terminal:post_detail' post.id %}#comments"
+                 class="rounded-lg px-3 py-1 text-sm border border-slate-300 hover:bg-slate-50">
+                Comment ({{ post.comments_count|default:0 }})
+              </a>
+
+              {% if request.user.is_authenticated %}
+                <button type="button"
+                        class="rounded-lg px-3 py-1 text-sm border js-like-btn
+                               {% if post.has_cheered %}is-liked bg-amber-50 border-amber-300 text-amber-700{% else %}border-slate-300 hover:bg-slate-50{% endif %}"
+                        data-post-id="{{ post.id }}">Like</button>
+
+                <button type="button"
+                        class="rounded-lg px-3 py-1 text-sm border js-save-btn
+                               {% if post.has_packed %}is-saved bg-indigo-50 border-indigo-300 text-indigo-700{% else %}border-slate-300 hover:bg-slate-50{% endif %}"
+                        data-post-id="{{ post.id }}">Save</button>
+              {% else %}
+                <span class="text-xs text-slate-400">Sign in to like or save posts.</span>
+              {% endif %}
+            </footer>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-sm text-slate-500">
+        No posts here yet. Be the first to share your experience.
+      </p>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<script>
+  // ===== Map: Google primary + Leaflet fallback =====
+  (function () {
+    const iframe = document.getElementById("gmaps-iframe");
+    const fallbackEl = document.getElementById("place-map-fallback");
+    if (!iframe || !fallbackEl) return;
+
+    const name = iframe.dataset.name || "Place";
+    const lat = parseFloat(iframe.dataset.lat || "");
+    const lon = parseFloat(iframe.dataset.lon || "");
+
+    if (!isFinite(lat) || !isFinite(lon)) {
+      iframe.remove();
+      return;
+    }
+
+    const q = encodeURIComponent(`${lat},${lon} (${name})`);
+    iframe.src = `https://www.google.com/maps?q=${q}&z=15&output=embed`;
+
+    function showFallback() {
+      try { iframe.classList.add("hidden"); } catch (e) {}
+      fallbackEl.classList.remove("hidden");
+
+      const map = L.map("place-map-fallback", { zoomControl: true, scrollWheelZoom: false }).setView([lat, lon], 15);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(map);
+
+      L.marker([lat, lon]).addTo(map).bindPopup(name);
+
+      map.on("click", () => {
+        if (!map.scrollWheelZoom.enabled()) map.scrollWheelZoom.enable();
+      });
+
+      setTimeout(() => map.invalidateSize(), 150);
+    }
+
+    iframe.addEventListener("error", showFallback);
+    setTimeout(() => { if (!iframe.src) showFallback(); }, 1200);
+  })();
+</script>
+
+<script>
+  // ===== Like/Save AJAX =====
+  (function () {
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+    const csrftoken = getCookie('csrftoken');
+
+    document.querySelectorAll('.js-like-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const postId = btn.dataset.postId;
+        if (!postId) return;
+
+        fetch(`/terminal/p/${postId}/like/ajax/`, {
+          method: 'POST',
+          headers: { 'X-CSRFToken': csrftoken, 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data) return;
+          const liked = data.status === 'liked';
+
+          btn.classList.remove('border-slate-300', 'hover:bg-slate-50', 'bg-amber-50', 'border-amber-300', 'text-amber-700');
+          if (liked) btn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-700');
+          else btn.classList.add('border-slate-300', 'hover:bg-slate-50');
+        })
+        .catch(() => {});
+      });
+    });
+
+    document.querySelectorAll('.js-save-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const postId = btn.dataset.postId;
+        if (!postId) return;
+
+        fetch(`/terminal/p/${postId}/save/ajax/`, {
+          method: 'POST',
+          headers: { 'X-CSRFToken': csrftoken, 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data) return;
+          const saved = data.status === 'saved';
+
+          btn.classList.remove('border-slate-300', 'hover:bg-slate-50', 'bg-indigo-50', 'border-indigo-300', 'text-indigo-700');
+          if (saved) btn.classList.add('bg-indigo-50', 'border-indigo-300', 'text-indigo-700');
+          else btn.classList.add('border-slate-300', 'hover:bg-slate-50');
+        })
+        .catch(() => {});
+      });
+    });
+  })();
+</script>
+
+<script>
+  // ===== Carousel =====
+  (function () {
+    const carousels = document.querySelectorAll('[data-carousel]');
+    if (!carousels.length) return;
+
+    function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
+
+    carousels.forEach(carousel => {
+      const track = carousel.querySelector('[data-carousel-track]');
+      const prevBtn = carousel.querySelector('[data-carousel-prev]');
+      const nextBtn = carousel.querySelector('[data-carousel-next]');
+      const dotsWrap = carousel.querySelector('[data-carousel-dots]');
+      const counter = carousel.querySelector('[data-carousel-counter]');
+      const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('[data-carousel-dot]')) : [];
+      if (!track) return;
+
+      const slides = Array.from(track.children);
+      const total = slides.length;
+      let index = 0;
+
+      function update() {
+        const width = carousel.clientWidth;
+        track.style.transform = `translateX(${-index * width}px)`;
+        if (counter) counter.textContent = `${index + 1} / ${total}`;
+        dots.forEach((d, i) => {
+          if (i === index) { d.classList.add('bg-white'); d.classList.remove('bg-white/70'); }
+          else { d.classList.remove('bg-white'); d.classList.add('bg-white/70'); }
+        });
+      }
+
+      function goTo(i) { index = clamp(i, 0, total - 1); update(); }
+      function next() { goTo(index + 1); }
+      function prev() { goTo(index - 1); }
+
+      if (nextBtn) nextBtn.addEventListener('click', next);
+      if (prevBtn) prevBtn.addEventListener('click', prev);
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          const i = parseInt(dot.dataset.index || "0", 10);
+          goTo(i);
+        });
+      });
+
+      let startX = null;
+      let dx = 0;
+      carousel.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        startX = e.touches[0].clientX;
+        dx = 0;
+      }, { passive: true });
+
+      carousel.addEventListener('touchmove', (e) => {
+        if (startX === null || !e.touches || !e.touches.length) return;
+        dx = e.touches[0].clientX - startX;
+      }, { passive: true });
+
+      carousel.addEventListener('touchend', () => {
+        if (startX === null) return;
+        if (dx < -40) next();
+        if (dx > 40) prev();
+        startX = null;
+        dx = 0;
+      });
+
+      window.addEventListener('resize', update);
+      update();
+    });
+  })();
+</script>
+{% endblock %}

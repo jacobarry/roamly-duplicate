@@ -1,0 +1,43 @@
+{# users/templates/users/edit_public_profile_react.html #}
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Public Profile | Roamly{% endblock %}
+
+{% block content %}
+  <div id="public-profile-editor" class="min-h-[420px]"></div>
+  <noscript>
+    <div class="mt-4 rounded-md border border-yellow-300 bg-yellow-50 p-3 text-sm text-yellow-800">
+      JavaScript is required to edit your public profile.
+    </div>
+  </noscript>
+{% endblock %}
+
+{% block extra_js %}
+  {# CSS for the built bundle #}
+  <link rel="stylesheet" href="{% static 'users/public_profile_editor/main.css' %}">
+
+  {# Provide bootstrap data as pure JSON so editors don't parse it as JS #}
+  <script id="profile-bootstrap" type="application/json">
+    {{ profile_bootstrap|default:"null"|safe }}
+  </script>
+
+  <script>
+    // Safe globals the bundle can read
+    window.CSRF_TOKEN = "{{ csrf_token }}";
+
+    // Parse the bootstrap JSON
+    (function () {
+      try {
+        const el = document.getElementById('profile-bootstrap');
+        window.PROFILE_BOOTSTRAP = el ? JSON.parse(el.textContent) : null;
+      } catch (e) {
+        window.PROFILE_BOOTSTRAP = null;
+        console.error('Failed to parse PROFILE_BOOTSTRAP JSON:', e);
+      }
+    })();
+  </script>
+
+  {# JS for the built bundle #}
+  <script type="module" src="{% static 'users/public_profile_editor/main.js' %}"></script>
+{% endblock %}

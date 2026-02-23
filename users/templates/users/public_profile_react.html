@@ -1,0 +1,79 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{ display_name|default:profile.display_name|default:profile.first_name|default:profile.user.email }} – Roamly</title>
+
+    <meta name="description" content="{{ profile.tagline|default:'Travel profile on Roamly' }}">
+    <meta property="og:title" content="{{ display_name|default:profile.display_name|default:profile.first_name|default:profile.user.email }} – Roamly">
+    <meta property="og:description" content="{{ profile.tagline|default:'Travel profile on Roamly' }}">
+    <meta property="og:image" content="{{ avatar_url|default:'' }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <style>
+      :root { --maxw: 1100px; --hero-h: 320px; }
+      html, body { margin:0; padding:0; height:100%; }
+      body { background:#f9fafb; color:#111827; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+      .container { max-width: var(--maxw); margin: 0 auto; padding: 16px; }
+
+      /* Grid */
+      #public-profile-viewer { margin: 0 auto; }
+      #ppv-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+
+      /* Card */
+      .card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; }
+      .card.pad { padding: 12px; }
+      .muted { color:#6b7280; }
+      .grid-title { font-size:16px; font-weight:600; margin:0 0 8px; }
+
+      /* HERO */
+      .hero { position: relative; width: 100%; margin-bottom: 24px; }
+      .hero-img-wrap { width: 100%; height: var(--hero-h); background:#e5e7eb; overflow:hidden; border-radius: 12px; }
+      .hero-img { width:100%; height:100%; object-fit:cover; display:block; }
+      .hero-overlay { position:absolute; bottom:24px; left:32px; display:flex; align-items:center; gap:16px; color:#fff; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+      .hero-avatar { width:96px; height:96px; border-radius:50%; overflow:hidden; border:3px solid #fff; background:#e5e7eb; flex-shrink:0; }
+      .hero-avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+      .hero-name { font-size:28px; font-weight:700; margin:0; }
+      .hero-tagline { margin:4px 0 0; color:#e5e7eb; }
+
+      /* Stats */
+      .stats-row { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; }
+      .stat { background:#f3f4f6; border-radius:10px; padding:14px; text-align:center; }
+      .stat .num { font-size:22px; font-weight:700; }
+      .stat .lab { font-size:12px; color:#6b7280; margin-top:2px; }
+
+      /* Small utility styles that the JS uses */
+      .hlist { display:flex; gap:12px; overflow:auto; padding-bottom:6px; }
+      .pill { background:#f3f4f6; border-radius:999px; padding:6px 10px; font-size:12px; }
+      .cards-2 { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; }
+      .mini-card { border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; background:#fff; }
+      .mini-card .thumb { width:100%; height:120px; object-fit:cover; display:block; background:#e5e7eb; }
+      .mini-card .body { padding:10px; }
+      .mini-card h4 { font-size:14px; margin:0 0 4px; }
+      .mini-card p { margin:0; font-size:12px; color:#6b7280; }
+      .reviews { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px; }
+      .review { border:1px solid #e5e7eb; border-radius:10px; padding:10px; background:#fff; }
+      .review strong { display:block; margin-bottom:6px; }
+      .placeholder { color:#6b7280; font-size:14px; }
+    </style>
+  </head>
+
+  <body>
+    <main class="container">
+      <div id="public-profile-viewer"></div>
+    </main>
+
+    <!-- Bootstrap data for the viewer bundle -->
+    <script>
+      window.CSRF_TOKEN = "{{ csrf_token }}";
+      window.PUBLIC_PROFILE_SLUG = "{{ slug }}";
+      window.PUBLIC_VIEW = true;
+      window.PROFILE_BOOTSTRAP = {{ bootstrap_json|safe }};
+    </script>
+
+    <!-- Load ONLY the viewer bundle -->
+    <script defer src="{% static 'users/public_profile_viewer/main.js' %}?v=1"></script>
+  </body>
+</html>

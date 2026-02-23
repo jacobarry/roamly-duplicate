@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Roamly Insights{% endblock %}
+
+{% block content %}
+<div class="relative w-full h-64 bg-cover bg-center mb-12"
+     style="background-image: url({% static 'images/insights-hero.jpg' %});">
+  <div class="absolute inset-0 bg-black/40"></div>
+  <div class="relative z-10 container mx-auto h-full flex items-center px-4">
+    <h1 class="text-4xl font-bold text-white">Roamly Insights</h1>
+  </div>
+</div>
+
+<div class="max-w-4xl mx-auto text-center space-y-6 mb-12">
+  <p class="text-lg">Community-driven tips & advice sorted by location. Read, upvote, and share your best travel hacks.</p>
+  <a href="{% url 'insights:tip_list' %}"
+     class="inline-block bg-[var(--soft-teal)] text-white px-6 py-3 rounded-lg hover:opacity-90 transition">
+    Browse Tips
+  </a>
+  <p class="text-sm text-gray-500">You’ll need to <a href="{% url 'users:sign_in' %}?next={% url 'insights:tip_list' %}"
+    class="underline">sign in</a> to view or add tips.</p>
+</div>
+
+<div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+  {% for tip in top_tips %}
+    <div class="bg-white rounded-lg shadow p-4">
+      <h3 class="font-semibold mb-2">{{ tip.title }}</h3>
+      <p class="text-sm text-gray-600 mb-4">{{ tip.location }}</p>
+      <p class="text-gray-700 line-clamp-3">{{ tip.content|truncatewords:20 }}</p>
+      <div class="mt-4 text-sm text-gray-500">👍 {{ tip.upvotes }}</div>
+    </div>
+  {% empty %}
+    <p class="col-span-4 text-center text-gray-500">No tips yet—be the first to <a href="{% url 'users:sign_up' %}" class="underline">sign up</a>!</p>
+  {% endfor %}
+</div>
+{% endblock %}

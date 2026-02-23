@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Messages — Roamly Mailbox{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Sidebar -->
+    <aside class="lg:col-span-3 space-y-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-semibold">Mailbox</h2>
+          <a href="{% url 'social:messages_compose' %}"
+             class="rounded-lg bg-[var(--sea-teal)] text-white px-3 py-1.5 text-sm">Compose</a>
+        </div>
+
+        <nav class="mt-4 grid gap-1.5" aria-label="Mailbox">
+          <a href="{% url 'social:messages_inbox' %}"
+             class="flex items-center justify-between rounded-lg px-3 py-2 {% if mail_active == 'inbox' %}bg-slate-900 text-white{% else %}border border-slate-200 hover:bg-slate-50{% endif %}">
+            <span>Inbox</span>
+            <span class="text-xs {% if mail_active == 'inbox' %}text-slate-200{% else %}text-slate-500{% endif %}">
+              {{ mail_counts.inbox_unread }}/{{ mail_counts.inbox_total }}
+            </span>
+          </a>
+          <a href="{% url 'social:messages_sent' %}"
+             class="flex items-center justify-between rounded-lg px-3 py-2 {% if mail_active == 'sent' %}bg-slate-900 text-white{% else %}border border-slate-200 hover:bg-slate-50{% endif %}">
+            <span>Sent</span>
+            <span class="text-xs {% if mail_active == 'sent' %}text-slate-200{% else %}text-slate-500{% endif %}">
+              {{ mail_counts.sent_total }}
+            </span>
+          </a>
+          <a href="{% url 'social:messages_trash' %}"
+             class="flex items-center justify-between rounded-lg px-3 py-2 {% if mail_active == 'trash' %}bg-slate-900 text-white{% else %}border border-slate-200 hover:bg-slate-50{% endif %}">
+            <span>Trash</span>
+            <span class="text-xs {% if mail_active == 'trash' %}text-slate-200{% else %}text-slate-500{% endif %}">
+              {{ mail_counts.trash_total }}
+            </span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main body -->
+    <main class="lg:col-span-9">
+      {% block mail_body %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "social/messages_base.html" %}
+{% block title %}Inbox — Messages{% endblock %}
+
+{% block mail_body %}
+<div class="rounded-2xl border border-slate-200 bg-white">
+  <div class="px-4 py-3 border-b text-sm text-slate-600">Inbox</div>
+  <div class="divide-y">
+    {% for tp in rows %}
+      {% with t=tp.thread %}
+      <a href="{% url 'social:messages_thread' t.id %}" class="block px-4 py-3 hover:bg-slate-50">
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <div class="font-medium truncate">
+              {% if tp.unread_count %}<span class="mr-2 inline-block h-2 w-2 rounded-full bg-[var(--sea-teal)]"></span>{% endif %}
+              {{ t.subject|default:"(No subject)" }}
+            </div>
+            <div class="text-xs text-slate-500 truncate">
+              {% for p in t.threadparticipant_set.all %}
+                {% if p.user_id != request.user.id %}
+                  {% if forloop.first %}With {% endif %}
+                  {{ p.user.profile.display_name|default:p.user.email }}{% if not forloop.last %}, {% endif %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+          <div class="text-xs text-slate-500 whitespace-nowrap">{{ t.last_message_at|timesince }} ago</div>
+        </div>
+      </a>
+      {% endwith %}
+    {% empty %}
+      <div class="px-4 py-8 text-center text-slate-500">No conversations yet.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

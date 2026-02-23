@@ -1,0 +1,15 @@
+{% with props=block.props %}
+  {% with title=props.title|default_if_none:"Photo Gallery" limit=props.limit|default_if_none:6 %}
+    <div class="mb-8">
+      <h2 class="text-xl font-semibold mb-2">{{ title }}</h2>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {% for i in "123456789"|slice:":%s"|format:limit %}
+          <div class="bg-gray-200 h-40 rounded-lg flex items-center justify-center text-gray-500">
+            Photo {{ forloop.counter }}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endwith %}
+{% endwith %}

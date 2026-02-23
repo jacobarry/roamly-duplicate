@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Reviews | Roamly{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-100 flex">
+  <!-- Sidebar -->
+  <aside class="hidden md:block w-64 bg-white border-r border-gray-200 p-6 sticky top-0">
+    <h2 class="text-xl font-bold text-[var(--burnt-orange)] mb-6">My Account</h2>
+    <nav class="space-y-4 text-[var(--charcoal-gray)] text-sm font-medium">
+      <a href="{% url 'users:user_dashboard' %}" class="block hover:text-[var(--soft-teal)]">📊 Dashboard</a>
+      <a href="{% url 'users:dashboard_reviews' %}" class="block text-[var(--soft-teal)] font-semibold">📝 My Reviews</a>
+      <a href="{% url 'users:dashboard_guides' %}" class="block hover:text-[var(--soft-teal)]">📚 Saved Guides</a>
+      <a href="{% url 'users:dashboard_planner' %}" class="block hover:text-[var(--soft-teal)]">🧳 Travel Planner</a>
+      <a href="{% url 'users:notifications' %}" class="block hover:text-[var(--soft-teal)]">🔔 Notifications</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+        <h1 class="text-3xl font-bold text-[var(--charcoal-gray)]">Your Reviews</h1>
+        <div class="flex items-center gap-3">
+          <a href="{% url 'reviews:submit_review' %}"
+             class="bg-[var(--soft-teal)] hover:bg-teal-600 text-white font-semibold px-4 py-2 rounded-lg shadow transition">
+            ➕ Individual Review
+          </a>
+          <a href="{% url 'reviews:submit_full_review' %}"
+             class="bg-white border border-[var(--soft-teal)] text-[var(--soft-teal)] font-semibold px-4 py-2 rounded-lg shadow-sm hover:bg-teal-50 transition">
+            ✨ Full-Trip Review
+          </a>
+        </div>
+      </div>
+
+      <!-- Helpful note about credits -->
+      <div class="mb-8 bg-teal-50 border border-teal-200 text-teal-900 rounded-lg p-4 text-sm">
+        Tip: Every <strong>5 approved reviews</strong> earns <strong>+1 Guide Credit</strong> you can use to generate an extra AI guide.
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+        <form method="get" class="flex items-center gap-2">
+          <input type="text" name="q" placeholder="Search by place or category…"
+                 class="px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-[var(--soft-teal)]"
+                 value="{{ request.GET.q|default:'' }}"/>
+          <button type="submit" class="px-4 py-2 bg-[var(--soft-teal)] text-white rounded-md hover:bg-teal-600 transition">
+            Search
+          </button>
+        </form>
+        <div class="flex items-center gap-2 text-sm">
+          <span class="text-gray-600">Filter:</span>
+          <a href="?status=approved" class="hover:underline {% if request.GET.status == 'approved' %}font-semibold{% endif %}">
+            Approved
+          </a>
+          <span class="text-gray-400">|</span>
+          <a href="?status=pending" class="hover:underline {% if request.GET.status == 'pending' %}font-semibold{% endif %}">
+            Pending
+          </a>
+          <span class="text-gray-400">|</span>
+          <a href="?status=rejected" class="hover:underline {% if request.GET.status == 'rejected' %}font-semibold{% endif %}">
+            Rejected
+          </a>
+        </div>
+      </div>
+
+      <!-- Metrics Summary -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-6 mb-8">
+        <div class="bg-white shadow rounded-lg p-4 flex flex-col items-center">
+          <h2 class="text-sm text-gray-600">Total Reviews</h2>
+          <p class="text-2xl font-bold">{{ total_reviews }}</p>
+        </div>
+        <div class="bg-white shadow rounded-lg p-4 flex flex-col items-center">
+          <h2 class="text-sm text-gray-600">Average Rating</h2>
+          <p class="text-2xl font-bold">{{ avg_rating }}/5.0</p>
+        </div>
+        <div class="bg-white shadow rounded-lg p-4 flex flex-col items-center">
+          <h2 class="text-sm text-gray-600">Approval Rate</h2>
+          <p class="text-2xl font-bold">{{ approval_rate }}%</p>
+        </div>
+        <div class="bg-white shadow rounded-lg p-4 flex flex-col items-center">
+          <h2 class="text-sm text-gray-600">Total Upvotes</h2>
+          <p class="text-2xl font-bold">{{ total_upvotes }}</p>
+        </div>
+        <div class="bg-white shadow rounded-lg p-4 flex flex-col items-center">
+          <h2 class="text-sm text-gray-600">Total Downvotes</h2>
+          <p class="text-2xl font-bold">{{ total_downvotes }}</p>
+        </div>
+      </div>
+
+      <!-- Reviews List -->
+      <div class="space-y-6">
+        {% for review in reviews %}
+          <div class="bg-white shadow rounded-lg p-6 flex flex-col sm:flex-row gap-4">
+            {% if review.photo %}
+              <img src="{{ review.photo.url }}" alt="Photo" class="w-28 h-28 object-cover rounded-lg border">
+            {% else %}
+              <div class="w-28 h-28 bg-gray-100 flex items-center justify-center rounded-lg text-gray-400 text-sm">
+                No Image
+              </div>
+            {% endif %}
+
+            <div class="flex-1 flex flex-col justify-between">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="text-xl font-semibold text-gray-800">
+                    {{ review.place_name|default:review.location }}
+                  </h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    {{ review.category.name }}
+                    {% if review.city_state_country %}• {{ review.city_state_country }}{% endif %}
+                  </p>
+                </div>
+                <span class="text-sm px-2 py-1 rounded-full 
+                  {% if review.status == 'approved' %}bg-green-100 text-green-600
+                  {% elif review.status == 'pending' %}bg-yellow-100 text-yellow-600
+                  {% else %}bg-red-100 text-red-600{% endif %}">
+                  {{ review.status|title }}
+                </span>
+              </div>
+
+              <div class="mt-2 text-sm text-gray-700">
+                Trip Worthiness: <strong>{{ review.trip_worthiness }}/5</strong>
+              </div>
+
+              <div class="flex justify-between items-center mt-4">
+                <div class="text-sm text-gray-500">
+                  👍 {{ review.upvotes }} · 👎 {{ review.downvotes }} · Submitted {{ review.created_at|date:"M j, Y" }}
+                </div>
+                <div class="flex items-center gap-4">
+                  <a href="{% url 'reviews:edit_review' review.id %}" class="text-[var(--soft-teal)] hover:underline text-sm">Edit</a>
+                  <a href="{% url 'reviews:delete_review' review.id %}" class="text-red-500 hover:underline text-sm">Delete</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <p class="text-center text-gray-500 text-sm">You haven’t submitted any reviews yet.</p>
+        {% endfor %}
+      </div>
+
+      <!-- Pagination -->
+      {% if is_paginated %}
+        <div class="mt-8 flex justify-center">
+          <nav class="inline-flex shadow-sm -space-x-px rounded-md overflow-hidden">
+            {% if page_obj.has_previous %}
+              <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                ‹ Previous
+              </a>
+            {% else %}
+              <span class="px-3 py-2 bg-gray-100 border border-gray-300 text-sm font-medium text-gray-400">‹ Previous</span>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+              {% if page_obj.number == num %}
+                <span class="px-3 py-2 bg-[var(--soft-teal)] border border-[var(--soft-teal)] text-sm font-medium text-white">
+                  {{ num }}
+                </span>
+              {% else %}
+                <a href="?page={{ num }}" class="px-3 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                  {{ num }}
+                </a>
+              {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+              <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                Next ›
+              </a>
+            {% else %}
+              <span class="px-3 py-2 bg-gray-100 border border-gray-300 text-sm font-medium text-gray-400">Next ›</span>
+            {% endif %}
+          </nav>
+        </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

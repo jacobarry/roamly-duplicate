@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Your Travel Guides | Roamly{% endblock %}
+
+{% block head_extra %}
+  <meta name="description" content="View and manage your AI-powered travel guides on Roamly. Create new guides, revisit saved itineraries, and export your plan.">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+  <meta property="og:title" content="Your Travel Guides | Roamly">
+  <meta property="og:description" content="AI-powered itineraries built from real traveler insight.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner (Dashboard) — Standardized Roamly Gradient Theme (no images required) -->
+<section class="relative overflow-hidden" role="region" aria-label="Guides dashboard hero">
+  <!-- Brand gradient base (slightly warmer for Guides) -->
+  <div class="absolute inset-0 bg-gradient-to-r from-[var(--burnt-orange)]/95 to-[var(--soft-teal)]/95"></div>
+
+  <!-- Subtle texture / depth (no assets) -->
+  <div class="absolute inset-0 opacity-25"
+       style="background-image:
+         radial-gradient(circle at 18% 22%, rgba(255,255,255,.55) 0, rgba(255,255,255,0) 45%),
+         radial-gradient(circle at 82% 28%, rgba(255,255,255,.35) 0, rgba(255,255,255,0) 42%),
+         radial-gradient(circle at 50% 88%, rgba(0,0,0,.22) 0, rgba(0,0,0,0) 58%);">
+  </div>
+
+  <!-- Contrast overlay -->
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <!-- Content -->
+  <div class="relative h-80 md:h-96 flex flex-col items-center justify-center text-white px-4 text-center">
+    <p class="text-white/85 text-sm font-semibold tracking-wide mb-2">
+      Roamly Guides
+    </p>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold drop-shadow-lg">
+      Your Travel Guides
+    </h1>
+
+    <p class="mt-2 text-lg md:text-xl text-white/90 max-w-3xl drop-shadow-sm">
+      Create, revisit, and export itineraries — then move everything into the drag-and-drop Planner.
+    </p>
+
+    <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+      <a
+        href="{% url 'guides:questionnaire' %}"
+        class="inline-flex items-center justify-center rounded-lg bg-[var(--burnt-orange)] px-6 py-3 font-semibold text-white hover:opacity-90 transition shadow"
+        aria-label="Create a new guide"
+      >
+        Create a Guide
+      </a>
+
+      <a
+        href="{% url 'planner:landing' %}"
+        class="inline-flex items-center justify-center rounded-lg bg-white/15 px-6 py-3 font-semibold text-white
+               ring-1 ring-inset ring-white/30 hover:bg-white/20 transition"
+        aria-label="Explore the planner"
+      >
+        Open Planner
+      </a>
+    </div>
+
+    <p class="mt-3 text-sm text-white/85">
+      Ads never affect recommendations.
+      <a href="{% url 'home:neutrality_ads' %}" class="underline hover:opacity-90">Bias Firewall →</a>
+    </p>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto py-12 px-6 space-y-12">
+
+  <!-- Quick “True North” steps -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="rounded-xl bg-white border border-slate-200 p-4">
+      <p class="text-xs text-slate-500 mb-1">Step 1</p>
+      <p class="font-semibold text-slate-900">Generate a guide</p>
+      <p class="text-sm text-slate-600 mt-1">Tell us the destination, days, season, and style.</p>
+    </div>
+    <div class="rounded-xl bg-white border border-slate-200 p-4">
+      <p class="text-xs text-slate-500 mb-1">Step 2</p>
+      <p class="font-semibold text-slate-900">Refine & save</p>
+      <p class="text-sm text-slate-600 mt-1">Keep your favorites and revisit anytime.</p>
+    </div>
+    <div class="rounded-xl bg-white border border-slate-200 p-4">
+      <p class="text-xs text-slate-500 mb-1">Step 3</p>
+      <p class="font-semibold text-slate-900">Move into Planner</p>
+      <p class="text-sm text-slate-600 mt-1">Drag-and-drop your trip plan and export.</p>
+    </div>
+  </section>
+
+  <!-- Your Guides -->
+  <section>
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-2xl font-semibold text-[var(--charcoal-gray)]">Your Guides</h2>
+        <p class="text-sm text-slate-600 mt-1">Open a guide to view details, export PDF, or handoff to Planner.</p>
+      </div>
+
+      <a
+        href="{% url 'guides:questionnaire' %}"
+        class="inline-flex items-center justify-center rounded-lg bg-[var(--soft-teal)] px-4 py-2 font-semibold text-white hover:opacity-90 transition"
+      >
+        + New Guide
+      </a>
+    </div>
+
+    {% if user_guides %}
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for guide in user_guides %}
+          <article class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden">
+            <!-- Card “cover” — gradient instead of guide-thumb.jpg -->
+            <div class="h-32 relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-r from-[var(--soft-teal)]/80 to-[var(--burnt-orange)]/80"></div>
+              <div class="absolute inset-0 opacity-25"
+                   style="background-image:
+                     radial-gradient(circle at 20% 30%, rgba(255,255,255,.55) 0, rgba(255,255,255,0) 45%),
+                     radial-gradient(circle at 80% 70%, rgba(0,0,0,.20) 0, rgba(0,0,0,0) 55%);">
+              </div>
+              <div class="absolute inset-0 bg-black/15"></div>
+
+              <div class="relative h-full p-4 flex items-end">
+                <div class="text-white">
+                  <div class="text-sm font-semibold tracking-wide">Guide</div>
+                  <div class="text-xl font-extrabold leading-tight">
+                    {{ guide.city|title }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-2">
+              <h3 class="text-lg font-semibold text-slate-900">
+                {{ guide.city|title }}{% if guide.season %} <span class="text-slate-500 font-medium">({{ guide.season }})</span>{% endif %}
+              </h3>
+
+              <p class="text-xs text-slate-500">
+                Generated {{ guide.created_at|date:"M d, Y" }}
+              </p>
+
+              <div class="mt-3 flex items-center justify-between gap-3">
+                <a
+                  href="{% url 'guides:city_guide' guide.city %}{% if guide.season %}?season={{ guide.season|urlencode }}{% endif %}"
+                  class="text-[var(--soft-teal)] font-semibold hover:underline"
+                >
+                  Open →
+                </a>
+
+                <form method="post" action="{% url 'guides:toggle_save_guide' guide.id %}">
+                  {% csrf_token %}
+                  <button
+                    type="submit"
+                    class="text-sm rounded-md border border-slate-200 px-3 py-1.5 hover:bg-slate-50 transition"
+                    aria-label="Save or unsave this guide"
+                  >
+                    Save / Unsave
+                  </button>
+                </form>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-sm">
+                <a
+                  href="{% url 'guides:export_guide_pdf' guide.city %}{% if guide.season %}?season={{ guide.season|urlencode }}{% endif %}"
+                  class="text-slate-600 hover:text-slate-900 hover:underline"
+                >
+                  Export PDF
+                </a>
+
+                <a
+                  href="{% url 'home:contact' %}"
+                  class="text-slate-600 hover:text-slate-900 hover:underline"
+                >
+                  Report issue
+                </a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="bg-white border border-slate-200 rounded-xl p-8 text-center">
+        <h3 class="text-lg font-semibold text-slate-900">No guides yet</h3>
+        <p class="text-slate-600 mt-2">Create your first guide in seconds and start planning right away.</p>
+        <a
+          href="{% url 'guides:questionnaire' %}"
+          class="mt-5 inline-flex items-center justify-center rounded-lg bg-[var(--burnt-orange)] px-6 py-3 font-semibold text-white hover:opacity-90 transition"
+        >
+          Create a Guide
+        </a>
+      </div>
+    {% endif %}
+  </section>
+
+</div>
+{% endblock %}

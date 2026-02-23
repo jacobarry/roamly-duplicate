@@ -1,0 +1,19 @@
+{% with props=block.props %}
+  <div class="mb-8">
+    <h2 class="text-xl font-semibold mb-2">
+      {{ props.title|default_if_none:"My Guides" }}
+    </h2>
+
+    {% if props.category %}
+      <p class="text-sm text-gray-600 mb-2">
+        Showing guides for: <strong>{{ props.category }}</strong>
+      </p>
+    {% else %}
+      <p class="text-sm text-gray-600 mb-2">
+        Showing all guides
+      </p>
+    {% endif %}
+
+    <p class="text-gray-500">This creator hasn’t added any guides yet.</p>
+  </div>
+{% endwith %}

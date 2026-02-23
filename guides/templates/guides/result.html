@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ city }} Guide | Roamly{% endblock %}
+
+{% block content %}
+<style>
+  /* Print-friendly tweaks */
+  @media print {
+    body { margin: 1in; color: #000; background: #fff; }
+    header, footer, nav, .no-print { display: none !important; }
+    h1, h2, h3 { page-break-after: avoid; }
+    .page-break { page-break-after: always; }
+    a[href]:after { content: ""; }
+    img { max-width: 100%; height: auto; }
+  }
+</style>
+
+<div class="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+
+  <!-- Hero -->
+  <section class="mb-6">
+    <div class="relative">
+      <img
+        src="{{ destination_image_url }}"
+        alt="Scenic view of {{ city }}"
+        class="w-full h-56 md:h-72 lg:h-80 object-cover rounded-lg shadow"
+      />
+      <div class="absolute inset-0 bg-black/40 rounded-lg flex items-end">
+        <div class="px-4 pb-3">
+          <h1 class="text-2xl md:text-4xl font-bold text-white">
+            {{ city }}{% if month %}, {{ month }}{% endif %}
+          </h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Day-by-Day Itinerary -->
+  <section id="itinerary" class="mb-12">
+    <h2 class="text-2xl font-semibold text-[var(--burnt-orange)] mb-4">🗓️ Your Day-by-Day Itinerary</h2>
+    {% if daily_itinerary %}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% for item in daily_itinerary %}
+          <div class="bg-white rounded-lg shadow p-4">
+            <h3 class="text-lg font-bold mb-1">
+              {% if "-" in item.days %}Days {{ item.days }}{% else %}Day {{ item.days }}{% endif %}
+            </h3>
+            {% if item.plan %}
+              <p class="text-gray-700 whitespace-pre-line mb-4">{{ item.plan }}</p>
+            {% endif %}
+            {% if item.image %}
+              <img src="{{ item.image }}"
+                   alt="Image for day {{ item.days }}"
+                   class="w-full h-40 object-cover rounded">
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-500">No daily itinerary available.</p>
+    {% endif %}
+  </section>
+
+  <!-- Top Things to Do -->
+  <section id="things-to-do" class="mb-12">
+    <h2 class="text-2xl font-semibold text-[var(--burnt-orange)] mb-4">🌟 Top Things to Do</h2>
+    {% if things_to_do %}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% for activity in things_to_do %}
+          <div class="bg-white rounded-lg shadow p-4">
+            <h3 class="text-lg font-bold mb-2">{{ activity.title }}</h3>
+            {% if activity.image %}
+              <img src="{{ activity.image }}"
+                   alt="{{ activity.title }}"
+                   class="w-full h-40 object-cover rounded mb-2">
+            {% endif %}
+            {% if activity.description %}
+              <p class="text-sm text-gray-600">{{ activity.description }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-500">No top activities found for this destination.</p>
+    {% endif %}
+  </section>
+
+  <!-- Hidden Gems -->
+  <section id="hidden-gems" class="mb-12">
+    <h2 class="text-2xl font-semibold text-[var(--burnt-orange)] mb-4">💎 Hidden Gems</h2>
+    {% if hidden_gems %}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% for gem in hidden_gems %}
+          <div class="bg-white rounded-lg shadow p-4">
+            <h3 class="text-lg font-bold mb-2">{{ gem.title }}</h3>
+            {% if gem.image %}
+              <img src="{{ gem.image }}" alt="{{ gem.title }}"
+                   class="w-full h-40 object-cover rounded mb-2">
+            {% endif %}
+            {% if gem.description %}
+              <p class="text-sm text-gray-600">{{ gem.description }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-500">No hidden gems found for this destination.</p>
+    {% endif %}
+  </section>
+
+  <!-- Where to Stay -->
+  <section id="hotels" class="mt-10 mb-12">
+    <h2 class="text-2xl font-semibold text-[var(--burnt-orange)] mb-4">🏨 Where to Stay</h2>
+    {% if hotels %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {% for hotel in hotels %}
+          <div class="bg-white shadow rounded-lg overflow-hidden">
+            {% if hotel.image %}
+            <img src="{{ hotel.image }}" alt="{{ hotel.name }}" class="w-full h-48 object-cover">
+            {% endif %}
+            <div class="p-4">
+              <h3 class="text-lg font-semibold">
+                {% if hotel.link %}
+                  <a href="{{ hotel.link }}" target="_blank" rel="noreferrer"
+                     class="text-[var(--burnt-orange)] hover:underline">
+                    {{ hotel.name }}
+                  </a>
+                {% else %}
+                  {{ hotel.name }}
+                {% endif %}
+              </h3>
+              {% if hotel.description %}
+                <p class="text-sm text-gray-600 mt-2">{{ hotel.description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-500">No hotels found.</p>
+    {% endif %}
+  </section>
+
+  <!-- Where to Eat -->
+  <section id="restaurants" class="mt-10 mb-12">
+    <h2 class="text-2xl font-semibold text-[var(--burnt-orange)] mb-4">🍴 Where to Eat</h2>
+    {% if restaurants %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {% for restaurant in restaurants %}
+          <div class="bg-white shadow rounded-lg overflow-hidden">
+            {% if restaurant.image %}
+            <img src="{{ restaurant.image }}" alt="{{ restaurant.name }}" class="w-full h-48 object-cover">
+            {% endif %}
+            <div class="p-4">
+              <h3 class="text-lg font-semibold">
+                {% if restaurant.link %}
+                  <a href="{{ restaurant.link }}" target="_blank" rel="noreferrer"
+                     class="text-[var(--burnt-orange)] hover:underline">
+                    {{ restaurant.name }}
+                  </a>
+                {% else %}
+                  {{ restaurant.name }}
+                {% endif %}
+              </h3>
+              {% if restaurant.description %}
+                <p class="text-sm text-gray-600 mt-2">{{ restaurant.description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-500">No restaurants found.</p>
+    {% endif %}
+  </section>
+
+  <!-- What to Avoid -->
+  <section id="avoid" class="mb-12">
+    <h2 class="text-2xl font-semibold text-[var(--burnt-orange)] mb-4">⛔ What to Avoid</h2>
+    {% if what_to_avoid %}
+      <ul class="list-disc list-inside bg-white rounded-lg shadow p-6">
+        {% for tip in what_to_avoid %}
+          <li class="text-gray-700">{{ tip }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-gray-500">No warnings available right now.</p>
+    {% endif %}
+  </section>
+
+  <!-- Packing List -->
+  <section id="packing" class="mb-12">
+    <h2 class="text-2xl font-semibold text-[var(--burnt-orange)] mb-4">🎒 Packing List</h2>
+    {% if packing_list %}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-semibold text-lg mb-2">Essentials</h3>
+          <ul class="list-disc list-inside bg-white rounded-lg shadow p-4">
+            {% for item in packing_list.essentials %}
+              <li class="text-gray-700">{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-lg mb-2">Optional</h3>
+          <ul class="list-disc list-inside bg-white rounded-lg shadow p-4">
+            {% for item in packing_list.optional %}
+              <li class="text-gray-700">{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% else %}
+      <p class="text-gray-500">No packing list available.</p>
+    {% endif %}
+  </section>
+
+  <!-- ACTION BAR (always show Customize, plus Save/Unsave, plus PDF) -->
+  <section class="no-print mt-6 mb-10">
+    <div class="flex flex-col sm:flex-row flex-wrap gap-3 items-center">
+      <!-- PDF -->
+      <a
+        href="{% url 'guides:export_guide_pdf' city %}{% if month %}?season={{ month|urlencode }}{% endif %}"
+        class="bg-[var(--burnt-orange)] hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded transition"
+      >
+        📄 Download PDF
+      </a>
+
+      <!-- Save/Unsave -->
+      <form method="post" action="{% url 'guides:toggle_save_guide' guide.id %}">
+        {% csrf_token %}
+        <button
+          type="submit"
+          class="bg-white border border-[var(--burnt-orange)] text-[var(--burnt-orange)] font-semibold px-6 py-3 rounded hover:bg-gray-100 transition"
+        >
+          {% if saved %}✅ Guide Saved{% else %}💾 Save Guide{% endif %}
+        </button>
+      </form>
+
+      <!-- Customize in Planner (always visible) -->
+      <a
+        href="{% url 'guides:guide-to-planner' guide.id %}"
+        class="bg-[var(--burnt-orange)] hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded transition"
+      >
+        🔀 Customize in Planner
+      </a>
+    </div>
+  </section>
+
+  <!-- Report an Issue -->
+  <section class="no-print mt-6">
+    <form method="post" action="{% url 'guides:report_error' %}" class="max-w-xl">
+      {% csrf_token %}
+      <input type="hidden" name="city" value="{{ city }}">
+      <label for="report_message" class="block text-sm font-medium text-gray-700 mb-2">
+        Found a mistake or glitch? Let us know:
+      </label>
+      <textarea id="report_message" name="message" required rows="4"
+                class="w-full border-gray-300 rounded-md shadow-sm
+                       focus:ring-[var(--burnt-orange)] focus:border-[var(--burnt-orange)] mb-4"
+                placeholder="Describe what’s wrong and where…"></textarea>
+      <button type="submit"
+              class="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2 rounded-md">
+        Report an Issue
+      </button>
+    </form>
+  </section>
+
+</div>
+{% endblock %}

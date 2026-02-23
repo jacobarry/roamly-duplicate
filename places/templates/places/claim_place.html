@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Claim {{ place.name }}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl px-4 py-6">
+  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h1 class="text-xl font-semibold text-slate-900">Claim {{ place.name }}</h1>
+    <p class="mt-1 text-sm text-slate-600">Submit verification and we’ll review your request.</p>
+
+    <form method="post" enctype="multipart/form-data" class="mt-5 space-y-4">
+      {% csrf_token %}
+
+      {{ form.non_field_errors }}
+
+      <div>
+        <label class="text-xs font-semibold text-slate-700">Business name</label>
+        {{ form.business_name }}
+        {{ form.business_name.errors }}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-700">Contact email</label>
+          {{ form.contact_email }}
+          {{ form.contact_email.errors }}
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-700">Contact phone</label>
+          {{ form.contact_phone }}
+          {{ form.contact_phone.errors }}
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs font-semibold text-slate-700">Your role</label>
+        {{ form.role }}
+        {{ form.role.errors }}
+      </div>
+
+      <div>
+        <label class="text-xs font-semibold text-slate-700">Verification method</label>
+        {{ form.method }}
+        {{ form.method.errors }}
+      </div>
+
+      <div>
+        <label class="text-xs font-semibold text-slate-700">Website URL (if using website verification)</label>
+        {{ form.website_url }}
+        {{ form.website_url.errors }}
+      </div>
+
+      <div>
+        <label class="text-xs font-semibold text-slate-700">Upload one document (if using document upload)</label>
+        {{ form.document }}
+        {{ form.document.errors }}
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <a href="{% url 'places:detail' place.slug %}" class="rounded-xl border px-4 py-2 text-sm">Cancel</a>
+        <button class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+          Submit claim
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

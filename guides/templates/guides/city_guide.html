@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Explore Travel Guides | Roamly{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-10 px-6">
+
+  <!-- SEARCH BAR -->
+  <div class="mb-8">
+    <form method="GET" action="{% url 'guides_home' %}" class="flex bg-white border border-gray-300 rounded-lg shadow">
+      <input
+        type="text"
+        name="q"
+        placeholder="Search guides by city or keyword..."
+        class="flex-grow p-3 rounded-l-lg focus:outline-none"
+        value="{{ request.GET.q }}"
+      />
+      <button type="submit" class="px-4 bg-[var(--burnt-orange)] text-white font-semibold rounded-r-lg">
+        🔍
+      </button>
+    </form>
+  </div>
+
+  <!-- FLASH MESSAGES -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="mb-4 p-3 rounded bg-red-100 text-red-800 text-center">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- GUIDE LIST -->
+  {% if user_guides %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {% for guide in user_guides %}
+        <div class="border p-4 rounded-lg bg-white shadow-sm">
+          <h2 class="text-xl font-semibold mb-1">{{ guide.city|title }} ({{ guide.season }})</h2>
+          <p class="text-sm text-gray-500 mb-3">Generated {{ guide.created_at|date:"M d, Y" }}</p>
+
+          <a href="{% url 'city_guide' guide.city %}?season={{ guide.season }}"
+             class="text-teal-600 font-medium hover:underline">View Guide</a>
+
+          <!-- Save/Unsave Form -->
+          <form method="post" action="{% url 'toggle_save_guide' guide.id %}" class="mt-3">
+            {% csrf_token %}
+            {% if guide.saved %}
+              <button class="text-red-600 font-semibold hover:underline">❤️ Unsave Guide</button>
+            {% else %}
+              <button class="text-gray-600 font-semibold hover:underline">🤍 Save to Dashboard</button>
+            {% endif %}
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-center text-gray-500 mt-8">No guides found. Try another search or generate a new one!</p>
+  {% endif %}
+</div>
+{% endblock %}

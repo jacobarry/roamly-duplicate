@@ -1,0 +1,242 @@
+{% load static %}
+
+<nav class="bg-white border-b border-gray-200" role="navigation" aria-label="Primary">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-16">
+
+    <!-- LEFT: Brand + Primary Navigation -->
+    <div class="flex items-center space-x-8">
+      <a href="{% url 'home:home' %}"
+         class="text-lg font-bold text-[var(--burnt-orange)]">
+        Roamly
+      </a>
+
+      <!-- Primary App Nav (Desktop) -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="{% url 'terminal:feed' %}"
+           class="text-gray-700 hover:text-[var(--soft-teal)]">
+          Terminal
+        </a>
+
+        <a href="{% url 'reviews:home' %}"
+           class="text-gray-700 hover:text-[var(--soft-teal)]">
+          Reviews
+        </a>
+
+        <!-- Public Guides landing -->
+        <a href="{% url 'guides:public_home' %}"
+           class="text-gray-700 hover:text-[var(--soft-teal)]">
+          Guides
+        </a>
+
+        <!-- Planner (login-aware) -->
+        {% if request.user.is_authenticated %}
+          <a href="{% url 'planner:planner_home' %}"
+             class="text-gray-700 hover:text-[var(--soft-teal)]">
+            Planner
+          </a>
+        {% else %}
+          <a href="{% url 'planner:landing' %}"
+             class="font-medium text-gray-700 hover:text-[var(--soft-teal)]">
+            Planner
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- RIGHT: Notifications + User Menu (Authenticated) OR Sign In -->
+    <div class="flex items-center space-x-6">
+
+      {% if request.user.is_authenticated %}
+        <!-- Notifications -->
+        <a href="{% url 'users:notifications' %}"
+           class="relative text-gray-700 hover:text-[var(--soft-teal)]"
+           title="Notifications"
+           aria-label="Notifications">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               class="h-6 w-6"
+               fill="none"
+               viewBox="0 0 24 24"
+               stroke="currentColor"
+               stroke-width="2"
+               aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11
+                     c0-1.105-.895-2-2-2s-2 .895-2 2v3.159
+                     c0 .538-.214 1.055-.595 1.436L9 17h6
+                     m-6 0v1a3 3 0 006 0v-1m-6 0H9"/>
+          </svg>
+
+          {% if unread_notification_count %}
+            <span class="absolute -top-1 -right-1 inline-flex items-center justify-center
+                         px-2 py-1 text-xs font-bold leading-none
+                         text-white bg-red-600 rounded-full">
+              {{ unread_notification_count }}
+            </span>
+          {% endif %}
+        </a>
+
+        <!-- User Menu -->
+        <div class="relative" data-user-menu-root>
+          {% if request.user.profile and request.user.profile.profile_picture %}
+            <img
+              src="{{ request.user.profile.profile_picture.url }}"
+              alt="Your avatar"
+              class="h-8 w-8 rounded-full border cursor-pointer"
+              id="userMenuButton"
+              aria-haspopup="menu"
+              aria-expanded="false"
+            />
+          {% else %}
+            <button
+              id="userMenuButton"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              class="h-8 w-8 rounded-full border cursor-pointer
+                     bg-[var(--sea-teal)] text-white
+                     flex items-center justify-center
+                     text-sm font-semibold focus:outline-none
+                     focus:ring-2 focus:ring-offset-2
+                     focus:ring-[var(--sea-teal)]"
+              title="Account menu">
+              {% with name=request.user.first_name|default:request.user.email %}
+                {{ name|slice:":1"|upper }}
+              {% endwith %}
+            </button>
+          {% endif %}
+
+          <!-- Dropdown -->
+          <div
+            id="userDropdown"
+            class="hidden absolute right-0 mt-2 w-56
+                   bg-white border border-gray-200
+                   rounded-md shadow-lg z-20"
+            role="menu"
+            aria-labelledby="userMenuButton">
+
+            <a href="{% url 'users:user_dashboard' %}"
+               class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+               role="menuitem">
+              Dashboard
+            </a>
+
+            <a href="{% url 'guides:home' %}"
+               class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+               role="menuitem">
+              My Guides
+            </a>
+
+            <a href="{% url 'planner:planner_home' %}"
+               class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+               role="menuitem">
+              My Trips
+            </a>
+
+            <a href="{% url 'users:public_profile_editor' %}"
+               class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+               role="menuitem">
+              Edit Public Profile
+            </a>
+
+            {% if request.user.profile and request.user.profile.public_slug %}
+              <a href="{% url 'users:public_profile' request.user.profile.public_slug %}"
+                 class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+                 role="menuitem"
+                 target="_blank" rel="noopener">
+                View Public Profile
+              </a>
+            {% endif %}
+
+            <div class="my-1 border-t border-gray-100"></div>
+
+            <a href="{% url 'users:edit_profile' %}"
+               class="block px-4 py-2 text-gray-700 hover:bg-gray-100"
+               role="menuitem">
+              Account Settings
+            </a>
+
+            <form method="post" action="{% url 'users:logout' %}">
+              {% csrf_token %}
+              <button type="submit"
+                      class="w-full text-left block px-4 py-2
+                             text-gray-700 hover:bg-gray-100"
+                      role="menuitem">
+                Sign Out
+              </button>
+            </form>
+          </div>
+        </div>
+
+      {% else %}
+        <!-- Logged-out: keep it simple -->
+        <a href="{% url 'users:login' %}"
+           class="inline-flex items-center justify-center rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          Sign In
+        </a>
+        <a href="{% url 'users:sign_up' %}"
+           class="inline-flex items-center justify-center rounded-lg bg-[var(--burnt-orange)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+          Sign Up
+        </a>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- MOBILE NAV -->
+  <div class="md:hidden border-t border-gray-100">
+    <div class="px-4 py-2 flex gap-4 overflow-x-auto text-sm">
+      <a href="{% url 'terminal:feed' %}" class="whitespace-nowrap text-gray-700 hover:text-[var(--soft-teal)]">Terminal</a>
+      <a href="{% url 'reviews:home' %}" class="whitespace-nowrap text-gray-700 hover:text-[var(--soft-teal)]">Reviews</a>
+      <a href="{% url 'guides:public_home' %}" class="whitespace-nowrap text-gray-700 hover:text-[var(--soft-teal)]">Guides</a>
+
+      {% if request.user.is_authenticated %}
+        <a href="{% url 'planner:planner_home' %}" class="whitespace-nowrap font-medium text-gray-700 hover:text-[var(--soft-teal)]">Planner</a>
+      {% else %}
+        <a href="{% url 'planner:landing' %}" class="whitespace-nowrap font-medium text-gray-700 hover:text-[var(--soft-teal)]">Planner</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+{% if request.user.is_authenticated %}
+<script>
+  (function () {
+    const root = document.querySelector('[data-user-menu-root]');
+    if (!root) return;
+    const btn = root.querySelector('#userMenuButton');
+    const dd  = root.querySelector('#userDropdown');
+    if (!btn || !dd) return;
+
+    function closeMenu() {
+      dd.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMenu(e) {
+      e.stopPropagation();
+      const isOpen = !dd.classList.contains('hidden');
+      if (isOpen) closeMenu();
+      else {
+        dd.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    btn.addEventListener('click', toggleMenu);
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleMenu(e);
+      }
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  })();
+</script>
+{% endif %}

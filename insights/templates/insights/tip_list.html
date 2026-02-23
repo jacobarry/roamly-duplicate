@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ location|default:"All" }} Tips</h1>
+<ul>
+  {% for tip in tips %}
+    <li>
+      <a href="{% url 'insights:tip_detail' tip.pk %}">
+        {{ tip.title }} — {{ tip.location }} ({{ tip.upvotes }}👍)
+      </a>
+    </li>
+  {% empty %}
+    <li>No tips yet for {{ location }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

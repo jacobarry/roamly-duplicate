@@ -1,0 +1,346 @@
+{# templates/users/public_profile.html #}
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ profile.first_name }} {{ profile.last_name }} | Roamly{% endblock %}
+
+{% block content %}
+  {# === Hero Banner & Avatar === #}
+  <div class="relative h-80 w-full overflow-hidden">
+    {% if profile.cover_photo %}
+      <img
+        src="{{ profile.cover_photo.url }}"
+        alt="Cover Photo"
+        class="absolute inset-0 h-full w-full object-cover opacity-80"
+      />
+    {% else %}
+      <div class="absolute inset-0 bg-slate-300"></div>
+    {% endif %}
+    <div class="absolute inset-0 bg-black/40"></div>
+
+    <div class="relative z-10 flex items-end justify-between h-full px-6 pb-6">
+      <div class="flex items-center gap-4">
+        <img
+          src="{% if profile.profile_picture %}{{ profile.profile_picture.url }}{% else %}{% static 'images/default-avatar.png' %}{% endif %}"
+          alt="Avatar"
+          class="w-20 h-20 rounded-full object-cover border-2 border-white shadow-lg"
+        />
+        <div class="text-white">
+          <h1 class="text-3xl font-bold">
+            {{ profile.first_name }} {{ profile.last_name }}
+          </h1>
+          {% if profile.hometown %}
+            <p class="text-sm opacity-90">Hometown: {{ profile.hometown }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 lg:px-8 flex flex-col space-y-6 mt-6 pb-12">
+    {# === Tab Navigation === #}
+    <div class="border-b border-gray-200">
+      <nav class="flex space-x-8 px-6" role="tablist" aria-label="Profile sections">
+        <button
+          type="button"
+          role="tab"
+          aria-controls="about"
+          aria-selected="true"
+          data-tab="about"
+          class="tab-link py-4 px-1 border-b-2 font-medium cursor-pointer text-[var(--ink,var(--charcoal-gray))] border-[var(--sea-teal,var(--soft-teal))] focus:outline-none"
+        >About</button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-controls="reviews"
+          aria-selected="false"
+          data-tab="reviews"
+          class="tab-link py-4 px-1 border-b-2 font-medium cursor-pointer text-slate-500 hover:text-slate-700 hover:border-slate-300 focus:outline-none"
+        >Reviews</button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-controls="guides"
+          aria-selected="false"
+          data-tab="guides"
+          class="tab-link py-4 px-1 border-b-2 font-medium cursor-pointer text-slate-500 hover:text-slate-700 hover:border-slate-300 focus:outline-none"
+        >Saved Guides</button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-controls="plans"
+          aria-selected="false"
+          data-tab="plans"
+          class="tab-link py-4 px-1 border-b-2 font-medium cursor-pointer text-slate-500 hover:text-slate-700 hover:border-slate-300 focus:outline-none"
+        >Travel Plans</button>
+
+        {% if tb and tb.unlocked_at %}
+          <button
+            type="button"
+            role="tab"
+            aria-controls="storefront"
+            aria-selected="false"
+            data-tab="storefront"
+            class="tab-link py-4 px-1 border-b-2 font-medium cursor-pointer text-slate-500 hover:text-slate-700 hover:border-slate-300 focus:outline-none"
+          >Storefront</button>
+        {% endif %}
+      </nav>
+    </div>
+
+    {# === About === #}
+    <section id="about" class="tab-panel px-6 py-8 bg-white rounded-b-lg shadow-md" role="tabpanel" aria-labelledby="About">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <h2 class="text-2xl font-semibold text-[var(--ink,var(--charcoal-gray))] mb-4">About Me</h2>
+          {% if profile.bio %}
+            <p class="text-slate-700 leading-relaxed">{{ profile.bio }}</p>
+          {% else %}
+            <p class="text-slate-500 italic">No biography provided.</p>
+          {% endif %}
+        </div>
+        <div>
+          <h2 class="text-2xl font-semibold text-[var(--ink,var(--charcoal-gray))] mb-4">Travel Preferences</h2>
+          <ul class="space-y-2 text-slate-700">
+            {% if profile.favorite_location %}
+              <li><span class="font-medium">Favorite Location:</span> {{ profile.favorite_location }}</li>
+            {% endif %}
+            {% if profile.bucket_list_trip %}
+              <li><span class="font-medium">Bucket List Trip:</span> {{ profile.bucket_list_trip }}</li>
+            {% endif %}
+            {% if profile.travel_types %}
+              <li>
+                <span class="font-medium">Preferred Trip Types:</span>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  {% for t in profile.travel_types %}
+                    <span class="px-3 py-1 rounded-full text-sm bg-[var(--sea-teal,var(--soft-teal))]/15 text-[var(--ink,var(--charcoal-gray))]">
+                      {{ t|title }}
+                    </span>
+                  {% endfor %}
+                </div>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {# === Reviews === #}
+    <section id="reviews" class="tab-panel hidden px-6 py-8 bg-white rounded-b-lg shadow-md" role="tabpanel" aria-labelledby="Reviews">
+      <h2 class="text-2xl font-semibold text-[var(--ink,var(--charcoal-gray))] mb-4">Approved Reviews</h2>
+
+      {% if reviews|length > 0 %}
+        <div id="profile-review-map" class="w-full h-64 mb-6 rounded overflow-hidden"></div>
+      {% else %}
+        <p class="text-slate-500 italic mb-6">No reviews with location data to show.</p>
+      {% endif %}
+
+      <script>
+        function initProfileMap() {
+          const map = L.map('profile-review-map').setView([20, 0], 2);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+          }).addTo(map);
+
+          const reviewPoints = [
+            {% for rev in reviews %}
+              {% if rev.latitude and rev.longitude %}
+                {
+                  lat: {{ rev.latitude }},
+                  lng: {{ rev.longitude }},
+                  location: "{{ rev.city_state_country|escapejs }}",
+                  date: "{{ rev.created_at|date:'M j, Y' }}",
+                  rating: {{ rev.trip_worthiness|default:0 }}
+                },
+              {% endif %}
+            {% endfor %}
+          ];
+
+          if (reviewPoints.length > 0) {
+            reviewPoints.forEach(r => {
+              L.marker([r.lat, r.lng]).addTo(map)
+               .bindPopup(`<strong>${r.location}</strong><br/>Rated: ${r.rating}/5<br/>${r.date}`);
+            });
+            if (reviewPoints.length > 1) {
+              map.fitBounds(reviewPoints.map(r => [r.lat, r.lng]), { padding: [30, 30] });
+            } else {
+              map.setView([reviewPoints[0].lat, reviewPoints[0].lng], 6);
+            }
+          }
+        }
+
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-tab="reviews"]');
+          if (!btn) return;
+          if (!window._profileMapInitialized && document.getElementById('profile-review-map')) {
+            const link = document.createElement('link');
+            link.rel = "stylesheet";
+            link.href = "https://unpkg.com/leaflet/dist/leaflet.css";
+            document.head.appendChild(link);
+
+            const script = document.createElement('script');
+            script.src = "https://unpkg.com/leaflet/dist/leaflet.js";
+            script.onload = () => { initProfileMap(); window._profileMapInitialized = true; };
+            document.body.appendChild(script);
+          }
+        });
+      </script>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for rev in reviews|slice:":6" %}
+          <div class="border rounded-lg shadow hover:shadow-md transition overflow-hidden">
+            {% if rev.photo %}
+              <img src="{{ rev.photo.url }}" alt="Review Photo" class="w-full h-32 object-cover">
+            {% else %}
+              <div class="w-full h-32 bg-slate-200 grid place-items-center text-slate-400">No Image</div>
+            {% endif %}
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-slate-800">{{ rev.place_name }}</h3>
+              <p class="text-xs text-slate-500">{{ rev.created_at|date:"M j, Y" }}</p>
+              <div class="flex items-center gap-1 my-2" aria-label="Trip worthiness rating">
+                {% with rev.trip_worthiness|default:0 as score %}
+                  {% for _ in "12345"|slice:":score"|make_list %}
+                    <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M10 15l-5.878 3.09 1.122-6.545L.488 6.91l6.562-.955L10 0l2.95 5.955 6.562.955-4.756 4.635 1.122 6.545z"/>
+                    </svg>
+                  {% endfor %}
+                {% endwith %}
+              </div>
+              <p class="text-sm text-slate-600 line-clamp-2">{{ rev.content }}</p>
+
+              {% if rev.answers.exists %}
+                <button
+                  class="mt-2 text-[var(--sea-teal,var(--soft-teal))] text-sm hover:underline toggle-answers"
+                  data-id="{{ rev.pk }}"
+                >View Q&amp;A ↓</button>
+                <div id="answers-{{ rev.pk }}" class="mt-2 space-y-2 hidden">
+                  {% for ans in rev.answers.all %}
+                    <p class="text-xs text-slate-500 font-semibold">{{ ans.question.question_text }}</p>
+                    <p class="text-slate-800">{{ ans.answer_text }}</p>
+                  {% endfor %}
+                </div>
+              {% endif %}
+
+              <a href="{% url 'reviews:detail' rev.pk %}"
+                 class="mt-3 inline-block text-[var(--sea-teal,var(--soft-teal))] hover:underline text-sm">
+                Read More →
+              </a>
+            </div>
+          </div>
+        {% empty %}
+          <p class="text-slate-600 col-span-3">No approved reviews to display.</p>
+        {% endfor %}
+      </div>
+
+      <div class="mt-6 text-right">
+        <a href="{% url 'users:dashboard_reviews' %}"
+           class="text-[var(--sea-teal,var(--soft-teal))] text-sm hover:underline">
+          View All Reviews →
+        </a>
+      </div>
+    </section>
+
+    {# === Saved Guides === #}
+    <section id="guides" class="tab-panel hidden px-6 py-8 bg-white rounded-b-lg shadow-md" role="tabpanel" aria-labelledby="Saved Guides">
+      <h2 class="text-2xl font-semibold text-[var(--ink,var(--charcoal-gray))] mb-4">Saved Guides</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for sg in saved_guides|slice:":6" %}
+          {% with g=sg.guide %}
+            <div class="border rounded-lg shadow hover:shadow-md transition overflow-hidden">
+              <img src="{% if g.image %}{{ g.image.url }}{% else %}{% static 'images/guide-thumb.jpg' %}{% endif %}"
+                   alt="Guide cover" class="w-full h-32 object-cover">
+              <div class="p-4">
+                <h3 class="text-lg font-semibold text-slate-800">{{ g }}</h3>
+                <p class="text-xs text-slate-500">Saved {{ sg.saved_at|date:"M j, Y" }}</p>
+                <a href="{% url 'users:dashboard_guides' %}" class="mt-2 inline-block text-sm text-[var(--sea-teal,var(--soft-teal))] hover:underline">
+                  Open in Dashboard →
+                </a>
+              </div>
+            </div>
+          {% endwith %}
+        {% empty %}
+          <p class="text-slate-600">No saved guides yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    {# === Travel Plans === #}
+    <section id="plans" class="tab-panel hidden px-6 py-8 bg-white rounded-b-lg shadow-md" role="tabpanel" aria-labelledby="Travel Plans">
+      <h2 class="text-2xl font-semibold text-[var(--ink,var(--charcoal-gray))] mb-4">Travel Plans</h2>
+      <div class="space-y-4">
+        {% for trip in saved_plans|slice:":6" %}
+          <div class="border rounded-lg p-4 shadow hover:shadow-md transition">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-semibold text-slate-800">{{ trip.destination }}</h3>
+                <p class="text-xs text-slate-500">
+                  {% if trip.start_date %}{{ trip.start_date|date:"M j, Y" }}{% endif %}
+                  {% if trip.end_date %}– {{ trip.end_date|date:"M j, Y" }}{% endif %}
+                </p>
+              </div>
+              <a href="{% url 'planner:trip_planner' trip.id %}"
+                 class="text-sm text-[var(--sea-teal,var(--soft-teal))] hover:underline">Open Planner →</a>
+            </div>
+          </div>
+        {% empty %}
+          <p class="text-slate-600">No trips to show.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    {# === Trailblazer Storefront (tab) === #}
+    {% if tb and tb.unlocked_at %}
+      <section id="storefront" class="tab-panel hidden px-6 py-8 bg-white rounded-b-lg shadow-md" role="tabpanel" aria-labelledby="Storefront">
+        {% include "trailblazers/_storefront_grid.html" %}
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{# IMPORTANT: base.html exposes `extra_js`, not `scripts` #}
+{% block extra_js %}
+  {{ block.super }}
+  <script>
+    // Tab interactions + Q&A toggles
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabs = document.querySelectorAll('.tab-link');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      function deactivateAll() {
+        tabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('border-[var(--sea-teal,var(--soft-teal))]','text-[var(--ink,var(--charcoal-gray))]');
+          t.classList.add('text-slate-500','hover:text-slate-700','hover:border-slate-300');
+        });
+        panels.forEach(p => p.classList.add('hidden'));
+      }
+
+      function activate(tabEl) {
+        tabEl.setAttribute('aria-selected','true');
+        tabEl.classList.add('border-[var(--sea-teal,var(--soft-teal))]','text-[var(--ink,var(--charcoal-gray))]');
+        tabEl.classList.remove('text-slate-500','hover:text-slate-700','hover:border-slate-300');
+        const panel = document.getElementById(tabEl.dataset.tab);
+        if (panel) panel.classList.remove('hidden');
+      }
+
+      if (tabs.length) { deactivateAll(); activate(tabs[0]); }
+      tabs.forEach(tab => tab.addEventListener('click', e => {
+        e.preventDefault();
+        deactivateAll();
+        activate(tab);
+      }));
+
+      // Toggle Answers on Reviews
+      document.querySelectorAll('.toggle-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const con = document.getElementById(`answers-${btn.dataset.id}`);
+          if (!con) return;
+          con.classList.toggle('hidden');
+          btn.textContent = con.classList.contains('hidden') ? 'View Q&A ↓' : 'Hide Q&A ↑';
+        });
+      });
+    });
+  </script>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}{% if editing %}Edit{% else %}Add{% endif %} Loyalty Program{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto py-10">
+  <h1 class="text-2xl font-bold mb-6">{% if editing %}Edit{% else %}Add{% endif %} Program</h1>
+  <form method="post" class="space-y-4 bg-white p-6 rounded-lg shadow">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Program Name</label>
+      {{ form.program_name|add_class:"w-full p-2 border rounded" }}
+      {{ form.program_name.errors }}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Membership ID</label>
+      {{ form.membership_id|add_class:"w-full p-2 border rounded" }}
+      {{ form.membership_id.errors }}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Status</label>
+      {{ form.status|add_class:"w-full p-2 border rounded" }}
+      {{ form.status.errors }}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Points Balance</label>
+      {{ form.points_balance|add_class:"w-full p-2 border rounded" }}
+      {{ form.points_balance.errors }}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Joined Date</label>
+      {{ form.joined_date|add_class:"w-full p-2 border rounded" }}
+      {{ form.joined_date.errors }}
+    </div>
+
+    <button type="submit"
+            class="w-full bg-[var(--soft-teal)] text-white py-2 rounded hover:bg-[var(--soft-teal)/90]">
+      Save
+    </button>
+  </form>
+</div>
+{% endblock %}

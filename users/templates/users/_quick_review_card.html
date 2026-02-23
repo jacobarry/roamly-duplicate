@@ -1,0 +1,34 @@
+{# reviews/templates/reviews/_quick_review_card.html #}
+<div class="bg-white shadow rounded-lg p-4 flex flex-col sm:flex-row gap-4 mb-4">
+  {% if review.photo %}
+    <img src="{{ review.photo.url }}" alt="Photo" class="w-24 h-24 object-cover rounded-lg border" />
+  {% else %}
+    <div class="w-24 h-24 bg-gray-100 flex items-center justify-center rounded-lg text-gray-400 text-sm">
+      No Image
+    </div>
+  {% endif %}
+  <div class="flex-1">
+    <div class="flex justify-between items-center">
+      <h4 class="text-lg font-semibold text-gray-800">{{ review.place_name }}</h4>
+      <span class="text-xs px-2 py-1 rounded-full 
+        {% if review.recommend %}bg-green-100 text-green-600{% else %}bg-red-100 text-red-600{% endif %}">
+        {% if review.recommend %}Recommended{% else %}Not Recommended{% endif %}
+      </span>
+    </div>
+    <p class="text-sm text-gray-600 mt-1">{{ review.city_state_country }}</p>
+    <p class="text-sm text-gray-500 mt-1">
+      Visited {% if review.visit_date %}{{ review.visit_date|date:"M j, Y" }}{% else %}—{% endif %}
+    </p>
+    <div class="flex items-center gap-2 mt-2">
+      {% for i in "12345"|slice:":review.trip_worthiness"|make_list %}
+        <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M10 15l-5.878 3.09 1.122-6.545L.488 6.91l6.562-.955L10 0l2.95 5.955 6.562.955-4.756 4.635 1.122 6.545z" />
+        </svg>
+      {% endfor %}
+    </div>
+    <p class="text-gray-700 text-sm mt-2 line-clamp-3">{{ review.content }}</p>
+    <a href="{% url 'reviews:detail' review.id %}" class="mt-2 inline-block text-[var(--soft-teal)] hover:underline text-sm">
+      Read more →
+    </a>
+  </div>
+</div>

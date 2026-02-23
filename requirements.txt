@@ -1,0 +1,33 @@
+# Web framework
+Django==5.1.4
+
+# WSGI server for Cloud Run
+gunicorn>=21
+
+# Static files (served from the container)
+whitenoise==6.9.0
+
+# Database (PostgreSQL, psycopg v3)
+psycopg[binary]==3.2.9
+
+# Media storage on Google Cloud Storage
+django-storages==1.14.6
+google-cloud-storage==3.3.1
+
+# APIs & helpers
+djangorestframework==3.16.1
+django-widget-tweaks==1.5.0
+stripe==12.5.1
+python-dateutil==2.9.0.post0
+python-dotenv==1.1.1
+
+# Image handling for ImageField/FileField
+Pillow==11.3.0
+
+beautifulsoup4==4.12.3
+openai>=1.0.0,<2.0.0
+
+# PDF generator
+weasyprint>=61,<62
+
+

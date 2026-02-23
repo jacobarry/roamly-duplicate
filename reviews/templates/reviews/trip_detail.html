@@ -1,0 +1,143 @@
+{# templates/reviews/trip_detail.html #}
+{% extends "base.html" %}
+{% load static widget_tweaks %}
+
+{% block title %}{{ trip.title }} | Roamly{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-12 space-y-8">
+  {# --- Trip Header --- #}
+  <div class="bg-white rounded-lg shadow p-6 flex flex-col md:flex-row items-center gap-6">
+    <div class="flex-1">
+      <h2 class="text-2xl font-bold text-[var(--charcoal-gray)]">{{ trip.title }}</h2>
+      <p class="text-gray-600">
+        {{ trip.destination }} &middot;
+        {{ trip.start_date|date:"M j, Y" }} – {{ trip.end_date|date:"M j, Y" }} &middot;
+        {{ trip.time_of_year }}
+      </p>
+      <p class="mt-2 text-sm">
+        Budget: <strong>{{ trip.get_budget_level_display }}</strong> &middot;
+        Style: <strong>{{ trip.get_travel_style_display }}</strong> &middot;
+        Rating: <strong>{{ trip.overall_rating }}/5</strong>
+      </p>
+    </div>
+    <div>
+      <a
+        href="{% url 'reviews:submit_full_review' %}"
+        class="px-4 py-2 bg-[var(--soft-teal)] text-white rounded-md hover:bg-[var(--soft-teal)/90] transition"
+      >
+        Edit Full-Trip Review
+      </a>
+    </div>
+  </div>
+
+  {# --- Four Category Panels --- #}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+    {% for cat, qs_quick in categories_with_reviews %}
+      <div class="bg-white rounded-lg shadow overflow-hidden">
+        {# Panel header with “+ Add … Review” #}
+        <div class="bg-[var(--burnt-orange)] bg-opacity-10 px-6 py-4 flex justify-between items-center">
+          <h3 class="text-lg font-semibold text-[var(--charcoal-gray)]">{{ cat.name }}</h3>
+          <button
+            data-cat-slug="{{ cat.slug }}"
+            data-trip-id="{{ trip.id }}"
+            class="open-quick-modal px-3 py-1 bg-[var(--soft-teal)] text-white rounded hover:bg-[var(--soft-teal)/90] text-sm"
+          >
+            + Add {{ cat.name }} Review
+          </button>
+        </div>
+
+        {# If any quick reviews exist in this category, list them as cards #}
+        {% if qs_quick %}
+          <div class="p-4 grid grid-cols-1 gap-4">
+            {% for rev in qs_quick %}
+              <div class="border rounded-lg shadow-sm p-4 flex gap-4">
+                {% if rev.photo %}
+                  <img src="{{ rev.photo.url }}" alt="" class="w-16 h-16 object-cover rounded-md border" />
+                {% else %}
+                  <div class="w-16 h-16 bg-gray-100 flex items-center justify-center rounded-md text-gray-400 text-xs">
+                    No Img
+                  </div>
+                {% endif %}
+                <div class="flex-1">
+                  <p class="font-medium text-gray-800">{{ rev.place_name }}</p>
+                  <p class="text-sm text-gray-600">{{ rev.city_state_country }}</p>
+                  <p class="text-sm text-gray-500 mt-1 line-clamp-2">{{ rev.content|truncatechars:80 }}</p>
+                  <p class="mt-1 text-xs text-gray-500">
+                    {{ rev.created_at|date:"M j, Y" }} &middot;
+                    Worth: <strong>{{ rev.get_trip_worthiness_display }}</strong>
+                  </p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="p-4 text-center text-gray-500">No reviews yet.</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{# --- Hidden Modal (initially hidden) --- #}
+<div
+  id="quickReviewModal"
+  class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 items-center justify-center"
+>
+  <div class="bg-white rounded-lg max-w-lg w-full mx-4 md:mx-auto p-6 relative">
+    <button id="closeQuickModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl leading-none">
+      &times;
+    </button>
+    <h4 class="text-xl font-semibold mb-4 text-[var(--charcoal-gray)]">
+      Submit a <span id="modalCatName"></span> Review
+    </h4>
+    <div id="quickReviewFormContainer">
+      {# AJAX will inject the <form> fragment here #}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Helper to select an element
+  function $qs(selector) {
+    return document.querySelector(selector);
+  }
+
+  // 1) When “+ Add … Review” is clicked, open the modal and fetch the form via AJAX:
+  document.querySelectorAll(".open-quick-modal").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const tripId = btn.dataset.tripId;
+      const catSlug = btn.dataset.catSlug;
+      const catName = btn.closest("div.bg-white").querySelector("h3").textContent;
+
+      // Set header text
+      $qs("#modalCatName").textContent = catName;
+
+      // Build URL: e.g. "/reviews/submit/123/hotels/"
+      const url = "{% url 'reviews:submit_review_for_trip' trip_id=0 cat_slug='dummy' %}"
+        .replace("/0/dummy/", `/${tripId}/${catSlug}/`);
+
+      const res = await fetch(url);
+      const html = await res.text();
+
+      // Inject the returned <form> into the modal:
+      $qs("#quickReviewFormContainer").innerHTML = html;
+      $qs("#quickReviewModal").classList.remove("hidden");
+    });
+  });
+
+  // 2) Close modal when “×” is clicked
+  $qs("#closeQuickModal").addEventListener("click", () => {
+    $qs("#quickReviewModal").classList.add("hidden");
+  });
+
+  // 3) Clicking outside the white box also closes it
+  $qs("#quickReviewModal").addEventListener("click", e => {
+    if (e.target.id === "quickReviewModal") {
+      $qs("#quickReviewModal").classList.add("hidden");
+    }
+  });
+</script>
+{% endblock %}

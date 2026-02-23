@@ -1,0 +1,22 @@
+{% with props=block.props %}
+  <div class="mb-8">
+    <h2 class="text-xl font-semibold mb-4 text-center">
+      {{ props.title|default_if_none:"Meet Me on Video" }}
+    </h2>
+
+    {% if props.embed_url %}
+      <div class="relative pb-[56.25%] h-0 overflow-hidden rounded-xl shadow-lg">
+        <iframe
+          class="absolute top-0 left-0 w-full h-full"
+          src="{{ props.embed_url }}"
+          title="Video Introduction"
+          frameborder="0"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+      </div>
+    {% else %}
+      <p class="text-center text-gray-500">No video added yet.</p>
+    {% endif %}
+  </div>
+{% endwith %}

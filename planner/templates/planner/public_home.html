@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Plan Your Trip | Roamly{% endblock %}
+
+{% block content %}
+<!-- Hero + Primary CTA -->
+<div class="relative h-96 bg-cover bg-center" style="background-image: url('{% static "images/planner-hero.jpg" %}');">
+  <div class="absolute inset-0 bg-black/60 flex flex-col justify-center items-center text-center px-4">
+    <h1 class="text-5xl font-bold text-white mb-4">Plan Your Dream Trip</h1>
+    <p class="text-lg text-gray-200 mb-6">Drag, drop, and organize—create your perfect itinerary in minutes.</p>
+    <!-- Uses guides:trip_planner, which creates a Trip then redirects into the planner -->
+    <a href="{% url 'guides:trip_planner' %}" class="bg-orange-600 text-white px-6 py-3 rounded-lg hover:bg-orange-700">
+      🚀 Start Planning Now
+    </a>
+  </div>
+</div>
+
+<!-- Social Proof / Stats -->
+<section class="bg-white py-12">
+  <div class="max-w-4xl mx-auto text-center grid grid-cols-1 sm:grid-cols-3 gap-8">
+    <div>
+      <p class="text-4xl font-extrabold text-[var(--soft-teal)]">25K+</p>
+      <p class="text-gray-600">Trips Planned</p>
+    </div>
+    <div>
+      <p class="text-4xl font-extrabold text-[var(--soft-teal)]">4.8★</p>
+      <p class="text-gray-600">Average User Rating</p>
+    </div>
+    <div>
+      <p class="text-4xl font-extrabold text-[var(--soft-teal)]">10K+</p>
+      <p class="text-gray-600">Happy Travelers</p>
+    </div>
+  </div>
+</section>
+
+<!-- Email Capture Lead Magnet -->
+<section class="bg-teal-50 py-12">
+  <div class="max-w-3xl mx-auto text-center px-4">
+    <h2 class="text-2xl font-bold mb-4">Claim Your Free 7-Day Sample Itinerary</h2>
+    <form method="post" action="#" class="flex flex-col sm:flex-row gap-4 justify-center">
+      {% csrf_token %}
+      <input type="email" name="email" placeholder="Your email address"
+             class="w-full sm:flex-1 p-3 border rounded" required>
+      <button type="submit"
+              class="bg-[var(--soft-teal)] text-white px-6 py-3 rounded hover:bg-[var(--soft-teal)/90]">
+        Send Me the PDF
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Feature Deep-Dive Tabs (Alpine.js) -->
+<section class="py-12">
+  <div class="max-w-5xl mx-auto px-4">
+    <h2 class="text-2xl font-bold text-center mb-6">How It Works</h2>
+    <div x-data="{ tab: 'drag' }">
+      <nav class="flex justify-center space-x-6 mb-6 text-gray-700">
+        <button @click="tab='drag'" :class="tab==='drag' ? 'border-b-2 border-[var(--soft-teal)]' : ''">Drag &amp; Drop</button>
+        <button @click="tab='time'" :class="tab==='time' ? 'border-b-2 border-[var(--soft-teal)]' : ''">Time-Block View</button>
+        <button @click="tab='pdf'"  :class="tab==='pdf'  ? 'border-b-2 border-[var(--soft-teal)]' : ''">PDF Export</button>
+      </nav>
+
+      <div x-show="tab==='drag'" class="text-center" x-cloak>
+        <img src="{% static 'images/demo-drag.gif' %}" alt="Drag & Drop Demo" class="mx-auto rounded shadow-lg" />
+        <p class="mt-4 text-gray-700">Effortlessly move activities between days and slots.</p>
+      </div>
+      <div x-show="tab==='time'" class="text-center" x-cloak>
+        <img src="{% static 'images/demo-timeblock.gif' %}" alt="Time-Block Demo" class="mx-auto rounded shadow-lg" />
+        <p class="mt-4 text-gray-700">Visualize your itinerary in hourly slots.</p>
+      </div>
+      <div x-show="tab==='pdf'" class="text-center" x-cloak>
+        <img src="{% static 'images/demo-pdf.gif' %}" alt="PDF Export Demo" class="mx-auto rounded shadow-lg" />
+        <p class="mt-4 text-gray-700">Download or print a beautifully formatted PDF.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Mini-Demo -->
+<section class="bg-gray-50 py-12">
+  <div class="max-w-3xl mx-auto px-4 text-center">
+    <h2 class="text-2xl font-bold mb-4">Try It Right Here</h2>
+    <p class="text-gray-600 mb-6">Drag this sample activity into “Drop Here” to see it in action.</p>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white p-4 rounded shadow">
+        <button id="demoDrag" draggable="true"
+                class="cursor-move px-3 py-2 bg-[var(--soft-teal)] text-white rounded">
+          ▶︎ Sample: Sunrise Hike
+        </button>
+      </div>
+      <div class="bg-white p-4 rounded shadow relative">
+        <div id="demoDrop" class="h-48 border-2 border-dashed border-gray-300 rounded p-2 flex items-center justify-center">
+          <p class="text-gray-500 text-sm">Drop Here</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile-First Teaser -->
+<section class="py-12">
+  <div class="max-w-5xl mx-auto px-4 flex flex-col lg:flex-row items-center gap-8">
+    <div class="lg:w-1/2 text-center lg:text-left">
+      <h2 class="text-2xl font-bold mb-4">Works On Any Device</h2>
+      <p class="text-gray-700 mb-4">Plan on desktop, tablet, or phone—your itinerary syncs everywhere.</p>
+      <a href="{% url 'guides:trip_planner' %}"
+         class="bg-[var(--soft-teal)] text-white px-6 py-3 rounded hover:bg-[var(--soft-teal)/90]">
+        Start Planning
+      </a>
+    </div>
+    <div class="lg:w-1/2">
+      <img src="{% static 'images/phone-mockup.png' %}"
+           alt="Mobile Planner Screenshot"
+           class="mx-auto shadow-lg rounded-lg">
+    </div>
+  </div>
+</section>
+
+<!-- Trust & Security -->
+<section class="bg-white py-12">
+  <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center gap-6 text-center">
+    <img src="{% static 'images/shield-icon.svg' %}" alt="Secure" class="w-16 h-16 mx-auto">
+    <div>
+      <h3 class="text-xl font-semibold">Bank-Level Security</h3>
+      <p class="text-gray-600">All your data—loyalty numbers, passport scans—are encrypted and safe with us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Accordion -->
+<section class="bg-teal-50 py-12">
+  <div class="max-w-3xl mx-auto px-4">
+    <h2 class="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+    <div x-data="{ open: null }" class="space-y-4">
+      <div>
+        <button @click="open === 1 ? open = null : open = 1"
+                class="w-full text-left p-4 bg-white rounded shadow flex justify-between items-center">
+          <span>Can I sync my plan with Google Calendar?</span>
+          <span x-text="open === 1 ? '−' : '+'"></span>
+        </button>
+        <div x-show="open===1" x-cloak class="p-4 bg-white rounded-b shadow-inner text-gray-700">
+          Yes—export your plan as .ics and import it anywhere.
+        </div>
+      </div>
+      <div>
+        <button @click="open === 2 ? open = null : open = 2"
+                class="w-full text-left p-4 bg-white rounded shadow flex justify-between items-center">
+          <span>How do I share with friends?</span>
+          <span x-text="open === 2 ? '−' : '+'"></span>
+        </button>
+        <div x-show="open===2" x-cloak class="p-4 bg-white rounded-b shadow-inner text-gray-700">
+          Simply click “Share” to generate a public link or invite by email.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Community Inspiration Grid -->
+<section class="py-12">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-2xl font-bold text-center mb-6">Get Inspired by Real Itineraries</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for plan in featured_plans %}
+      <div class="bg-white rounded-lg shadow overflow-hidden">
+        <img src="{{ plan.thumbnail_url }}" alt="{{ plan.name }}" class="h-40 w-full object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold mb-1">{{ plan.name }}</h3>
+          <p class="text-gray-500 text-sm">{{ plan.duration }} days • {{ plan.stops|length }} stops</p>
+          <a href="{{ plan.url }}" class="text-[var(--soft-teal)] hover:underline text-sm">View Plan →</a>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center text-gray-500 col-span-full">No featured plans yet. Check back soon!</p>
+      {% endfor %}
+    </div>
+    <div class="mt-8 text-center">
+      <a href="{% url 'guides:home' %}" class="text-[var(--soft-teal)] hover:underline">Explore all itineraries →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="bg-[var(--soft-teal)] py-12">
+  <div class="max-w-3xl mx-auto text-center text-white px-4">
+    <h2 class="text-3xl font-bold mb-4">Ready to build your own adventure?</h2>
+    <a href="{% url 'guides:trip_planner' %}"
+       class="bg-orange-600 hover:bg-orange-700 px-8 py-3 rounded-lg">
+      Start Planning Today
+    </a>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+  <!-- Alpine.js for tabs + FAQ accordions -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Mini demo: robust drag/drop handlers -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const drag = document.getElementById('demoDrag');
+      const drop = document.getElementById('demoDrop');
+
+      drag.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', 'Sample: Sunrise Hike');
+      });
+
+      drop.addEventListener('dragover', (e) => e.preventDefault());
+      drop.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const text = e.dataTransfer.getData('text/plain') || 'Item';
+        drop.innerHTML = '<p class="text-sm text-gray-700">Dropped: ' + text + '</p>';
+        drop.classList.remove('border-gray-300');
+        drop.classList.add('border-[var(--soft-teal)]', 'bg-[var(--soft-teal)]/10');
+      });
+    });
+  </script>
+{% endblock %}

@@ -1,0 +1,484 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Complete Your Profile | Roamly{% endblock %}
+
+{% block content %}
+<div
+  class="relative min-h-screen w-full bg-cover bg-center flex items-center justify-center"
+  style="background-image: url('{% static "images/signin-hero.jpg" %}');"
+>
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <div class="relative z-10 bg-white/90 backdrop-blur-sm max-w-screen-2xl w-full mx-4 md:mx-0 px-6 py-10 shadow-xl rounded-xl">
+    <!-- Wizard Header -->
+    <h1 class="text-3xl font-bold text-center text-[var(--charcoal-gray)] mb-6">
+      Complete Your <span class="text-[var(--burnt-orange)]">Roamly</span> Profile
+    </h1>
+
+    <!-- Progress Bar -->
+    <div class="mb-8">
+      <div class="flex justify-between mb-2 text-sm text-gray-600 font-medium">
+        <span>Step <span id="current-step-label">1</span> of <span id="total-steps-label">4</span></span>
+        <span id="step-title">Profile Info</span>
+      </div>
+      <div
+        class="w-full bg-gray-200 rounded-full h-2"
+        role="progressbar"
+        aria-label="Profile setup progress"
+        aria-valuemin="1"
+        aria-valuemax="4"
+        aria-valuenow="1"
+      >
+        <div id="progress-bar" class="h-2 bg-[var(--soft-teal)] rounded-full" style="width: 25%;"></div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="wizard-form" method="post" enctype="multipart/form-data" class="w-full pb-28">
+      {% csrf_token %}
+
+      <!-- STEP 1: Profile Info -->
+      <div class="step" id="step-1" role="tabpanel">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">Your Profile</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+          <div>
+            <label for="{{ form.first_name.id_for_label }}" class="block text-sm font-medium text-gray-700">
+              First Name<span class="text-red-500">*</span>
+            </label>
+            {{ form.first_name|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+            {% if form.first_name.errors %}<p class="text-sm text-red-600 mt-1">{{ form.first_name.errors.0 }}</p>{% endif %}
+          </div>
+          <div>
+            <label for="{{ form.last_name.id_for_label }}" class="block text-sm font-medium text-gray-700">
+              Last Name<span class="text-red-500">*</span>
+            </label>
+            {{ form.last_name|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+            {% if form.last_name.errors %}<p class="text-sm text-red-600 mt-1">{{ form.last_name.errors.0 }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="{{ form.hometown.id_for_label }}" class="block text-sm font-medium text-gray-700">Hometown</label>
+          {{ form.hometown|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.hometown.errors %}<p class="text-sm text-red-600 mt-1">{{ form.hometown.errors.0 }}</p>{% endif %}
+        </div>
+
+        <div class="mb-4">
+          <label for="{{ form.bio.id_for_label }}" class="block text-sm font-medium text-gray-700">About Me</label>
+          {{ form.bio|add_class:"w-full px-4 py-2 border rounded-md text-sm focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.bio.errors %}<p class="text-sm text-red-600 mt-1">{{ form.bio.errors.0 }}</p>{% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+          <div>
+            <label for="{{ form.profile_picture.id_for_label }}" class="block text-sm font-medium text-gray-700">Profile Picture</label>
+            {{ form.profile_picture|add_class:"w-full px-4 py-2 border rounded-md" }}
+            {% if form.profile_picture.errors %}<p class="text-sm text-red-600 mt-1">{{ form.profile_picture.errors.0 }}</p>{% endif %}
+            <div class="mt-4 text-center">
+              <img
+                id="previewImage"
+                src="{% if form.instance.profile_picture %}{{ form.instance.profile_picture.url }}{% else %}{% static "images/avatar-placeholder.jpg" %}{% endif %}"
+                alt="Profile preview"
+                class="w-24 h-24 object-cover rounded-full mx-auto border shadow"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="{{ form.cover_photo.id_for_label }}" class="block text-sm font-medium text-gray-700">Cover Photo</label>
+            {{ form.cover_photo|add_class:"w-full px-4 py-2 border rounded-md" }}
+            {% if form.cover_photo.errors %}<p class="text-sm text-red-600 mt-1">{{ form.cover_photo.errors.0 }}</p>{% endif %}
+            <div class="mt-4">
+              <img
+                id="coverPreview"
+                src="{% if form.instance.cover_photo %}{{ form.instance.cover_photo.url }}{% else %}{% static "images/travel-banner.jpg" %}{% endif %}"
+                alt="Cover preview"
+                class="w-full h-48 object-cover rounded-lg border shadow"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Travel Preferences -->
+      <div class="step hidden" id="step-2" role="tabpanel" aria-hidden="true">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">Travel Preferences</h2>
+
+        <div class="mb-4">
+          <label for="{{ form.favorite_location.id_for_label }}" class="block text-sm font-medium text-gray-700">
+            Favorite Travel Location
+          </label>
+          {{ form.favorite_location|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.favorite_location.errors %}<p class="text-sm text-red-600 mt-1">{{ form.favorite_location.errors.0 }}</p>{% endif %}
+        </div>
+
+        <div class="mb-4">
+          <label for="{{ form.bucket_list_trip.id_for_label }}" class="block text-sm font-medium text-gray-700">
+            Bucket List Trip
+          </label>
+          {{ form.bucket_list_trip|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring focus:border-[var(--soft-teal)]" }}
+          {% if form.bucket_list_trip.errors %}<p class="text-sm text-red-600 mt-1">{{ form.bucket_list_trip.errors.0 }}</p>{% endif %}
+        </div>
+
+        <div class="mb-1 flex items-center justify-between">
+          <p class="block text-sm font-medium text-gray-700">Preferred Travel Type(s)<span class="text-red-500">*</span></p>
+          <p class="text-xs text-gray-500"><span id="tt-count">0</span> selected</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="travel-types-group">
+          {% with selected=form.travel_types.value %}
+            {% for value, label in form.travel_types.field.choices %}
+              <label class="cursor-pointer block" for="id_travel_types_{{ forloop.counter0 }}">
+                <input
+                  type="checkbox"
+                  id="id_travel_types_{{ forloop.counter0 }}"
+                  name="{{ form.travel_types.name }}"
+                  value="{{ value }}"
+                  class="sr-only peer"
+                  {% if selected and value in selected %}checked{% endif %}
+                >
+                <span class="flex items-center justify-center px-4 py-2 rounded-full border text-sm font-medium transition
+                             border-gray-300 text-gray-700 bg-white
+                             peer-checked:bg-[var(--soft-teal)] peer-checked:text-white peer-checked:border-[var(--soft-teal)]
+                             peer-focus:ring-2 peer-focus:ring-offset-1 peer-focus:ring-[var(--soft-teal)]">
+                  <svg class="mr-2 h-4 w-4 hidden peer-checked:block" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  {{ label }}
+                </span>
+              </label>
+            {% endfor %}
+          {% endwith %}
+        </div>
+        {% if form.travel_types.errors %}<p class="text-sm text-red-600 mt-2">{{ form.travel_types.errors.0 }}</p>{% endif %}
+      </div>
+
+      <!-- STEP 3: Subscription Plan -->
+      <div class="step hidden" id="step-3" role="tabpanel" aria-hidden="true">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">Choose Your Plan</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          {% for value, label in form.subscription_type.field.choices %}
+            <label class="cursor-pointer" for="id_subscription_type_{{ forloop.counter0 }}">
+              <input
+                type="radio"
+                id="id_subscription_type_{{ forloop.counter0 }}"
+                name="{{ form.subscription_type.name }}"
+                value="{{ value }}"
+                class="sr-only peer"
+                {% if form.subscription_type.value == value %}
+                  checked
+                {% elif not form.subscription_type.value and value == 'free' %}
+                  checked
+                {% endif %}
+              >
+              <div class="border rounded-lg p-4 text-center transition-all duration-200
+                          peer-checked:bg-[var(--burnt-orange)] peer-checked:text-white hover:shadow-md">
+                <div class="text-lg font-semibold">
+                  {% if value == 'ad_free' %}Ad-Free{% else %}Free{% endif %}
+                </div>
+                <div class="text-sm mt-1 text-gray-500 peer-checked:text-white/90">
+                  {% if value == 'ad_free' %}More monthly guides, no ads{% else %}Great for getting started{% endif %}
+                </div>
+              </div>
+            </label>
+          {% endfor %}
+        </div>
+
+        {% if form.billing_cycle %}
+          <div class="mb-2">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Billing Cycle<span class="text-red-500">*</span></label>
+            <div class="flex flex-wrap items-center gap-3">
+              {% for value, label in form.billing_cycle.field.choices %}
+                <label class="inline-flex items-center cursor-pointer" for="id_billing_cycle_{{ forloop.counter0 }}">
+                  <input
+                    type="radio"
+                    id="id_billing_cycle_{{ forloop.counter0 }}"
+                    name="{{ form.billing_cycle.name }}"
+                    value="{{ value }}"
+                    class="sr-only peer"
+                    {% if form.billing_cycle.value == value %}
+                      checked
+                    {% elif not form.billing_cycle.value and forloop.first %}
+                      checked
+                    {% endif %}
+                  >
+                  <span class="px-4 py-2 rounded-full border border-gray-300 text-sm font-medium
+                               peer-checked:bg-[var(--burnt-orange)] peer-checked:text-white
+                               hover:bg-[var(--soft-teal)] hover:text-white transition">
+                    {{ label }}
+                  </span>
+                </label>
+              {% endfor %}
+            </div>
+            {% if form.billing_cycle.errors %}<p class="text-sm text-red-600 mt-1">{{ form.billing_cycle.errors.0 }}</p>{% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- STEP 4: Finish / Checkout -->
+      <div class="step hidden" id="step-4" role="tabpanel" aria-hidden="true">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">Finish</h2>
+
+        <div id="free-plan-message" class="hidden text-sm text-gray-700 bg-gray-50 border rounded p-4 mb-6">
+          You’ve selected the <strong>Free</strong> plan. No payment is required. Click “Finish &amp; Save” to complete your profile.
+        </div>
+
+        <div id="adfree-plan-message" class="hidden text-sm text-gray-700 bg-gray-50 border rounded p-4 mb-6">
+          You’ve selected <strong>Ad-Free</strong>. Click “Secure checkout” to subscribe via Stripe Checkout.
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="stripe-checkout-btn"
+            class="hidden px-4 py-2 rounded text-white bg-orange-600 hover:bg-orange-700"
+            style="background-color: var(--burnt-orange);"
+          >
+            Secure checkout
+          </button>
+          <span id="stripe-missing-note" class="hidden text-xs text-red-600">
+            Stripe key not configured. Please contact support or choose Free for now.
+          </span>
+        </div>
+      </div>
+
+      <!-- Sticky Navigation Footer -->
+      <div class="sticky bottom-0 left-0 right-0 mt-8 -mx-6 px-6 py-4 bg-white border-t rounded-b-xl flex justify-between z-40 shadow-sm">
+        <button
+          type="button"
+          id="prev-btn"
+          class="px-4 py-2 rounded bg-gray-300 text-gray-700 hover:bg-gray-400 disabled:opacity-50"
+          disabled
+          aria-label="Previous Step"
+        >
+          Back
+        </button>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            id="next-btn"
+            class="px-5 py-2 rounded-lg font-medium text-white bg-teal-600 hover:bg-orange-600"
+            style="background-color: var(--soft-teal);"
+            aria-label="Next Step"
+          >
+            Next
+          </button>
+          <button
+            type="submit"
+            id="submit-btn"
+            class="hidden px-5 py-2 rounded-lg font-medium text-white bg-teal-600 hover:bg-orange-600"
+            style="background-color: var(--soft-teal);"
+            aria-label="Finish & Save"
+          >
+            Finish &amp; Save
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    function getCookie(name) {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+
+    const steps = document.querySelectorAll(".step");
+    const nextBtn = document.getElementById("next-btn");
+    const prevBtn = document.getElementById("prev-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const progressBar = document.getElementById("progress-bar");
+    const stepTitle = document.getElementById("step-title");
+    const currentStepLabel = document.getElementById("current-step-label");
+    const totalStepsLabel = document.getElementById("total-steps-label");
+    const progressContainer = document.querySelector('[role="progressbar"]');
+    const ttCount = document.getElementById("tt-count");
+
+    const stripeBtn = document.getElementById("stripe-checkout-btn");
+    const stripeMissingNote = document.getElementById("stripe-missing-note");
+    const freeMsg = document.getElementById("free-plan-message");
+    const adfreeMsg = document.getElementById("adfree-plan-message");
+
+    const titles = ["Profile Info", "Travel Preferences", "Subscription Plan", "Finish"];
+    totalStepsLabel.textContent = steps.length;
+    let currentStep = 0;
+
+    function updateTravelTypeCount() {
+      const n = document.querySelectorAll('input[name="{{ form.travel_types.name }}"]:checked').length;
+      ttCount.textContent = n;
+    }
+    updateTravelTypeCount();
+
+    function updateAriaProgress() {
+      progressContainer.setAttribute("aria-valuenow", currentStep + 1);
+    }
+
+    function selectedPlan() {
+      const el = document.querySelector('input[name="{{ form.subscription_type.name }}"]:checked');
+      return el ? el.value : "free";
+    }
+
+    function updateStep() {
+      steps.forEach((step, index) => {
+        const isVisible = index === currentStep;
+        step.classList.toggle("hidden", !isVisible);
+        step.setAttribute("aria-hidden", (!isVisible).toString());
+      });
+
+      currentStepLabel.textContent = currentStep + 1;
+      stepTitle.textContent = titles[currentStep];
+
+      const percent = Math.round(((currentStep + 1) / steps.length) * 100);
+      progressBar.style.width = `${percent}%`;
+      updateAriaProgress();
+
+      prevBtn.disabled = (currentStep === 0);
+      nextBtn.classList.toggle("hidden", currentStep === steps.length - 1);
+      submitBtn.classList.toggle("hidden", currentStep !== steps.length - 1);
+
+      if (currentStep === 3) {
+        const plan = selectedPlan();
+        if (plan === "free") {
+          freeMsg.classList.remove("hidden");
+          adfreeMsg.classList.add("hidden");
+          stripeBtn.classList.add("hidden");
+          stripeMissingNote.classList.add("hidden");
+        } else {
+          freeMsg.classList.add("hidden");
+          adfreeMsg.classList.remove("hidden");
+          const pubKey = "{{ STRIPE_PUBLIC_KEY|default:'' }}";
+          if (pubKey) {
+            stripeBtn.classList.remove("hidden");
+            stripeMissingNote.classList.add("hidden");
+            if (!window._stripe) window._stripe = Stripe(pubKey);
+          } else {
+            stripeBtn.classList.add("hidden");
+            stripeMissingNote.classList.remove("hidden");
+          }
+        }
+      }
+    }
+
+    function validateCurrentStep() {
+      if (currentStep === 0) {
+        const firstNameInput = document.getElementById("{{ form.first_name.id_for_label }}");
+        const lastNameInput  = document.getElementById("{{ form.last_name.id_for_label }}");
+        if (!firstNameInput?.value.trim() || !lastNameInput?.value.trim()) {
+          alert("Please enter both First Name and Last Name.");
+          return false;
+        }
+      }
+      if (currentStep === 1) {
+        const checkedTypes = document.querySelectorAll('input[name="{{ form.travel_types.name }}"]:checked');
+        if (checkedTypes.length === 0) {
+          alert("Please select at least one Preferred Travel Type.");
+          return false;
+        }
+      }
+      if (currentStep === 2) {
+        const planChecked = document.querySelector('input[name="{{ form.subscription_type.name }}"]:checked');
+        if (!planChecked) {
+          alert("Please select a Subscription Plan.");
+          return false;
+        }
+        {% if form.billing_cycle %}
+        const cycleChecked = document.querySelector('input[name="{{ form.billing_cycle.name }}"]:checked');
+        if (!cycleChecked) {
+          alert("Please select a Billing Cycle.");
+          return false;
+        }
+        {% endif %}
+      }
+      return true;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (!validateCurrentStep()) return;
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        updateStep();
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        updateStep();
+      }
+    });
+
+    document.querySelectorAll('input[name="{{ form.subscription_type.name }}"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        if (currentStep === 3) updateStep();
+      });
+    });
+
+    document.getElementById("travel-types-group")?.addEventListener("change", (e) => {
+      if (e.target && e.target.name === "{{ form.travel_types.name }}") {
+        updateTravelTypeCount();
+      }
+    });
+
+    const profileInput = document.getElementById("{{ form.profile_picture.id_for_label }}");
+    const previewImage = document.getElementById("previewImage");
+    profileInput?.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (file) previewImage.src = URL.createObjectURL(file);
+    });
+
+    const coverInput = document.getElementById("{{ form.cover_photo.id_for_label }}");
+    const coverPreview = document.getElementById("coverPreview");
+    coverInput?.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (file) coverPreview.src = URL.createObjectURL(file);
+    });
+
+    document.getElementById("stripe-checkout-btn").addEventListener("click", async (e) => {
+      e.preventDefault();
+      const pubKey = "{{ STRIPE_PUBLIC_KEY|default:'' }}";
+      if (!pubKey) return;
+
+      try {
+        const formData = new FormData();
+        formData.append("subscription_type", "ad_free");
+
+        const response = await fetch("{% url 'users:create_checkout_session' %}", {
+          method: "POST",
+          body: formData,
+          headers: { "X-CSRFToken": getCookie("csrftoken") },
+        });
+
+        const data = await response.json();
+        if (data.sessionId && window._stripe) {
+          await window._stripe.redirectToCheckout({ sessionId: data.sessionId });
+        } else {
+          alert(data.error || "Error creating checkout session.");
+        }
+      } catch (err) {
+        console.error("Stripe error:", err);
+        alert("Network error. Please try again.");
+      }
+    });
+
+    document.getElementById("wizard-form").addEventListener("submit", (e) => {
+      if (selectedPlan() === "ad_free") {
+        e.preventDefault();
+        if (currentStep !== 3) {
+          currentStep = 3;
+          updateStep();
+        }
+      }
+    });
+
+    updateStep();
+  });
+</script>
+{% endblock %}

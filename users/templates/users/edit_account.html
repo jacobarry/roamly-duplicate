@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Account Settings | Roamly{% endblock %}
+
+{% block nav %}
+  {% include 'navbar_user.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-12">
+  <h1 class="text-3xl font-bold text-[var(--charcoal-gray)] mb-8">Account Settings</h1>
+
+  <form method="POST" class="bg-white shadow rounded-lg p-6 space-y-8">
+    {% csrf_token %}
+
+    <!-- Email Update -->
+    <div>
+      <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+      <input type="email" name="email" id="email" value="{{ user.email }}" class="w-full border rounded-md px-3 py-2 focus:outline-none focus:ring focus:border-[var(--soft-teal)]" />
+    </div>
+
+    <!-- Password Update -->
+    <div>
+      <h2 class="text-lg font-semibold text-[var(--charcoal-gray)] mb-3">Change Password</h2>
+      {{ password_form.as_p }}
+    </div>
+
+    <!-- Submit -->
+    <div class="flex justify-end pt-4">
+      <button type="submit" class="bg-[var(--soft-teal)] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[var(--burnt-orange)] transition">
+        Save Changes
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

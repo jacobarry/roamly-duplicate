@@ -1,0 +1,5 @@
+# Based on default .gcloudignore; keep source files
+# Ignore VCS and big local node_modules
+.git
+**/.git
+**/node_modules

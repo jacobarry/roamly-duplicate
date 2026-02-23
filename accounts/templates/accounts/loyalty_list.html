@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Loyalty Programs{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-10">
+  <h1 class="text-2xl font-bold mb-6">My Loyalty & Rewards Programs</h1>
+  <a href="{% url 'accounts:loyalty_create' %}"
+     class="mb-4 inline-block bg-[var(--soft-teal)] text-white px-4 py-2 rounded hover:bg-[var(--soft-teal)/90]">
+    + Add New Program
+  </a>
+
+  <table class="w-full bg-white shadow rounded-lg">
+    <thead>
+      <tr class="bg-gray-100 text-left">
+        <th class="px-4 py-2">Program</th>
+        <th class="px-4 py-2">ID</th>
+        <th class="px-4 py-2">Status</th>
+        <th class="px-4 py-2">Points</th>
+        <th class="px-4 py-2">Joined</th>
+        <th class="px-4 py-2">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for lm in lodges %}
+      <tr class="border-t">
+        <td class="px-4 py-2">{{ lm.program_name }}</td>
+        <td class="px-4 py-2">{{ lm.membership_id }}</td>
+        <td class="px-4 py-2">{{ lm.get_status_display }}</td>
+        <td class="px-4 py-2">{{ lm.points_balance|default:'–' }}</td>
+        <td class="px-4 py-2">{{ lm.joined_date|default:'–' }}</td>
+        <td class="px-4 py-2 space-x-2">
+          <a href="{% url 'accounts:loyalty_edit' lm.pk %}" class="text-blue-600 hover:underline">Edit</a>
+          <a href="{% url 'accounts:loyalty_delete' lm.pk %}" class="text-red-600 hover:underline">Delete</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="6" class="px-4 py-6 text-center text-gray-500">You haven’t added any programs yet.</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: roamly-check-db
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/cloudsql-instances: iron-entropy-458223-j8:us-central1:roamly-db
+    spec:
+      taskCount: 1
+      template:
+        spec:
+          containers:
+            - image: us-central1-docker.pkg.dev/iron-entropy-458223-j8/roamly/roamly:latest
+              command:
+                - python
+              args:
+                - -c
+                - |
+                  import os
+                  os.environ.setdefault("DJANGO_SETTINGS_MODULE","roamly_project.settings")
+                  import django
+                  django.setup()
+                  from django.conf import settings
+                  print("ENV_DB_ENGINE:" + str(os.getenv("DB_ENGINE","")))
+                  print("DJANGO_ENGINE:" + settings.DATABASES["default"]["ENGINE"])
+                  print("DB_NAME:" + str(settings.DATABASES["default"]["NAME"]))
+                  print("DB_HOST:" + str(settings.DATABASES["default"]["HOST"]))
+                  print("DB_USER:" + str(settings.DATABASES["default"]["USER"]))
+              env:
+                - name: DJANGO_SETTINGS_MODULE
+                  value: "roamly_project.settings"
+                - name: DEBUG
+                  value: "False"
+                - name: DB_ENGINE
+                  value: "django.db.backends.postgresql"
+                - name: DB_NAME
+                  value: "roamly"
+                - name: DB_USER
+                  value: "roamly"
+                - name: DB_HOST
+                  value: "/cloudsql/iron-entropy-458223-j8:us-central1:roamly-db"
+                - name: DB_PORT
+                  value: "5432"
+                - name: USE_X_FORWARDED_HOST
+                  value: "1"
+                - name: GOOGLE_CLOUD_PROJECT
+                  value: "iron-entropy-458223-j8"
+                - name: SECRET_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: DJANGO_SECRET_KEY
+                      key: latest
+                - name: DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: DB_PASSWORD
+                      key: latest
+          timeoutSeconds: 600
+          maxRetries: 3

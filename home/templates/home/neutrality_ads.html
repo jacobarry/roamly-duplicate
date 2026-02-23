@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Neutrality & Ads (Bias Firewall) — Roamly{% endblock %}
+
+{% block head_extra %}
+  <meta name="description" content="How Roamly keeps recommendations independent from advertising and affiliate data. See our Bias Firewall, ad formats, labeling, and transparency commitments.">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Neutrality & Ads (Bias Firewall) — Roamly",
+        "url": "{{ request.build_absolute_uri }}",
+        "description": "How Roamly keeps recommendations independent from advertising and affiliate data."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do ads or affiliates change Roamly's Top Picks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Our AI ranking never sees ad or affiliate data. Sponsored modules are labeled and kept separate from Top Picks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are sponsored items labeled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sponsored content carries a visible 'Sponsored' label. Affiliate modules also show 'Contains affiliate links.'"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What ad formats does Roamly use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Primarily native In-article and Multiplex units in content, and clearly labeled sponsor modules on city pages. We avoid interstitials and intrusive formats."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can creators pay to rank higher?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Trailblazer products do not influence recommendation order. Creators can be featured in sponsored areas only when labeled as Sponsored."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I report an issue?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the Report link on any module or contact us via the Contact page. We review every report and can remove items that break policy."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block content %}
+<!-- HERO — Roamly Brand Standard (Neutrality / Trust variant) -->
+<section class="relative overflow-hidden h-80 md:h-96" aria-label="Neutrality and Trust hero">
+
+  <!-- Primary brand gradient (lighter, trust-forward) -->
+  <div class="absolute inset-0"
+       style="background: linear-gradient(
+         90deg,
+         #0ea5a6 0%,
+         #22c1b5 38%,
+         #fde68a 65%,
+         #f97316 100%
+       );">
+  </div>
+
+  <!-- Soft depth (no black, no heavy contrast) -->
+  <div class="absolute inset-0 opacity-35"
+       style="background-image:
+         radial-gradient(circle at 18% 28%, rgba(255,255,255,.55), transparent 45%),
+         radial-gradient(circle at 82% 32%, rgba(255,255,255,.35), transparent 55%);">
+  </div>
+
+  <!-- Gentle contrast veil for text legibility -->
+  <div class="absolute inset-0"
+       style="background: rgba(15,23,42,.15);">
+  </div>
+
+  <!-- Content -->
+  <div class="relative h-full mx-auto max-w-7xl px-6 flex items-center text-white">
+    <div class="max-w-3xl">
+      <p class="text-sm font-semibold tracking-wide text-white/90">
+        Trust & Transparency
+      </p>
+
+      <h1 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight">
+        Neutrality &amp; Trust
+        <span class="block text-white/90 text-xl mt-1">(The Bias Firewall)</span>
+      </h1>
+
+      <p class="mt-4 text-lg text-white/95">
+        Roamly is built for planning with confidence. That means
+        <strong>no pay-to-play rankings</strong>, no hidden incentives,
+        and a clear separation between traveler recommendations and business tools.
+      </p>
+
+      <p class="mt-3 text-sm text-white/80">
+        Last updated: {% now "F j, Y" %}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Quick nav -->
+<nav class="bg-slate-50 border-b border-slate-200">
+  <div class="mx-auto max-w-7xl px-6 py-3">
+    <ul class="flex flex-wrap gap-4 text-sm text-slate-700">
+      <li><a href="#principles" class="hover:underline">Principles</a></li>
+      <li><a href="#how-ranking-works" class="hover:underline">How ranking works</a></li>
+      <li><a href="#ad-formats" class="hover:underline">Ad formats we use</a></li>
+      <li><a href="#what-we-dont-use" class="hover:underline">Formats we avoid</a></li>
+      <li><a href="#affiliate-policy" class="hover:underline">Affiliate policy</a></li>
+      <li><a href="#trailblazers" class="hover:underline">Trailblazers &amp; sponsors</a></li>
+      <li><a href="#transparency" class="hover:underline">Transparency report</a></li>
+      <li><a href="#faq" class="hover:underline">FAQ</a></li>
+      <li><a href="#contact" class="hover:underline">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Principles -->
+<section id="principles" class="bg-white">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl font-semibold text-slate-900">Our principles</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Ranking independence</h3>
+        <p class="mt-2 text-slate-700">
+          The AI that generates and ranks recommendations <strong>does not ingest ad or affiliate data</strong>.
+          Commercial fields are excluded from ranking features.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Clear separation &amp; labels</h3>
+        <p class="mt-2 text-slate-700">
+          Sponsored content is placed in dedicated areas with a visible
+          <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-slate-200">Sponsored</span>
+          label. Affiliate modules include
+          <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-slate-200">Contains affiliate links</span>.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Explainable by default</h3>
+        <p class="mt-2 text-slate-700">
+          “Why this pick?” shows sources and criteria (e.g., recency, rating, distance, accessibility) so you can judge each recommendation.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold text-slate-900">Respect for users</h3>
+        <p class="mt-2 text-slate-700">
+          Ads are kept non-intrusive. We avoid formats that interrupt planning flow and we minimize data collection.
+          See our <a href="{% url 'home:privacy_policy' %}" class="text-teal-700 underline decoration-teal-400 underline-offset-4">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How ranking works -->
+<section id="how-ranking-works" class="bg-slate-50">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl font-semibold text-slate-900">How our ranking works</h2>
+    <p class="mt-4 max-w-3xl text-slate-700">
+      We start with your filters (party type, pace, accessibility, budget) and destination context. We then score options using factors like:
+    </p>
+    <ul class="mt-4 grid max-w-4xl list-disc gap-2 pl-6 text-slate-700 md:grid-cols-2">
+      <li>Recent review quality &amp; volume</li>
+      <li>Distance &amp; time fit within your day</li>
+      <li>Hours/seasonality &amp; closure signals</li>
+      <li>Accessibility/dietary attributes</li>
+      <li>Safety &amp; crowd indicators when available</li>
+    </ul>
+    <p class="mt-4 max-w-3xl text-slate-700">
+      <strong>Commercial signals (ads/affiliates) are never included.</strong> Sponsored/affiliate items cannot affect this list.
+    </p>
+  </div>
+</section>
+
+<!-- Ad formats we use -->
+<section id="ad-formats" class="bg-white">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl font-semibold text-slate-900">Ad formats we use (non-intrusive)</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold">In-article native</h3>
+        <p class="mt-2 text-slate-700">Lightweight units between sections on Guides/Insights. Clear “Sponsored” label.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold">Multiplex grid</h3>
+        <p class="mt-2 text-slate-700">Small grid near the end of long content or in footers; never interrupts actions.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-semibold">Sponsored city modules</h3>
+        <p class="mt-2 text-slate-700">Clearly labeled sponsor blocks on city pages. They live outside Top Picks.</p>
+      </div>
+    </div>
+
+    <p class="mt-6 text-sm text-slate-600">
+      Typical density: about <strong>1–2 units per page</strong>. We aim for an “invisible” feel similar to social feeds.
+    </p>
+  </div>
+</section>
+
+<!-- Formats we avoid -->
+<section id="what-we-dont-use" class="bg-slate-50">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl font-semibold text-slate-900">Formats we avoid</h2>
+    <ul class="mt-4 list-disc pl-6 text-slate-700 space-y-2">
+      <li>Interstitial takeovers, auto-playing audio/video, or scroll-locking ads</li>
+      <li>Deceptive native or unlabeled sponsorships</li>
+      <li>Any format that disguises ads as Top Picks or planner recommendations</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Affiliate policy -->
+<section id="affiliate-policy" class="bg-white">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl font-semibold text-slate-900">Affiliate policy</h2>
+    <p class="mt-4 max-w-4xl text-slate-700">
+      We sometimes include modules that link to partners for tours, activities, or stays. These modules are
+      <strong>clearly labeled</strong> and placed separately from Top Picks. If you choose to book through one of these links,
+      we may earn a commission—at no extra cost to you. Affiliate data does not influence ranking or selection.
+    </p>
+    <p class="mt-3 text-slate-700">
+      Labels we use:
+      <span class="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-slate-200">Contains affiliate links</span>
+    </p>
+  </div>
+</section>
+
+<!-- Trailblazers & sponsors -->
+<section id="trailblazers" class="bg-slate-50">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl font-semibold text-slate-900">Trailblazers &amp; sponsors</h2>
+    <p class="mt-4 max-w-4xl text-slate-700">
+      Trailblazers are invited creators who sell itineraries and packs. Creator products <strong>do not</strong> influence AI ranking.
+      Sponsored creator features appear only in labeled areas. Marketplace purchases are <strong>all sales final</strong>.
+    </p>
+  </div>
+</section>
+
+<!-- Transparency report -->
+<section id="transparency" class="bg-white">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl font-semibold text-slate-900">Transparency report</h2>
+    <p class="mt-4 max-w-4xl text-slate-700">
+      We publish a simple annual note summarizing formats used, enforcement actions, and the share of revenue from ads and affiliates.
+      Our next report covers the period ending December 31 and will be posted here by January 31.
+    </p>
+    <div class="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-sm text-slate-600">
+      <p><strong>Coming soon:</strong> 2025 Transparency Summary (PDF)</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="bg-slate-50">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl font-semibold text-slate-900">FAQ</h2>
+    <div class="mt-6 space-y-4">
+      <details class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <summary class="cursor-pointer font-medium text-slate-900">Do ads or affiliates change Top Picks?</summary>
+        <p class="mt-2 text-slate-700">No. Ranking independence is enforced in code and process. Commercial signals are excluded from ranking features.</p>
+      </details>
+      <details class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <summary class="cursor-pointer font-medium text-slate-900">Where will I see ads?</summary>
+        <p class="mt-2 text-slate-700">Primarily in Guides/Insights as In-article native and near the end as a small Multiplex grid. We avoid interruptive formats.</p>
+      </details>
+      <details class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <summary class="cursor-pointer font-medium text-slate-900">How do you label sponsored content?</summary>
+        <p class="mt-2 text-slate-700">With a visible “Sponsored” pill; affiliate modules show “Contains affiliate links.” Labels are part of the UI components.</p>
+      </details>
+      <details class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <summary class="cursor-pointer font-medium text-slate-900">Can creators pay to boost their plans?</summary>
+        <p class="mt-2 text-slate-700">No. Creator products never influence Top Picks. Sponsored placements for creators are separated and labeled.</p>
+      </details>
+      <details class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <summary class="cursor-pointer font-medium text-slate-900">How do I report an issue?</summary>
+        <p class="mt-2 text-slate-700">Use the “Report” option next to any item or contact us via the <a class="text-teal-700 underline" href="{% url 'home:contact' %}">Contact page</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="bg-white">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+    <h2 class="text-2xl font-semibold text-slate-900">Questions or feedback?</h2>
+    <p class="mt-2 text-slate-700">We’d love to hear from you. Reach us through the <a class="text-teal-700 underline" href="{% url 'home:contact' %}">Contact page</a>.</p>
+  </div>
+</section>
+{% endblock %}

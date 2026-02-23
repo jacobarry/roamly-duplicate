@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with display=profile.display_name|default:profile.user.get_username %}
+<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md">
+    <div class="flex items-center space-x-4">
+        {% if profile.profile_picture %}
+            <img src="{{ profile.profile_picture.url }}" alt="{{ display }}'s Profile Picture" class="w-16 h-16 rounded-full object-cover">
+        {% else %}
+            <div class="w-16 h-16 rounded-full bg-gray-300 flex items-center justify-center">
+                <span class="text-gray-600 text-lg">{{ display|slice:":1" }}</span>
+            </div>
+        {% endif %}
+        <div>
+            <h2 class="text-2xl font-bold">{{ display }}</h2>
+            <p class="text-gray-500">Joined on {{ profile.user.date_joined|date:"F j, Y" }}</p>
+            <p class="text-gray-600 mt-1">{{ profile.bio }}</p>
+        </div>
+    </div>
+
+    <div class="bg-teal-500 text-white p-4">Tailwind is working!</div>
+
+    <!-- Points and Badges -->
+    <div class="mt-6">
+        <p class="text-lg font-semibold">Points: {{ profile.points }}</p>
+        
+        <div class="mt-2 flex flex-wrap gap-2">
+            {% for badge in profile.badges %}
+                <span class="px-3 py-1 bg-teal-200 text-teal-800 rounded-full text-sm">
+                    {{ badge }}
+                </span>
+            {% empty %}
+                <p class="text-gray-400">No badges earned yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- User Reviews -->
+    <div class="mt-6">
+        <h3 class="text-xl font-bold">Your Reviews</h3>
+        {% for review in reviews %}
+            <div class="mt-4 border-b pb-4">
+                <h4 class="font-semibold">{{ review.title }}</h4>
+                <p class="text-gray-500 text-sm">{{ review.category.name }} • {{ review.created_at|date:"F j, Y" }}</p>
+                <p class="mt-1">{{ review.content }}</p>
+            </div>
+        {% empty %}
+            <p class="text-gray-400">No reviews yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endwith %}
+{% endblock %}

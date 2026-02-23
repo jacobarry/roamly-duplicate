@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load static widget_tweaks %}
+
+{% block title %}Contact Roamly — We’re here to help{% endblock %}
+{% block meta_description %}Have a question, partnership idea, or product suggestion? Send Roamly a message and we’ll get back to you shortly.{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ request.build_absolute_uri }}">{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Roamly",
+      "url": "https://roamlytravel.co/",
+      "logo": "/static/images/og/roamly-logo.png"
+    },
+    {
+      "@type": "ContactPage",
+      "name": "Contact Roamly",
+      "url": "{{ request.build_absolute_uri }}"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- HERO — Roamly Brand Standard (Contact variant) -->
+<section class="relative overflow-hidden h-80 md:h-96" aria-label="Contact Roamly">
+
+  <!-- Primary brand gradient (friendly + approachable) -->
+  <div class="absolute inset-0"
+       style="background: linear-gradient(
+         90deg,
+         #0ea5a6 0%,
+         #22c1b5 40%,
+         #fde68a 70%,
+         #f97316 100%
+       );">
+  </div>
+
+  <!-- Soft texture for depth -->
+  <div class="absolute inset-0 opacity-30"
+       style="background-image:
+         radial-gradient(circle at 20% 30%, rgba(255,255,255,.55), transparent 45%),
+         radial-gradient(circle at 80% 35%, rgba(255,255,255,.35), transparent 55%);">
+  </div>
+
+  <!-- Gentle contrast veil (no black wash) -->
+  <div class="absolute inset-0"
+       style="background: rgba(15,23,42,.15);">
+  </div>
+
+  <!-- Content -->
+  <div class="relative h-full mx-auto max-w-7xl px-6 flex items-center justify-center text-white text-center">
+    <div class="max-w-3xl">
+      <p class="text-sm font-semibold tracking-wide text-white/90">
+        Contact Roamly
+      </p>
+
+      <h1 class="mt-3 text-4xl md:text-5xl font-semibold leading-tight">
+        Get in touch
+      </h1>
+
+      <p class="mt-4 text-lg text-white/95">
+        Questions, feedback, or partnership ideas — send us a note and we’ll respond soon.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form -->
+<section class="max-w-xl mx-auto px-4 pb-16 -mt-16">
+  <div class="bg-white rounded-2xl shadow-lg p-8 relative z-20">
+    <p class="text-slate-600 mb-2 text-center">
+      Have questions or feedback? Send us a message—we’ll reply soon.
+    </p>
+
+    <!-- UX suggestion -->
+    <p class="text-xs text-slate-500 mb-6 text-center">
+      Messages are reviewed by a real human. We typically reply within 1–2 business days.
+    </p>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div role="alert" aria-live="polite"
+             class="mb-4 rounded-lg px-3 py-2 text-sm
+                    {% if message.tags == 'success' %}bg-green-50 text-green-800 ring-1 ring-green-200{% elif message.tags == 'error' %}bg-red-50 text-red-800 ring-1 ring-red-200{% else %}bg-slate-50 text-slate-800 ring-1 ring-slate-200{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post" class="space-y-6" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      <!-- Honeypot (anti-spam). Your view will ignore if empty -->
+      <div class="hidden">
+        <label>Leave this field empty</label>
+        <input type="text" name="hp" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div>
+        <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1">
+          Your name
+        </label>
+        {{ form.name|add_class:"w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500" }}
+        {% if form.name.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.name.errors|striptags }}</p>
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1">
+          Your email
+        </label>
+        {{ form.email|add_class:"w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500" }}
+        {% if form.email.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.email.errors|striptags }}</p>
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="{{ form.subject.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1">
+          Subject
+        </label>
+        {{ form.subject|add_class:"w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500" }}
+        {% if form.subject.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.subject.errors|striptags }}</p>
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="{{ form.message.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1">
+          Message
+        </label>
+        {{ form.message|add_class:"w-full rounded-lg border border-slate-300 px-3 py-2 h-32 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500" }}
+        {% if form.message.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.message.errors|striptags }}</p>
+        {% endif %}
+      </div>
+
+      <button type="submit"
+              class="w-full rounded-xl bg-[var(--sea-teal)] px-4 py-2 text-white font-semibold hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2">
+        Send message
+      </button>
+
+      <p class="mt-3 text-xs text-slate-500 text-center">
+        By submitting, you agree to our
+        <a href="{% url 'home:terms_conditions' %}" class="underline">Terms</a> and
+        <a href="{% url 'home:privacy_policy' %}" class="underline">Privacy Policy</a>.
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}
